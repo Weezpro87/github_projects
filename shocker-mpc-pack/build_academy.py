@@ -66,62 +66,65 @@ CATEGORY_COLOR_VARS = {
     "Hats": "var(--c-hat)", "Bass808": "var(--c-bass)", "PercsFX": "var(--c-fx)",
 }
 
-HTML_TEMPLATE = r"""<meta name="claude:viewport-fit-sides" content="cover">
+HTML_TEMPLATE = r"""<meta charset="utf-8">
+<meta name="claude:viewport-fit-sides" content="cover">
 <title>Shocker Academy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* layout: spray-tag hero up top, genre tabs below it switch an active kit color;
-   pad grid + step sequencer sit side-by-side on desktop, stacked on phone */
+/* layout: quiet gold-on-black hero with a hairline rule, genre tabs below switch an
+   active kit jewel-tone; pad grid + step sequencer sit side-by-side on desktop */
 :root{
-  --bg:#0b0b0e; --surface:#16161c; --surface-2:#1e1e26; --fg:#f3f3f6; --muted:#9a9aa6;
-  --border:#2a2a34; --accent:#ff5a1e; --accent-2:#2fd4ff;
-  --c-kick:#ff5a28; --c-snare:#ffcd28; --c-hat:#3cd2ff; --c-bass:#aa5aff; --c-fx:#ff46a0;
+  --bg:#0c0b0a; --surface:#18160f; --surface-2:#211e16; --fg:#eee8db; --muted:#a99a7f;
+  --border:#352f22; --accent:#c9a25a; --accent-2:#8f7447; --gold-hi:#f3dfa6;
+  --c-kick:#c9752b; --c-snare:#d4af6a; --c-hat:#2f7d7a; --c-bass:#6b4e9e; --c-fx:#8c3b52;
   color-scheme: dark;
   font-family:'Inter',system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);margin:0;padding-inline:max(16px, env(safe-area-inset-left,0px)) max(16px, env(safe-area-inset-right,0px));padding-block:0 32px}
-h1,h2,h3{font-family:'Anton',sans-serif;letter-spacing:.02em;text-wrap:balance;margin:0}
+h1,h2,h3{font-family:'Anton',sans-serif;letter-spacing:.03em;text-wrap:balance;margin:0;font-weight:400}
 .mono{font-family:'JetBrains Mono',monospace}
-a{color:var(--accent-2)}
+a{color:var(--accent)}
 button{font-family:inherit;cursor:pointer}
 
 .hero{
   margin-top:calc(-1 * env(safe-area-inset-top,0px));
-  padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem);
-  padding-bottom:1.6rem;
+  padding-top:calc(env(safe-area-inset-top,0px) + 2.4rem);
+  padding-bottom:1.8rem;
   background:
-    radial-gradient(circle at 15% 20%, color-mix(in srgb, var(--accent) 35%, transparent), transparent 55%),
-    radial-gradient(circle at 85% 0%, color-mix(in srgb, var(--accent-2) 30%, transparent), transparent 50%),
+    radial-gradient(ellipse 70% 60% at 50% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%),
     var(--bg);
   border-bottom:1px solid var(--border);
 }
 .hero-inner{max-width:980px;margin:0 auto}
 .hero h1{font-size:clamp(2.6rem,9vw,4.6rem);line-height:.95;
-  color:var(--fg); -webkit-text-stroke:2px var(--accent); text-shadow:3px 3px 0 var(--accent);}
+  background:linear-gradient(180deg, var(--gold-hi), var(--accent-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero .rule{width:min(260px,40%);height:1px;background:linear-gradient(90deg, var(--accent-2), transparent);margin:1rem 0}
 .hero p{color:var(--muted);font-size:1.05rem;max-width:62ch;margin-top:.9rem}
-.hero .tagline{color:var(--accent-2);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem}
+.hero .tagline{color:var(--muted);font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:.75rem}
 
 .wrap{max-width:980px;margin:0 auto}
 
 .tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.6rem 0 1.2rem;min-width:0}
-.tab{border:2px solid var(--border);background:var(--surface);color:var(--muted);
-  border-radius:999px;padding:.55rem 1.1rem;font-weight:700;font-size:.95rem}
-.tab[aria-pressed="true"]{color:#0b0b0e;border-color:transparent}
-.tab .dot{display:inline-block;width:.55em;height:.55em;border-radius:50%;margin-right:.5em;vertical-align:middle}
+.tab{border:1px solid var(--border);background:var(--surface);color:var(--muted);
+  border-radius:4px;padding:.55rem 1.1rem;font-weight:700;font-size:.85rem;letter-spacing:.03em}
+.tab[aria-pressed="true"]{color:#0c0b0a;border-color:transparent}
+.tab .dot{display:inline-block;width:.5em;height:.5em;border-radius:50%;margin-right:.6em;vertical-align:middle}
 
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:1.2rem;margin-bottom:1.2rem}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.2rem;margin-bottom:1.2rem}
 .panel h2{font-size:1.3rem;margin-bottom:.2rem}
 .panel .sub{color:var(--muted);font-size:.9rem;margin-bottom:1rem}
 
-.workstation{display:grid;grid-template-columns:1fr;gap:1.2rem}
+.workstation{display:grid;grid-template-columns:1fr;gap:1.2rem;min-width:0}
+.workstation>div{min-width:0}
 @media (min-width:860px){.workstation{grid-template-columns:1fr 1.3fr}}
 
 .padgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}
-.pad{aspect-ratio:1;border:none;border-radius:12px;padding:.5rem;display:flex;flex-direction:column;
-  justify-content:space-between;align-items:flex-start;color:#0b0b0e;font-weight:700;
+.pad{aspect-ratio:1;border:none;border-radius:6px;padding:.5rem;display:flex;flex-direction:column;
+  justify-content:space-between;align-items:flex-start;color:#0c0b0a;font-weight:700;
   transform:scale(1);transition:transform .06s ease;min-width:0}
 .pad:active{transform:scale(.93)}
 .pad .num{font-size:.7rem;font-family:'JetBrains Mono',monospace;opacity:.75}
@@ -129,7 +132,7 @@ button{font-family:inherit;cursor:pointer}
 
 .seq-top{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.8rem}
 .transport{display:flex;align-items:center;gap:.6rem}
-.playbtn{background:var(--accent);color:#0b0b0e;border:none;border-radius:10px;padding:.6rem 1.1rem;font-weight:700}
+.playbtn{background:var(--accent);color:#0c0b0a;border:none;border-radius:4px;padding:.6rem 1.1rem;font-weight:700;letter-spacing:.03em}
 .bpm{color:var(--muted);font-size:.85rem}
 .seq{display:flex;flex-direction:column;gap:.4rem;min-width:0;overflow-x:auto}
 .seq-row{display:grid;grid-template-columns:5.5rem repeat(16,minmax(1.4rem,1fr));gap:.25rem;align-items:center;min-width:28rem}
@@ -143,15 +146,15 @@ button{font-family:inherit;cursor:pointer}
 .switch{position:relative;width:46px;height:26px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);flex:none}
 .switch[data-on="1"]{background:var(--accent)}
 .switch i{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--fg);transition:transform .15s ease}
-.switch[data-on="1"] i{transform:translateX(20px);background:#0b0b0e}
+.switch[data-on="1"] i{transform:translateX(20px);background:#0c0b0a}
 .switch-label{display:flex;align-items:center;gap:.6rem;font-weight:600;background:none;border:none;color:var(--fg);padding:0}
 .assist-body select{background:var(--surface-2);color:var(--fg);border:1px solid var(--border);border-radius:8px;padding:.5rem;font-family:inherit;width:100%}
 .assist-controls{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.6rem}
-.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--fg);border-radius:8px;padding:.5rem .9rem;font-weight:600}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--fg);border-radius:4px;padding:.5rem .9rem;font-weight:600}
 .tip{margin-top:.8rem;padding:.8rem 1rem;border-radius:10px;background:color-mix(in srgb, var(--accent) 14%, var(--surface-2));
   border:1px solid color-mix(in srgb, var(--accent) 40%, var(--border));font-size:.9rem;color:var(--fg)}
 
-details.lesson{border:1px solid var(--border);border-radius:12px;margin-bottom:.6rem;background:var(--surface-2);overflow:hidden}
+details.lesson{border:1px solid var(--border);border-radius:8px;margin-bottom:.6rem;background:var(--surface-2);overflow:hidden}
 details.lesson summary{padding:.8rem 1rem;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
 details.lesson summary::-webkit-details-marker{display:none}
 details.lesson summary::after{content:"+";color:var(--muted)}
@@ -161,12 +164,24 @@ details.lesson .body b{color:var(--fg)}
 
 .footer{color:var(--muted);font-size:.85rem;text-align:center;margin-top:2rem}
 .pill{display:inline-block;background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:.2rem .7rem;font-size:.75rem;color:var(--muted)}
+
+.midi-row{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.midi-dot{width:.6em;height:.6em;border-radius:50%;background:var(--muted);flex:none}
+.midi-dot[data-state="on"]{background:#2ee07a}
+.midi-dot[data-state="learning"]{background:var(--accent-2);animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.midi-status{font-size:.9rem;color:var(--muted)}
+.midi-select{background:var(--surface-2);color:var(--fg);border:1px solid var(--border);border-radius:8px;padding:.5rem;font-family:inherit;min-width:0;flex:1 1 180px}
+.midi-unsupported{font-size:.88rem;color:var(--muted);line-height:1.5}
+.pad[data-midi="1"]::after{content:"\266A";position:absolute;margin-left:.1rem;opacity:.8}
+.pad{position:relative}
 </style>
 
 <div class="hero">
   <div class="hero-inner wrap">
-    <div class="tagline">MPC sample pack &middot; interactive tutorial</div>
+    <div class="tagline">MPC Kit Collection &middot; Made for Weez</div>
     <h1>SHOCKER</h1>
+    <div class="rule"></div>
     <p>Four original drum kits &mdash; Trap, Boom Bap, Lo-Fi, Drill &mdash; built from scratch for your MPC.
        Preview every pad, build a beat in the sequencer, and flip the Beat Assistant on when you want a
        starter pattern and a tip instead of a blank grid.</p>
@@ -197,6 +212,33 @@ details.lesson .body b{color:var(--fg)}
         </div>
         <div class="seq" id="seqGrid"></div>
       </div>
+    </div>
+  </div>
+
+  <div class="panel" id="midiPanel">
+    <div class="midi-row" style="justify-content:space-between">
+      <div class="midi-row">
+        <span class="midi-dot" id="midiDot" data-state="off"></span>
+        <strong>Connect your MPC</strong>
+      </div>
+      <span class="pill">USB-C &middot; class-compliant MIDI</span>
+    </div>
+    <div id="midiSupported" hidden>
+      <div class="midi-row" style="margin-top:.7rem">
+        <select class="midi-select" id="midiOutSelect"><option>No MIDI outputs found</option></select>
+        <button class="btn-ghost" id="midiRefreshBtn" type="button">Refresh</button>
+      </div>
+      <div class="assist-controls">
+        <button class="btn-ghost" id="midiLearnBtn" type="button">Learn pad mapping</button>
+        <button class="btn-ghost" id="midiTestBtn" type="button">Test note</button>
+      </div>
+      <div class="midi-status" id="midiStatus">Plug your MPC Sample in over USB-C, then pick it from the list above.</div>
+    </div>
+    <div id="midiUnsupported" class="midi-unsupported" hidden>
+      Web MIDI isn't available here &mdash; either this browser doesn't support it (use Chrome or Edge), or
+      you're viewing this inside a sandboxed preview. Open the downloaded <span class="mono">Shocker_Academy.html</span>
+      directly on your computer in Chrome/Edge to connect your actual hardware. Pad previews and the sequencer still
+      work either way &mdash; this only adds triggering the real device over USB.
     </div>
   </div>
 
@@ -249,6 +291,25 @@ let playing = false;
 let stepTimer = null;
 let currentStep = 0;
 
+const midi = { access: null, output: null, baseNote: 36 };
+try { const v = localStorage.getItem('shocker_midi_base'); if (v !== null) midi.baseNote = parseInt(v, 10); } catch(e) {}
+
+function padIndexOf(genre, padId){ return KIT[genre].pads.findIndex(p => p.id === padId); }
+
+function sendMidiNoteForPad(padIndex){
+  if (!midi.output || padIndex < 0) return;
+  const note = midi.baseNote + padIndex;
+  const now = performance.now();
+  try {
+    midi.output.send([0x99, note, 100]);
+    midi.output.send([0x89, note, 0], now + 150);
+  } catch(e) { /* device may have disconnected */ }
+}
+
+function updatePadMidiMarkers(){
+  document.querySelectorAll('#padGrid .pad').forEach(el => { el.dataset.midi = midi.output ? '1' : '0'; });
+}
+
 function ensureCtx(){
   if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -276,6 +337,7 @@ async function playPad(genre, padId){
     src.connect(ctx.destination);
     src.start();
   } catch(e) { /* decoding/playback best-effort */ }
+  sendMidiNoteForPad(padIndexOf(genre, padId));
 }
 
 function renderTabs(){
@@ -304,6 +366,7 @@ function renderPadGrid(){
     b.onclick = () => playPad(currentGenre, p.id);
     el.appendChild(b);
   });
+  updatePadMidiMarkers();
 }
 
 function renderSeqGrid(){
@@ -364,6 +427,7 @@ function renderLessons(){
     ['Why ' + KIT[g].label + ' sounds like that', genreLesson],
     ['Mixing notes (why the low end stays mono)', MIX_LESSON],
     ['Install this on your MPC', INSTALL_LESSON],
+    ['Connect your MPC live over USB-MIDI', MIDI_LESSON],
     ['Customize or regenerate the kit', CUSTOMIZE_LESSON],
   ];
   items.forEach(([title, body], i) => {
@@ -445,6 +509,94 @@ function renderAll(){
 
 __LESSON_TEXT_JS__
 
+function showMidiUnsupported(){
+  document.getElementById('midiSupported').hidden = true;
+  document.getElementById('midiUnsupported').hidden = false;
+}
+
+function populateMidiOutputs(){
+  const sel = document.getElementById('midiOutSelect');
+  const outputs = Array.from(midi.access.outputs.values());
+  sel.innerHTML = '';
+  if (outputs.length === 0){
+    const o = document.createElement('option');
+    o.textContent = 'No MIDI outputs found — plug in your MPC';
+    sel.appendChild(o);
+    midi.output = null;
+    document.getElementById('midiDot').dataset.state = 'off';
+  } else {
+    outputs.forEach((o, i) => {
+      const opt = document.createElement('option');
+      opt.value = o.id;
+      opt.textContent = o.name || ('MIDI output ' + i);
+      sel.appendChild(opt);
+    });
+    midi.output = outputs[0];
+    document.getElementById('midiDot').dataset.state = 'on';
+  }
+  updatePadMidiMarkers();
+}
+
+async function initMidi(){
+  if (!navigator.requestMIDIAccess){ showMidiUnsupported(); return; }
+  try {
+    midi.access = await navigator.requestMIDIAccess({ sysex: false });
+    document.getElementById('midiSupported').hidden = false;
+    document.getElementById('midiUnsupported').hidden = true;
+    populateMidiOutputs();
+    midi.access.onstatechange = populateMidiOutputs;
+  } catch(e) {
+    showMidiUnsupported();
+  }
+}
+
+document.getElementById('midiRefreshBtn').onclick = () => { if (midi.access) populateMidiOutputs(); };
+
+document.getElementById('midiOutSelect').onchange = (ev) => {
+  midi.output = (midi.access && midi.access.outputs.get(ev.target.value)) || null;
+  document.getElementById('midiDot').dataset.state = midi.output ? 'on' : 'off';
+  updatePadMidiMarkers();
+};
+
+document.getElementById('midiTestBtn').onclick = () => {
+  if (!midi.output) { document.getElementById('midiStatus').textContent = 'Pick a MIDI output first.'; return; }
+  sendMidiNoteForPad(0);
+  document.getElementById('midiStatus').textContent = 'Sent a test note for pad A1 (note ' + midi.baseNote + ').';
+};
+
+document.getElementById('midiLearnBtn').onclick = () => {
+  if (!midi.access) return;
+  const statusEl = document.getElementById('midiStatus');
+  const dot = document.getElementById('midiDot');
+  const inputs = Array.from(midi.access.inputs.values());
+  if (inputs.length === 0){
+    statusEl.textContent = 'No MIDI input seen from your MPC yet — check the USB-C cable and that it shows up as a MIDI device.';
+    return;
+  }
+  dot.dataset.state = 'learning';
+  statusEl.textContent = 'Tap pad A1 on your MPC now…';
+  const onMsg = (ev) => {
+    const data = ev.data;
+    const status = data[0] & 0xf0, note = data[1], vel = data[2];
+    if (status === 0x90 && vel > 0){
+      midi.baseNote = note;
+      try { localStorage.setItem('shocker_midi_base', String(note)); } catch(e) {}
+      statusEl.textContent = 'Learned — A1 is note ' + note + '. The rest of the pads map from there.';
+      dot.dataset.state = midi.output ? 'on' : 'off';
+      inputs.forEach(inp => inp.removeEventListener('midimessage', onMsg));
+    }
+  };
+  inputs.forEach(inp => inp.addEventListener('midimessage', onMsg));
+  setTimeout(() => {
+    inputs.forEach(inp => inp.removeEventListener('midimessage', onMsg));
+    if (dot.dataset.state === 'learning'){
+      dot.dataset.state = midi.output ? 'on' : 'off';
+      statusEl.textContent = 'Didn\'t catch a pad hit — try again.';
+    }
+  }, 8000);
+};
+
+initMidi();
 renderAll();
 </script>
 """
@@ -492,6 +644,18 @@ INSTALL_LESSON_PY = (
     "built to be printed or kept on a second screen next to the hardware."
 )
 
+MIDI_LESSON_PY = (
+    "MPC Sample doesn't have a developer SSH mode, but like essentially every piece of modern MIDI gear, it shows up "
+    "as a class-compliant MIDI device the moment you plug it into a computer over USB-C &mdash; no special mode, "
+    "no risk to the firmware. The <b>Connect your MPC</b> panel above uses that: pick your MPC from the MIDI output "
+    "list, hit <b>Learn pad mapping</b>, tap pad A1 on the hardware, and every pad click or sequencer step in this "
+    "tutorial also fires the matching MIDI note at your actual device from then on. It assumes your pads are mapped "
+    "to consecutive notes starting from A1 (the normal default) on MIDI channel 10, which is the standard drum "
+    "channel &mdash; if your program uses a different layout, re-run Learn after you tap whichever pad you've set "
+    "as the first one. This only works when the page is open directly in Chrome or Edge on your own computer, not "
+    "inside a sandboxed preview, since USB device access needs a real browser permission prompt."
+)
+
 CUSTOMIZE_LESSON_PY = (
     "This whole kit is generated by a Python script (<span class='mono'>build_pack.py</span>), "
     "not recorded from anywhere &mdash; every drum is synthesized math, so there's nothing to "
@@ -513,6 +677,7 @@ def build_lesson_js():
     lines.append("};")
     lines.append("const MIX_LESSON = %s;" % esc(MIX_LESSON_PY))
     lines.append("const INSTALL_LESSON = %s;" % esc(INSTALL_LESSON_PY))
+    lines.append("const MIDI_LESSON = %s;" % esc(MIDI_LESSON_PY))
     lines.append("const CUSTOMIZE_LESSON = %s;" % esc(CUSTOMIZE_LESSON_PY))
     return "\n".join(lines)
 

@@ -248,7 +248,7 @@ def gen_vinyl_loop(dur_s=2.0):
 
 GENRES = {
     "Trap": dict(bpm=140, drive=1.3, brightness=1.15, lofi=False, vinyl=False,
-                 color=(255, 90, 30),
+                 color=(196, 123, 54),
                  kick=dict(decay_s=0.07, f_start=160, f_end=35, click=0.6),
                  kick_alt=dict(decay_s=0.05, f_start=190, f_end=42, click=0.7),
                  snare=dict(decay_s=0.025, body_freq=195, hp=950),
@@ -256,7 +256,7 @@ GENRES = {
                  roll=dict(count=4, gap_ms=55),
                  texture="riser"),
     "BoomBap": dict(bpm=92, drive=1.0, brightness=0.7, lofi=False, vinyl=True,
-                     color=(240, 180, 50),
+                     color=(199, 161, 92),
                      kick=dict(decay_s=0.14, f_start=140, f_end=45, click=0.3),
                      kick_alt=dict(decay_s=0.11, f_start=130, f_end=50, click=0.25),
                      snare=dict(decay_s=0.04, body_freq=175, hp=800),
@@ -264,7 +264,7 @@ GENRES = {
                      roll=dict(count=2, gap_ms=85),
                      texture="vinyl_loop"),
     "LoFi": dict(bpm=75, drive=0.85, brightness=0.5, lofi=True, vinyl=True,
-                 color=(120, 170, 255),
+                 color=(79, 115, 150),
                  kick=dict(decay_s=0.13, f_start=130, f_end=45, click=0.2),
                  kick_alt=dict(decay_s=0.1, f_start=120, f_end=48, click=0.18),
                  snare=dict(decay_s=0.045, body_freq=165, hp=750),
@@ -272,7 +272,7 @@ GENRES = {
                  roll=dict(count=2, gap_ms=95),
                  texture="vinyl_loop"),
     "Drill": dict(bpm=142, drive=1.4, brightness=1.05, lofi=False, vinyl=False,
-                   color=(190, 70, 255),
+                   color=(124, 69, 158),
                    kick=dict(decay_s=0.06, f_start=170, f_end=28, click=0.7),
                    kick_alt=dict(decay_s=0.045, f_start=200, f_end=34, click=0.75),
                    snare=dict(decay_s=0.02, body_freq=205, hp=1000),
@@ -296,10 +296,12 @@ WIDTH_MS = {
 }
 
 PAD_COLOR = {
-    "Kicks": (255, 90, 40), "SnaresClaps": (255, 205, 40),
-    "Hats": (60, 210, 255), "Bass808": (170, 90, 255),
-    "PercsFX": (255, 70, 160),
+    "Kicks": (201, 117, 43), "SnaresClaps": (212, 175, 106),
+    "Hats": (47, 125, 122), "Bass808": (107, 78, 158),
+    "PercsFX": (140, 59, 82),
 }
+LUXURY_BG = (12, 11, 10)
+LUXURY_INK = (238, 232, 219)
 
 
 def build_genre_kit(name, g):
@@ -383,13 +385,51 @@ def build_xpm(genre_name, sample_info):
 
 # ---------- pad-map cheat sheet ----------
 
+def gold_gradient(size, top=(247, 223, 151), bottom=(165, 122, 58)):
+    w, h = size
+    t = np.linspace(0, 1, h).reshape(h, 1)
+    row = np.array(top) + (np.array(bottom) - np.array(top)) * t
+    arr = np.repeat(row[:, None, :], w, axis=1).astype(np.uint8)
+    return Image.fromarray(arr, "RGB")
+
+
+def gold_text(img, xy, text, font, shadow=True):
+    """Draws text filled with a champagne-gold vertical gradient and a soft drop shadow."""
+    from PIL import ImageFilter
+    W, H = img.size
+    mask = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(mask).text(xy, text, font=font, fill=255)
+    if shadow:
+        shadow_mask = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(shadow_mask).text((xy[0] + 4, xy[1] + 6), text, font=font, fill=140)
+        shadow_mask = shadow_mask.filter(ImageFilter.GaussianBlur(6))
+        img.paste(Image.new("RGB", (W, H), (0, 0, 0)), (0, 0), shadow_mask)
+    grad = gold_gradient((W, H))
+    img.paste(grad, (0, 0), mask)
+
+
+def film_grain(size, amount=10):
+    w, h = size
+    noise = rng.normal(0, amount, (h, w, 1)).astype(np.int16)
+    noise = np.repeat(noise, 3, axis=2)
+    return noise
+
+
 def build_padmap(genre_name, sample_info, color):
     W, H = 1400, 1100
-    img = Image.new("RGB", (W, H), (14, 14, 18))
+    base = np.zeros((H, W, 3), dtype=np.int16) + np.array(LUXURY_BG)
+    base = np.clip(base + film_grain((W, H), 4), 0, 255).astype(np.uint8)
+    img = Image.fromarray(base, "RGB")
     draw = ImageDraw.Draw(img)
-    draw.rectangle([0, 0, W, 130], fill=color)
-    title_font = ImageFont.truetype(FONT_BOLD, 64)
-    draw.text((40, 30), "SHOCKER — %s PAD MAP" % genre_name.upper(), font=title_font, fill=(15, 15, 15))
+
+    title_font = ImageFont.truetype(FONT_BOLD, 50)
+    rule_y = 124
+    draw.line([(40, rule_y), (W - 40, rule_y)], fill=(107, 90, 58), width=2)
+    gold_text(img, (40, 44), "SHOCKER", title_font, shadow=False)
+    draw = ImageDraw.Draw(img)
+    label_font_sm = ImageFont.truetype(FONT_BOLD, 28)
+    tag = "%s · PAD MAP" % genre_name.upper()
+    draw.text((42, 96), tag, font=label_font_sm, fill=(168, 150, 110))
 
     cols, rows = 4, 3
     margin = 40
@@ -397,23 +437,23 @@ def build_padmap(genre_name, sample_info, color):
     top = 170
     cell_w = (W - margin * 2 - gap * (cols - 1)) / cols
     cell_h = (H - top - margin - gap * (rows - 1)) / rows
-    label_font = ImageFont.truetype(FONT_BOLD, 30)
-    name_font = ImageFont.truetype(FONT_BOLD, 22)
+    label_font = ImageFont.truetype(FONT_BOLD, 28)
+    name_font = ImageFont.truetype(FONT_BOLD, 21)
 
     for i, s in enumerate(sample_info):
         r, c = divmod(i, cols)
         x0 = margin + c * (cell_w + gap)
         y0 = top + r * (cell_h + gap)
         x1, y1 = x0 + cell_w, y0 + cell_h
-        cell_color = PAD_COLOR.get(s["category"], (120, 120, 120))
-        draw.rounded_rectangle([x0, y0, x1, y1], radius=18, fill=cell_color)
-        draw.rounded_rectangle([x0, y0, x1, y1], radius=18, outline=(14, 14, 18), width=4)
+        cell_color = PAD_COLOR.get(s["category"], (90, 90, 90))
+        draw.rounded_rectangle([x0, y0, x1, y1], radius=10, fill=cell_color)
+        draw.rounded_rectangle([x0, y0, x1, y1], radius=10, outline=(201, 168, 106), width=1)
         pad_label = "A%d" % (i + 1)
-        draw.text((x0 + 16, y0 + 12), pad_label, font=label_font, fill=(15, 15, 15))
+        draw.text((x0 + 16, y0 + 12), pad_label, font=label_font, fill=(20, 18, 16))
         short = s["pad"].replace("_", " ")
         bbox = draw.textbbox((0, 0), short, font=name_font)
         tw = bbox[2] - bbox[0]
-        draw.text((x0 + (cell_w - tw) / 2, y1 - 44), short, font=name_font, fill=(15, 15, 15))
+        draw.text((x0 + (cell_w - tw) / 2, y1 - 42), short, font=name_font, fill=LUXURY_INK)
 
     path = os.path.join(ROOT, genre_name, "SHOCKER_%s_PADMAP.png" % genre_name.upper())
     img.save(path)
@@ -424,32 +464,34 @@ def build_padmap(genre_name, sample_info, color):
 
 def build_logo():
     W, H = 1200, 600
-    img = Image.new("RGB", (W, H), (10, 10, 14))
+    base = np.zeros((H, W, 3), dtype=np.int16) + np.array(LUXURY_BG)
+    yy, xx = np.mgrid[0:H, 0:W]
+    cx, cy = W / 2, H * 0.42
+    dist = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / (W * 0.65)
+    vignette = np.clip(1 - dist * 0.45, 0.55, 1.0)[:, :, None]
+    base = base * vignette
+    base = np.clip(base + film_grain((W, H), 5), 0, 255).astype(np.uint8)
+    img = Image.fromarray(base, "RGB")
     draw = ImageDraw.Draw(img)
-    for _ in range(900):
-        x, y = rng.uniform(0, W), rng.uniform(0, H)
-        r = rng.uniform(0.5, 2.2)
-        c = rng.choice([(255, 90, 20), (255, 200, 0), (0, 200, 255), (255, 0, 110)])
-        a = rng.uniform(0.15, 0.5)
-        oc = tuple(int(bg * (1 - a) + col * a) for bg, col in zip((10, 10, 14), c))
-        draw.ellipse([x - r, y - r, x + r, y + r], fill=oc)
 
     font = ImageFont.truetype(FONT_BOLD, 150)
     text = "SHOCKER"
     bbox = draw.textbbox((0, 0), text, font=font)
     tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
-    tx, ty = (W - tw) / 2 - bbox[0], (H - th) / 2 - bbox[1] - 20
-    for i, oc in enumerate([(255, 210, 0), (255, 90, 20), (255, 0, 110)]):
-        off = 3 - i
-        draw.text((tx - off, ty - off), text, font=font, fill=oc)
-        draw.text((tx + off, ty + off), text, font=font, fill=oc)
-    draw.text((tx, ty), text, font=font, fill=(245, 245, 250))
+    tx, ty = (W - tw) / 2 - bbox[0], (H - th) / 2 - bbox[1] - 30
+    gold_text(img, (tx, ty), text, font)
+    draw = ImageDraw.Draw(img)
 
-    sub_font = ImageFont.truetype(FONT_BOLD, 40)
-    sub = "MPC KIT COLLECTION · MADE FOR WEEZ"
+    rule_w = tw * 0.42
+    rule_y = ty + th + 36
+    draw.line([(W / 2 - rule_w / 2, rule_y), (W / 2 - 20, rule_y)], fill=(165, 139, 85), width=1)
+    draw.line([(W / 2 + 20, rule_y), (W / 2 + rule_w / 2, rule_y)], fill=(165, 139, 85), width=1)
+
+    sub_font = ImageFont.truetype(FONT_BOLD, 30)
+    sub = "M P C   K I T   C O L L E C T I O N   ·   M A D E   F O R   W E E Z"
     sbbox = draw.textbbox((0, 0), sub, font=sub_font)
     sw = sbbox[2] - sbbox[0]
-    draw.text(((W - sw) / 2, ty + th + 30), sub, font=sub_font, fill=(0, 220, 255))
+    draw.text(((W - sw) / 2, rule_y + 14), sub, font=sub_font, fill=(201, 168, 106))
     path = os.path.join(ROOT, "Shocker_Logo.png")
     img.save(path)
     print("wrote", path)
