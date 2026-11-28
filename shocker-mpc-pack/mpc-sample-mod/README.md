@@ -20,7 +20,25 @@ QEMU-based emulator first — `python3 lab.py autorun PKG.zip` runs an SD
 autorun package exactly as the real firmware would, with zero risk to your
 actual unit. See "Testing in the emulator" below.
 
-## Install
+## Install — firmware 1.4.x (this is you — confirmed)
+
+Firmware 1.4 has its own **official** Akai feature for this, simpler than
+1.3.0.12's: no folder, no hash file, just a script at the card root.
+
+1. On the MPC: **SHIFT + PAD 8** (MIDI Config) → turn on **Dev Enhancements
+   (Beta)**. This is what makes the device look for and offer to run an
+   autorun script at all on 1.4.x.
+2. Copy both files from `fw1.4-root/` — `autorun.sh` and
+   `shocker_splash.raw` — straight onto the microSD card's **root** (not
+   inside any folder).
+3. Insert the card, power cycle. The firmware should prompt you to confirm
+   running it (per Akai's own Dev Enhancements flow).
+4. Watch the first boot — see "Watch the first boot" below.
+
+To remove: delete `autorun.sh` from the card root, or turn Dev Enhancements
+back off.
+
+## Install — firmware 1.3.0.12 (not your device, kept for reference)
 
 1. Copy the `code/splash/` folder onto your microSD card's root, and rename
    it to exactly `autorun` (see `../MODS_README.txt` at the repo root for
