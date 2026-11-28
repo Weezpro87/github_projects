@@ -1,0 +1,30 @@
+# Third-party notices
+
+## tools/splash_raw_reference.py
+
+Unmodified copy of `scripts/splash_raw.py` from
+https://github.com/orrpunk-art/virtual-mpc-sample, used only to cross-check
+`tools/make_splash.py`'s output (see `tools/verify_splash_format.py`). Not
+shipped to the SD card — development/verification use only.
+
+License: MIT, copyright (c) 2026 orrpunk-art. Full text in
+`tools/VIRTUAL_MPC_SAMPLE_LICENSE.txt`.
+
+## Patterns referenced (not copied) from Daniel-Hillman/mpc-sample-agent-mod-guide
+
+`code/splash/autorun.sh`'s structure (stop the stock `ac50.service`, run a
+RAM/device-local operation, always restart the stock service via a trap/
+ExecStopPost-equivalent) follows the same approach documented in that
+project's `code/device/run_in_ram.sh` and `code/device/restore_stock.sh`,
+and its `docs/SAFETY.md`. No code from that repository is copied here;
+this is an independent script written to the same proven pattern.
+
+https://github.com/Daniel-Hillman/mpc-sample-agent-mod-guide — see that
+repo's own LICENSE and LICENSE-DOCS.md for its terms.
+
+## Everything else in this folder
+
+Original work, written for this project: `tools/make_splash.py`,
+`tools/build_splash_art.py`, `tools/verify_splash_format.py`,
+`code/splash/autorun.sh`, `code/splash/shocker_splash.raw` (generated from
+original artwork), and this file.

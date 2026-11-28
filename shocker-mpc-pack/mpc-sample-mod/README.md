@@ -1,0 +1,78 @@
+# SHOCKER — Weez Pop · Akai MPC Sample Mod
+
+A real, from-scratch autorun mod for the Akai MPC Sample (AC50), built on
+verified community research rather than guesswork. First feature: a
+personalized "SHOCKER — WEEZ POP" boot splash. SD-card only — no SSH, no
+root shell, nothing installed on your computer required to use it.
+
+## What's verified vs. not
+
+| Piece | Status |
+| --- | --- |
+| Splash image byte format (320×240, raw XRGB8888) | **Verified** — matches an independent reference decoder byte-for-byte. See `tools/verify_splash_format.py`. |
+| `autorun.sh`'s logic (stop app → write frame → wait → restart app) | Written from the same patterns proven elsewhere on this device (stopping/starting `ac50.service`, RAM-only, always restores stock via a trap). **Not yet run on physical hardware.** |
+| Live per-frame screen theming (recoloring the whole UI, not just a splash) | **Not attempted here.** The community guide this is built on shipped it, but only after supervised on-device testing this project deliberately isn't doing. See "What's next" below. |
+
+## Install
+
+1. Copy the `code/splash/` folder onto your microSD card's root, and rename
+   it to exactly `autorun` (see `../MODS_README.txt` at the repo root for
+   how this coexists with other mods like SampQOL — only one folder can be
+   named `autorun` at a time).
+2. Power cycle the MPC Sample with the card in.
+3. **Watch the first boot.** You should see the SHOCKER splash for about
+   3 seconds, then the stock app starts normally. If anything looks wrong
+   (stuck screen, no sound after boot), remove the SD card and power on
+   again — that always returns the unit to stock, untouched.
+4. If it works, it'll do the same thing on every boot from then on.
+
+To turn it off: rename `autorun` back to something else (e.g.
+`autorun-shocker-splash`), or drop an empty file named `DISABLE_MODS` at
+the card's top level.
+
+## Why it's built this way
+
+Every unsafe thing a boot-time mod could do is something this one
+deliberately avoids:
+
+- **No writes to protected storage.** The only device file touched is the
+  live framebuffer (`/dev/fb0`), and only for a few seconds. Nothing here
+  touches the root filesystem, the boot partitions, or `/factory` — those
+  are signed/verified on this device, and a mistake there can stop it
+  booting. This mod never goes near them.
+- **Sequential, not concurrent.** The stock app is stopped *before* the
+  splash is drawn, and restarted *after* — this mod never fights the stock
+  app for the screen while it's running, which is where a community
+  project researching this device actually got a freeze during
+  development (see Sources).
+- **Guaranteed restore.** A shell `trap` restarts the stock app no matter
+  how the script ends — normal completion, a failed write, or a kill
+  signal.
+
+## What's next (needs supervised testing, not done yet)
+
+A live, whole-screen color theme (matching Shocker's gold/black look,
+applied to every stock screen, not just a splash) has been **proven
+possible** by another modder on real hardware — see Sources — using a
+shadow-copy-the-frame-and-recolor technique. It needs short, supervised
+test sessions on the actual unit to verify timing and screen-ownership
+safety, which this project is intentionally not doing right now. If that
+changes, `docs/` has the safety protocol to follow, and the color-math
+side of it (which doesn't need the device at all) can be built and fully
+host-tested in advance.
+
+## Sources
+
+This mod is built using patterns and tools documented by:
+
+- [Daniel-Hillman/mpc-sample-agent-mod-guide](https://github.com/Daniel-Hillman/mpc-sample-agent-mod-guide) —
+  the safety rules, device findings, and the "stop app / run in RAM / restart
+  app" pattern this mod's `autorun.sh` follows.
+- [orrpunk-art/virtual-mpc-sample](https://github.com/orrpunk-art/virtual-mpc-sample) —
+  `tools/splash_raw_reference.py` here is a copy of its MIT-licensed
+  `scripts/splash_raw.py`, used to confirm this mod's splash converter
+  produces the exact right byte format.
+
+Neither project is copied wholesale; see `NOTICES.md` for exact file-level
+credit. This mod contains no Akai firmware, boot images, or keys, and isn't
+affiliated with or endorsed by Akai Professional / inMusic Brands.
