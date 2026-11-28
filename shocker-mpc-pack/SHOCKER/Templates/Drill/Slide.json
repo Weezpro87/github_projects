@@ -1,0 +1,45 @@
+{
+  "lanes": [
+    "KICK",
+    "SNARE",
+    "CLAP",
+    "HAT_CLOSED",
+    "HAT_OPEN",
+    "BASS"
+  ],
+  "name": "Slide",
+  "bpm": 142,
+  "steps": {
+    "KICK": [
+      0,
+      10
+    ],
+    "CLAP": [
+      4,
+      12
+    ],
+    "HAT_CLOSED": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "BASS": [
+      0,
+      10
+    ]
+  },
+  "tip": "Drill 808s glide between notes instead of retriggering \u2014 fewer, longer bass hits, and let the pitch slide do the movement."
+}

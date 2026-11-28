@@ -1,0 +1,601 @@
+{
+  "genres": {
+    "Trap": {
+      "bpm": 140,
+      "color": [
+        255,
+        90,
+        30
+      ],
+      "samples": [
+        {
+          "pad": "KICK",
+          "category": "Kicks",
+          "rel_path": "Samples/Kicks/SHOCKER_TRAP_KICK.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/Trap/Samples/Kicks/SHOCKER_TRAP_KICK.WAV"
+        },
+        {
+          "pad": "KICK_ALT",
+          "category": "Kicks",
+          "rel_path": "Samples/Kicks/SHOCKER_TRAP_KICK_ALT.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/Trap/Samples/Kicks/SHOCKER_TRAP_KICK_ALT.WAV"
+        },
+        {
+          "pad": "SNARE",
+          "category": "SnaresClaps",
+          "rel_path": "Samples/SnaresClaps/SHOCKER_TRAP_SNARE.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/Trap/Samples/SnaresClaps/SHOCKER_TRAP_SNARE.WAV"
+        },
+        {
+          "pad": "CLAP",
+          "category": "SnaresClaps",
+          "rel_path": "Samples/SnaresClaps/SHOCKER_TRAP_CLAP.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/Trap/Samples/SnaresClaps/SHOCKER_TRAP_CLAP.WAV"
+        },
+        {
+          "pad": "HAT_CLOSED",
+          "category": "Hats",
+          "rel_path": "Samples/Hats/SHOCKER_TRAP_HAT_CLOSED.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/Trap/Samples/Hats/SHOCKER_TRAP_HAT_CLOSED.WAV"
+        },
+        {
+          "pad": "HAT_OPEN",
+          "category": "Hats",
+          "rel_path": "Samples/Hats/SHOCKER_TRAP_HAT_OPEN.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/Trap/Samples/Hats/SHOCKER_TRAP_HAT_OPEN.WAV"
+        },
+        {
+          "pad": "HAT_ROLL",
+          "category": "Hats",
+          "rel_path": "Samples/Hats/SHOCKER_TRAP_HAT_ROLL.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/Trap/Samples/Hats/SHOCKER_TRAP_HAT_ROLL.WAV"
+        },
+        {
+          "pad": "BASS",
+          "category": "Bass808",
+          "rel_path": "Samples/Bass808/SHOCKER_TRAP_BASS.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/Trap/Samples/Bass808/SHOCKER_TRAP_BASS.WAV"
+        },
+        {
+          "pad": "PERC1",
+          "category": "PercsFX",
+          "rel_path": "Samples/PercsFX/SHOCKER_TRAP_PERC1.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/Trap/Samples/PercsFX/SHOCKER_TRAP_PERC1.WAV"
+        },
+        {
+          "pad": "PERC2",
+          "category": "PercsFX",
+          "rel_path": "Samples/PercsFX/SHOCKER_TRAP_PERC2.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/Trap/Samples/PercsFX/SHOCKER_TRAP_PERC2.WAV"
+        },
+        {
+          "pad": "FX",
+          "category": "PercsFX",
+          "rel_path": "Samples/PercsFX/SHOCKER_TRAP_FX.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/Trap/Samples/PercsFX/SHOCKER_TRAP_FX.WAV"
+        },
+        {
+          "pad": "TEXTURE",
+          "category": "PercsFX",
+          "rel_path": "Samples/PercsFX/SHOCKER_TRAP_TEXTURE.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/Trap/Samples/PercsFX/SHOCKER_TRAP_TEXTURE.WAV"
+        }
+      ]
+    },
+    "BoomBap": {
+      "bpm": 92,
+      "color": [
+        240,
+        180,
+        50
+      ],
+      "samples": [
+        {
+          "pad": "KICK",
+          "category": "Kicks",
+          "rel_path": "Samples/Kicks/SHOCKER_BOOMBAP_KICK.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/BoomBap/Samples/Kicks/SHOCKER_BOOMBAP_KICK.WAV"
+        },
+        {
+          "pad": "KICK_ALT",
+          "category": "Kicks",
+          "rel_path": "Samples/Kicks/SHOCKER_BOOMBAP_KICK_ALT.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/BoomBap/Samples/Kicks/SHOCKER_BOOMBAP_KICK_ALT.WAV"
+        },
+        {
+          "pad": "SNARE",
+          "category": "SnaresClaps",
+          "rel_path": "Samples/SnaresClaps/SHOCKER_BOOMBAP_SNARE.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/BoomBap/Samples/SnaresClaps/SHOCKER_BOOMBAP_SNARE.WAV"
+        },
+        {
+          "pad": "CLAP",
+          "category": "SnaresClaps",
+          "rel_path": "Samples/SnaresClaps/SHOCKER_BOOMBAP_CLAP.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/BoomBap/Samples/SnaresClaps/SHOCKER_BOOMBAP_CLAP.WAV"
+        },
+        {
+          "pad": "HAT_CLOSED",
+          "category": "Hats",
+          "rel_path": "Samples/Hats/SHOCKER_BOOMBAP_HAT_CLOSED.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/BoomBap/Samples/Hats/SHOCKER_BOOMBAP_HAT_CLOSED.WAV"
+        },
+        {
+          "pad": "HAT_OPEN",
+          "category": "Hats",
+          "rel_path": "Samples/Hats/SHOCKER_BOOMBAP_HAT_OPEN.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/BoomBap/Samples/Hats/SHOCKER_BOOMBAP_HAT_OPEN.WAV"
+        },
+        {
+          "pad": "HAT_ROLL",
+          "category": "Hats",
+          "rel_path": "Samples/Hats/SHOCKER_BOOMBAP_HAT_ROLL.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/BoomBap/Samples/Hats/SHOCKER_BOOMBAP_HAT_ROLL.WAV"
+        },
+        {
+          "pad": "BASS",
+          "category": "Bass808",
+          "rel_path": "Samples/Bass808/SHOCKER_BOOMBAP_BASS.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/BoomBap/Samples/Bass808/SHOCKER_BOOMBAP_BASS.WAV"
+        },
+        {
+          "pad": "PERC1",
+          "category": "PercsFX",
+          "rel_path": "Samples/PercsFX/SHOCKER_BOOMBAP_PERC1.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/BoomBap/Samples/PercsFX/SHOCKER_BOOMBAP_PERC1.WAV"
+        },
+        {
+          "pad": "PERC2",
+          "category": "PercsFX",
+          "rel_path": "Samples/PercsFX/SHOCKER_BOOMBAP_PERC2.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/BoomBap/Samples/PercsFX/SHOCKER_BOOMBAP_PERC2.WAV"
+        },
+        {
+          "pad": "FX",
+          "category": "PercsFX",
+          "rel_path": "Samples/PercsFX/SHOCKER_BOOMBAP_FX.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/BoomBap/Samples/PercsFX/SHOCKER_BOOMBAP_FX.WAV"
+        },
+        {
+          "pad": "TEXTURE",
+          "category": "PercsFX",
+          "rel_path": "Samples/PercsFX/SHOCKER_BOOMBAP_TEXTURE.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/BoomBap/Samples/PercsFX/SHOCKER_BOOMBAP_TEXTURE.WAV"
+        }
+      ]
+    },
+    "LoFi": {
+      "bpm": 75,
+      "color": [
+        120,
+        170,
+        255
+      ],
+      "samples": [
+        {
+          "pad": "KICK",
+          "category": "Kicks",
+          "rel_path": "Samples/Kicks/SHOCKER_LOFI_KICK.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/LoFi/Samples/Kicks/SHOCKER_LOFI_KICK.WAV"
+        },
+        {
+          "pad": "KICK_ALT",
+          "category": "Kicks",
+          "rel_path": "Samples/Kicks/SHOCKER_LOFI_KICK_ALT.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/LoFi/Samples/Kicks/SHOCKER_LOFI_KICK_ALT.WAV"
+        },
+        {
+          "pad": "SNARE",
+          "category": "SnaresClaps",
+          "rel_path": "Samples/SnaresClaps/SHOCKER_LOFI_SNARE.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/LoFi/Samples/SnaresClaps/SHOCKER_LOFI_SNARE.WAV"
+        },
+        {
+          "pad": "CLAP",
+          "category": "SnaresClaps",
+          "rel_path": "Samples/SnaresClaps/SHOCKER_LOFI_CLAP.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/LoFi/Samples/SnaresClaps/SHOCKER_LOFI_CLAP.WAV"
+        },
+        {
+          "pad": "HAT_CLOSED",
+          "category": "Hats",
+          "rel_path": "Samples/Hats/SHOCKER_LOFI_HAT_CLOSED.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/LoFi/Samples/Hats/SHOCKER_LOFI_HAT_CLOSED.WAV"
+        },
+        {
+          "pad": "HAT_OPEN",
+          "category": "Hats",
+          "rel_path": "Samples/Hats/SHOCKER_LOFI_HAT_OPEN.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/LoFi/Samples/Hats/SHOCKER_LOFI_HAT_OPEN.WAV"
+        },
+        {
+          "pad": "HAT_ROLL",
+          "category": "Hats",
+          "rel_path": "Samples/Hats/SHOCKER_LOFI_HAT_ROLL.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/LoFi/Samples/Hats/SHOCKER_LOFI_HAT_ROLL.WAV"
+        },
+        {
+          "pad": "BASS",
+          "category": "Bass808",
+          "rel_path": "Samples/Bass808/SHOCKER_LOFI_BASS.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/LoFi/Samples/Bass808/SHOCKER_LOFI_BASS.WAV"
+        },
+        {
+          "pad": "PERC1",
+          "category": "PercsFX",
+          "rel_path": "Samples/PercsFX/SHOCKER_LOFI_PERC1.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/LoFi/Samples/PercsFX/SHOCKER_LOFI_PERC1.WAV"
+        },
+        {
+          "pad": "PERC2",
+          "category": "PercsFX",
+          "rel_path": "Samples/PercsFX/SHOCKER_LOFI_PERC2.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/LoFi/Samples/PercsFX/SHOCKER_LOFI_PERC2.WAV"
+        },
+        {
+          "pad": "FX",
+          "category": "PercsFX",
+          "rel_path": "Samples/PercsFX/SHOCKER_LOFI_FX.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/LoFi/Samples/PercsFX/SHOCKER_LOFI_FX.WAV"
+        },
+        {
+          "pad": "TEXTURE",
+          "category": "PercsFX",
+          "rel_path": "Samples/PercsFX/SHOCKER_LOFI_TEXTURE.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/LoFi/Samples/PercsFX/SHOCKER_LOFI_TEXTURE.WAV"
+        }
+      ]
+    },
+    "Drill": {
+      "bpm": 142,
+      "color": [
+        190,
+        70,
+        255
+      ],
+      "samples": [
+        {
+          "pad": "KICK",
+          "category": "Kicks",
+          "rel_path": "Samples/Kicks/SHOCKER_DRILL_KICK.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/Drill/Samples/Kicks/SHOCKER_DRILL_KICK.WAV"
+        },
+        {
+          "pad": "KICK_ALT",
+          "category": "Kicks",
+          "rel_path": "Samples/Kicks/SHOCKER_DRILL_KICK_ALT.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/Drill/Samples/Kicks/SHOCKER_DRILL_KICK_ALT.WAV"
+        },
+        {
+          "pad": "SNARE",
+          "category": "SnaresClaps",
+          "rel_path": "Samples/SnaresClaps/SHOCKER_DRILL_SNARE.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/Drill/Samples/SnaresClaps/SHOCKER_DRILL_SNARE.WAV"
+        },
+        {
+          "pad": "CLAP",
+          "category": "SnaresClaps",
+          "rel_path": "Samples/SnaresClaps/SHOCKER_DRILL_CLAP.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/Drill/Samples/SnaresClaps/SHOCKER_DRILL_CLAP.WAV"
+        },
+        {
+          "pad": "HAT_CLOSED",
+          "category": "Hats",
+          "rel_path": "Samples/Hats/SHOCKER_DRILL_HAT_CLOSED.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/Drill/Samples/Hats/SHOCKER_DRILL_HAT_CLOSED.WAV"
+        },
+        {
+          "pad": "HAT_OPEN",
+          "category": "Hats",
+          "rel_path": "Samples/Hats/SHOCKER_DRILL_HAT_OPEN.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/Drill/Samples/Hats/SHOCKER_DRILL_HAT_OPEN.WAV"
+        },
+        {
+          "pad": "HAT_ROLL",
+          "category": "Hats",
+          "rel_path": "Samples/Hats/SHOCKER_DRILL_HAT_ROLL.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/Drill/Samples/Hats/SHOCKER_DRILL_HAT_ROLL.WAV"
+        },
+        {
+          "pad": "BASS",
+          "category": "Bass808",
+          "rel_path": "Samples/Bass808/SHOCKER_DRILL_BASS.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/Drill/Samples/Bass808/SHOCKER_DRILL_BASS.WAV"
+        },
+        {
+          "pad": "PERC1",
+          "category": "PercsFX",
+          "rel_path": "Samples/PercsFX/SHOCKER_DRILL_PERC1.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/Drill/Samples/PercsFX/SHOCKER_DRILL_PERC1.WAV"
+        },
+        {
+          "pad": "PERC2",
+          "category": "PercsFX",
+          "rel_path": "Samples/PercsFX/SHOCKER_DRILL_PERC2.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/Drill/Samples/PercsFX/SHOCKER_DRILL_PERC2.WAV"
+        },
+        {
+          "pad": "FX",
+          "category": "PercsFX",
+          "rel_path": "Samples/PercsFX/SHOCKER_DRILL_FX.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/Drill/Samples/PercsFX/SHOCKER_DRILL_FX.WAV"
+        },
+        {
+          "pad": "TEXTURE",
+          "category": "PercsFX",
+          "rel_path": "Samples/PercsFX/SHOCKER_DRILL_TEXTURE.WAV",
+          "path": "/home/user/github_projects/shocker-mpc-pack/SHOCKER/Drill/Samples/PercsFX/SHOCKER_DRILL_TEXTURE.WAV"
+        }
+      ]
+    }
+  },
+  "templates": {
+    "Trap": [
+      {
+        "name": "Basic Trap",
+        "bpm": 140,
+        "steps": {
+          "KICK": [
+            0,
+            6,
+            10
+          ],
+          "CLAP": [
+            4,
+            12
+          ],
+          "HAT_CLOSED": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15
+          ],
+          "HAT_OPEN": [
+            14
+          ],
+          "BASS": [
+            0,
+            10
+          ]
+        },
+        "tip": "Claps land on 2 & 4, hats run dense 16ths with one open-hat accent, and the 808 doubles the kick so the low end locks together."
+      },
+      {
+        "name": "Triplet Pocket",
+        "bpm": 145,
+        "steps": {
+          "KICK": [
+            0,
+            7,
+            10
+          ],
+          "CLAP": [
+            4,
+            12
+          ],
+          "HAT_CLOSED": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "HAT_OPEN": [
+            3,
+            11
+          ],
+          "BASS": [
+            0,
+            7
+          ]
+        },
+        "tip": "Sparser hats leave room for a HAT_ROLL one-shot from the pad grid \u2014 drop it right before the clap for a classic trap fill."
+      }
+    ],
+    "BoomBap": [
+      {
+        "name": "Classic Boom Bap",
+        "bpm": 92,
+        "steps": {
+          "KICK": [
+            0,
+            10
+          ],
+          "SNARE": [
+            4,
+            12
+          ],
+          "HAT_CLOSED": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "BASS": [
+            0
+          ]
+        },
+        "tip": "Boom bap lives in the swing. Keep hats on straight 8ths and let the kick/snare talk \u2014 the low end stays mono so it hits hard on anything."
+      },
+      {
+        "name": "Dusty Swing",
+        "bpm": 90,
+        "steps": {
+          "KICK": [
+            0,
+            6,
+            10
+          ],
+          "SNARE": [
+            4,
+            12
+          ],
+          "HAT_CLOSED": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "BASS": [
+            0,
+            6
+          ]
+        },
+        "tip": "Programmed straight here \u2014 nudge the second kick a touch late in MPC's timing correction and you'll feel real human swing."
+      }
+    ],
+    "LoFi": [
+      {
+        "name": "Chill",
+        "bpm": 75,
+        "steps": {
+          "KICK": [
+            0,
+            9
+          ],
+          "SNARE": [
+            4,
+            12
+          ],
+          "HAT_CLOSED": [
+            0,
+            4,
+            8,
+            12
+          ],
+          "BASS": [
+            0
+          ]
+        },
+        "tip": "Lo-fi wants empty space. Fewer hats, a soft snare, and layer the TEXTURE one-shot underneath the loop for that dusty bed."
+      },
+      {
+        "name": "Dusty Off-Beat",
+        "bpm": 70,
+        "steps": {
+          "KICK": [
+            0,
+            10
+          ],
+          "SNARE": [
+            4,
+            12
+          ],
+          "HAT_CLOSED": [
+            2,
+            6,
+            10,
+            14
+          ],
+          "BASS": [
+            0
+          ]
+        },
+        "tip": "Hats land off the downbeat instead of on it \u2014 that's what gives lo-fi its head-nod laziness."
+      }
+    ],
+    "Drill": [
+      {
+        "name": "Slide",
+        "bpm": 142,
+        "steps": {
+          "KICK": [
+            0,
+            10
+          ],
+          "CLAP": [
+            4,
+            12
+          ],
+          "HAT_CLOSED": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "BASS": [
+            0,
+            10
+          ]
+        },
+        "tip": "Drill 808s glide between notes instead of retriggering \u2014 fewer, longer bass hits, and let the pitch slide do the movement."
+      },
+      {
+        "name": "Triplet Fill",
+        "bpm": 140,
+        "steps": {
+          "KICK": [
+            0,
+            7,
+            10
+          ],
+          "CLAP": [
+            4,
+            12
+          ],
+          "HAT_CLOSED": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14
+          ],
+          "BASS": [
+            0,
+            7
+          ]
+        },
+        "tip": "Dense triplet-feel hats plus a sliding 808 is the UK drill signature \u2014 grab a HAT_ROLL for fills between phrases."
+      }
+    ]
+  },
+  "lanes": [
+    "KICK",
+    "SNARE",
+    "CLAP",
+    "HAT_CLOSED",
+    "HAT_OPEN",
+    "BASS"
+  ]
+}
