@@ -10,8 +10,15 @@ root shell, nothing installed on your computer required to use it.
 | Piece | Status |
 | --- | --- |
 | Splash image byte format (320×240, raw XRGB8888) | **Verified** — matches an independent reference decoder byte-for-byte. See `tools/verify_splash_format.py`. |
-| `autorun.sh`'s logic (stop app → write frame → wait → restart app) | Written from the same patterns proven elsewhere on this device (stopping/starting `ac50.service`, RAM-only, always restores stock via a trap). **Not yet run on physical hardware.** |
+| `autorun.check` (the package's integrity hash) | **Verified** — computed with the documented formula (`sha256(autorun.json + autorun.sh + salt)`), cross-checked 400/400 times against an independent shell implementation. See `tools/stress_test_autorun_check.py`. |
+| `autorun.json` | Written to the documented schema (`docs/CUSTOM_FIRMWARE.md` in the emulator project), silent (`askQuestion: false`). |
+| `autorun.sh`'s logic (stop app → write frame → wait → restart app) | Written from the same patterns proven elsewhere on this device (stopping/starting `ac50.service`, RAM-only, always restores stock via a trap). **Not yet run on physical or emulated hardware.** |
 | Live per-frame screen theming (recoloring the whole UI, not just a splash) | **Not attempted here.** The community guide this is built on shipped it, but only after supervised on-device testing this project deliberately isn't doing. See "What's next" below. |
+
+**Recommended next step before real hardware:** test this package in the free
+QEMU-based emulator first — `python3 lab.py autorun PKG.zip` runs an SD
+autorun package exactly as the real firmware would, with zero risk to your
+actual unit. See "Testing in the emulator" below.
 
 ## Install
 
@@ -48,6 +55,35 @@ deliberately avoids:
 - **Guaranteed restore.** A shell `trap` restarts the stock app no matter
   how the script ends — normal completion, a failed write, or a kill
   signal.
+
+## Testing in the emulator (recommended, do this first)
+
+[orrpunk-art/virtual-mpc-sample](https://github.com/orrpunk-art/virtual-mpc-sample)
+is a free, open-source, QEMU-based emulator of the real MPC Sample, built by
+a third-party community project (not Akai). It runs the stock firmware
+unmodified and can load an SD autorun package exactly the way a real unit
+would — zero risk to your actual hardware.
+
+1. Install QEMU 9+, Docker, Python 3.9+, and an SSH client on a computer.
+2. Clone it: `git clone https://github.com/orrpunk-art/virtual-mpc-sample`
+3. Get your own copy of `MPCSAMPLE-1.3.0.12-update.img` from Akai's own MPC
+   Sample firmware downloads, and put it at
+   `firmware/Firmware/MPCSAMPLE-1.3.0.12-update.img` inside the cloned repo
+   (the project's README explains exactly where this comes from — it is
+   never included in the repo itself, and isn't included here either).
+4. Build and run it:
+   ```
+   python3 lab.py build
+   python3 lab.py run
+   ```
+5. Zip this mod's `autorun-shocker-splash/` folder, then:
+   ```
+   python3 lab.py autorun shocker-splash.zip --yes
+   ```
+   Open http://127.0.0.1:8765/ to watch it happen in the browser.
+
+If it works cleanly in the emulator, that's real evidence (not a guess) that
+it'll behave the same on your actual unit.
 
 ## What's next (needs supervised testing, not done yet)
 

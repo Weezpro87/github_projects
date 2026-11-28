@@ -10,6 +10,15 @@ shipped to the SD card — development/verification use only.
 License: MIT, copyright (c) 2026 orrpunk-art. Full text in
 `tools/VIRTUAL_MPC_SAMPLE_LICENSE.txt`.
 
+## autorun.json schema and the autorun.check formula
+
+The `autorun.json` schema and the `autorun.check` formula
+(`sha256(autorun.json + autorun.sh + salt)`, salt value included) are
+documented in `docs/CUSTOM_FIRMWARE.md` of
+https://github.com/orrpunk-art/virtual-mpc-sample (MIT). No code was copied;
+`tools/make_autorun_check.py` and `code/splash/autorun.json` here are
+original, written to that documented format.
+
 ## Patterns referenced (not copied) from Daniel-Hillman/mpc-sample-agent-mod-guide
 
 `code/splash/autorun.sh`'s structure (stop the stock `ac50.service`, run a
