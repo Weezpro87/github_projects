@@ -1,18 +1,25 @@
 # SHOCKER — Weez Pop · Akai MPC Sample Mod
 
-A real, from-scratch autorun mod for the Akai MPC Sample (AC50), built on
-verified community research rather than guesswork. First feature: a
-personalized "SHOCKER — WEEZ POP" boot splash. SD-card only — no SSH, no
-root shell, nothing installed on your computer required to use it.
+Real, from-scratch additions for the Akai MPC Sample (AC50/AZ07), built on
+verified community research and Akai's own official plugin SDK rather than
+guesswork.
+
+- **[SHOCKER FX](plugins/SHOCKER%20FX/)** — a real 3-mode character effect
+  (Dirty / Warm / Clean) built with Akai's official MPC Plugin SDK. This is
+  the main feature: an actual sound-shaping tool for daily production use,
+  not just cosmetics.
+- A personalized "SHOCKER — WEEZ POP" boot splash (SD-card autorun, no SSH,
+  no root shell needed).
 
 ## What's verified vs. not
 
 | Piece | Status |
 | --- | --- |
+| **SHOCKER FX** (the plugin) | **Built and tested, PASS.** Official SDK build + validator: 0 errors. The SDK's own VST2 host simulator (`host_sim`): 20/20 checks passed, 0 warnings, across 5 different random seeds (100 checks total) — load sequence, block-size changes, parameter sweep, state save/restore, in-place processing, NaN/Inf/clipping/denormal checks. See `plugins/SHOCKER FX/README.md`. **Not yet run on physical or emulated hardware** — recommended next step: the QEMU emulator (below), then real hardware. |
 | Splash image byte format (320×240, raw XRGB8888) | **Verified** — matches an independent reference decoder byte-for-byte. See `tools/verify_splash_format.py`. |
-| `autorun.check` (the package's integrity hash) | **Verified** — computed with the documented formula (`sha256(autorun.json + autorun.sh + salt)`), cross-checked 400/400 times against an independent shell implementation. See `tools/stress_test_autorun_check.py`. |
+| `autorun.check` (the splash package's integrity hash) | **Verified** — computed with the documented formula (`sha256(autorun.json + autorun.sh + salt)`), cross-checked 400/400 times against an independent shell implementation. See `tools/stress_test_autorun_check.py`. |
 | `autorun.json` | Written to the documented schema (`docs/CUSTOM_FIRMWARE.md` in the emulator project), silent (`askQuestion: false`). |
-| `autorun.sh`'s logic (stop app → write frame → wait → restart app) | Written from the same patterns proven elsewhere on this device (stopping/starting `ac50.service`, RAM-only, always restores stock via a trap). **Not yet run on physical or emulated hardware.** |
+| Splash `autorun.sh`'s logic (stop app → write frame → wait → restart app) | Written from the same patterns proven elsewhere on this device (stopping/starting `ac50.service`, RAM-only, always restores stock via a trap). **Not yet run on physical or emulated hardware.** |
 | Live per-frame screen theming (recoloring the whole UI, not just a splash) | **Not attempted here.** The community guide this is built on shipped it, but only after supervised on-device testing this project deliberately isn't doing. See "What's next" below. |
 
 **Recommended next step before real hardware:** test this package in the free
@@ -20,7 +27,24 @@ QEMU-based emulator first — `python3 lab.py autorun PKG.zip` runs an SD
 autorun package exactly as the real firmware would, with zero risk to your
 actual unit. See "Testing in the emulator" below.
 
-## Install — firmware 1.4.x (this is you — confirmed)
+## Install — SHOCKER FX (the plugin)
+
+1. On the MPC Sample: **MIDI Config** → **Dev Enhancements (Beta)** section →
+   turn on **Dev Enhancements (Beta)**, then **Custom Plug-In Support**.
+2. Connect via USB-C, and from the **Project** screen enter **SD Card
+   Access** mode — the card mounts as a drive on your computer.
+3. Copy `plugins/SHOCKER FX/build/Weez Pop - VST - SHOCKER FX/` onto the SD
+   card into a folder named exactly `VST2 Plugins` at the card's root
+   (create it if it's not there).
+4. Eject the card on the computer first, then exit SD Card Access mode on
+   the MPC.
+5. Add it as an insert or Input FX — look for **SHOCKER FX** at the bottom
+   of the FX Select list.
+
+Full details, the knob layout, and the DSP design are in
+`plugins/SHOCKER FX/README.md`.
+
+## Install — SHOCKER splash — firmware 1.4.x (this is you — confirmed)
 
 Firmware 1.4 has its own **official** Akai feature for this, simpler than
 1.3.0.12's: no folder, no hash file, just a script at the card root.
@@ -38,7 +62,7 @@ Firmware 1.4 has its own **official** Akai feature for this, simpler than
 To remove: delete `autorun.sh` from the card root, or turn Dev Enhancements
 back off.
 
-## Install — firmware 1.3.0.12 (not your device, kept for reference)
+## Install — SHOCKER splash — firmware 1.3.0.12 (not your device, kept for reference)
 
 1. Copy the `code/splash/` folder onto your microSD card's root, and rename
    it to exactly `autorun` (see `../MODS_README.txt` at the repo root for

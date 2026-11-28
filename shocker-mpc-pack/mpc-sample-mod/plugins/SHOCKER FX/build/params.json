@@ -1,0 +1,88 @@
+{
+  "name": "SHOCKER FX",
+  "vendor": "Weez Pop",
+  "uid": "W4ez",
+  "uidInt": 1463051642,
+  "version": 1000,
+  "isInstrument": false,
+  "numInputs": 2,
+  "numOutputs": 2,
+  "numPrograms": 3,
+  "programs": [
+    "Dirty",
+    "Warm",
+    "Clean"
+  ],
+  "params": [
+    {
+      "index": 0,
+      "id": null,
+      "name": "Drive",
+      "label": "%",
+      "display": "55",
+      "default": 0.55,
+      "automatable": true,
+      "kind": "int",
+      "choices": []
+    },
+    {
+      "index": 1,
+      "id": null,
+      "name": "Tone",
+      "label": "",
+      "display": "10",
+      "default": 0.55,
+      "automatable": true,
+      "kind": "int",
+      "choices": []
+    },
+    {
+      "index": 2,
+      "id": null,
+      "name": "Mix",
+      "label": "%",
+      "display": "100",
+      "default": 1.0,
+      "automatable": true,
+      "kind": "int",
+      "choices": []
+    },
+    {
+      "index": 3,
+      "id": null,
+      "name": "Mode",
+      "label": "",
+      "display": "Dirty",
+      "default": 0.0,
+      "automatable": true,
+      "kind": "choice",
+      "choices": [
+        "Dirty",
+        "Warm",
+        "Clean"
+      ]
+    },
+    {
+      "index": 4,
+      "id": null,
+      "name": "Texture",
+      "label": "%",
+      "display": "45",
+      "default": 0.45,
+      "automatable": true,
+      "kind": "int",
+      "choices": []
+    },
+    {
+      "index": 5,
+      "id": null,
+      "name": "Output",
+      "label": "dB",
+      "display": "-2.0",
+      "default": 0.416667,
+      "automatable": true,
+      "kind": "float",
+      "choices": []
+    }
+  ]
+}

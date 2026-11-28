@@ -1,5 +1,14 @@
 # Third-party notices
 
+## plugins/SHOCKER FX/
+
+Built with Akai's official MPC Plugin SDK:
+https://github.com/inmusic-software/mpc-plugin-builder-sdk (check that
+repository's own LICENSE for its terms). The SDK's framework headers
+(`framework/`) and build tooling are used as provided and not modified;
+`src/SHOCKERFX.cpp`, `plugin.json` and `ui.json` are original work written
+for this plugin.
+
 ## tools/splash_raw_reference.py
 
 Unmodified copy of `scripts/splash_raw.py` from
