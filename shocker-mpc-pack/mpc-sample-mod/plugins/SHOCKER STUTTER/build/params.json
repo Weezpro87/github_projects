@@ -1,0 +1,105 @@
+{
+  "name": "SHOCKER STUTTER",
+  "vendor": "Weez Pop",
+  "uid": "W0tQ",
+  "uidInt": 1462793297,
+  "version": 1000,
+  "isInstrument": false,
+  "numInputs": 2,
+  "numOutputs": 2,
+  "numPrograms": 3,
+  "programs": [
+    "Trap Chop",
+    "Drill Glitch",
+    "Subtle Roll"
+  ],
+  "params": [
+    {
+      "index": 0,
+      "id": null,
+      "name": "Division",
+      "label": "",
+      "display": "1/16",
+      "default": 0.25,
+      "automatable": true,
+      "kind": "choice",
+      "choices": [
+        "1/64",
+        "1/32T",
+        "1/32",
+        "1/16T",
+        "1/16",
+        "1/8T",
+        "1/16D",
+        "1/8",
+        "1/4T",
+        "1/8D",
+        "1/4",
+        "1/2T",
+        "1/4D",
+        "1/2",
+        "1/2D",
+        "1/1",
+        "2/1"
+      ]
+    },
+    {
+      "index": 1,
+      "id": null,
+      "name": "Repeats",
+      "label": "",
+      "display": "4",
+      "default": 0.428571,
+      "automatable": true,
+      "kind": "int",
+      "choices": []
+    },
+    {
+      "index": 2,
+      "id": null,
+      "name": "Mix",
+      "label": "%",
+      "display": "100",
+      "default": 1.0,
+      "automatable": true,
+      "kind": "int",
+      "choices": []
+    },
+    {
+      "index": 3,
+      "id": null,
+      "name": "Smooth",
+      "label": "%",
+      "display": "20",
+      "default": 0.2,
+      "automatable": true,
+      "kind": "int",
+      "choices": []
+    },
+    {
+      "index": 4,
+      "id": null,
+      "name": "Decay",
+      "label": "%",
+      "display": "25",
+      "default": 0.25,
+      "automatable": true,
+      "kind": "int",
+      "choices": []
+    },
+    {
+      "index": 5,
+      "id": null,
+      "name": "Reverse",
+      "label": "",
+      "display": "Off",
+      "default": 0.0,
+      "automatable": true,
+      "kind": "bool",
+      "choices": [
+        "Off",
+        "On"
+      ]
+    }
+  ]
+}

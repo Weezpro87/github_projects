@@ -1,0 +1,29 @@
+{
+  "kit": "mpc-red",
+  "pages": [
+    {
+      "name": "MAIN",
+      "controls": [
+        { "param": "Division", "widget": "knob" },
+        { "param": "Repeats", "widget": "knob" },
+        { "param": "Mix", "widget": "knob" },
+        "empty"
+      ]
+    },
+    {
+      "name": "CHAR",
+      "controls": [
+        { "param": "Smooth", "widget": "knob" },
+        { "param": "Decay", "widget": "knob" },
+        { "param": "Reverse", "widget": "knob" },
+        "empty"
+      ]
+    }
+  ],
+  "style": {
+    "background": "ff0c0b0a",
+    "accent": "ffc9a25a",
+    "text": "ffeee8db",
+    "muted": "ffa99a7f"
+  }
+}

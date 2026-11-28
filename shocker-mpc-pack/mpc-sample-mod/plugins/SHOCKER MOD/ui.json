@@ -1,0 +1,29 @@
+{
+  "kit": "mpc-red",
+  "pages": [
+    {
+      "name": "MAIN",
+      "controls": [
+        { "param": "Rate", "widget": "knob" },
+        { "param": "Depth", "widget": "knob" },
+        { "param": "Target", "widget": "knob" },
+        "empty"
+      ]
+    },
+    {
+      "name": "SHAPE",
+      "controls": [
+        { "param": "Shape", "widget": "knob" },
+        { "param": "Mix", "widget": "knob" },
+        { "param": "Width", "widget": "knob" },
+        "empty"
+      ]
+    }
+  ],
+  "style": {
+    "background": "ff0c0b0a",
+    "accent": "ffc9a25a",
+    "text": "ffeee8db",
+    "muted": "ffa99a7f"
+  }
+}

@@ -4,10 +4,18 @@ Real, from-scratch additions for the Akai MPC Sample (AC50/AZ07), built on
 verified community research and Akai's own official plugin SDK rather than
 guesswork.
 
-- **[SHOCKER FX](plugins/SHOCKER%20FX/)** — a real 3-mode character effect
-  (Dirty / Warm / Clean) built with Akai's official MPC Plugin SDK. This is
-  the main feature: an actual sound-shaping tool for daily production use,
-  not just cosmetics.
+Three plugins, built with Akai's official MPC Plugin SDK — real sound-shaping
+tools for daily production, not cosmetics — plus a personalized boot splash:
+
+- **[SHOCKER FX](plugins/SHOCKER%20FX/)** — a 3-mode character effect (Dirty /
+  Warm / Clean).
+- **[SHOCKER MOD](plugins/SHOCKER%20MOD/)** — an LFO-driven filter / tremolo /
+  auto-pan effect. Grounded in real research: MPC Sample owners, in forum
+  threads and reviews, specifically ask for basic modulation (LFOs) — the
+  stock effects have none.
+- **[SHOCKER STUTTER](plugins/SHOCKER%20STUTTER/)** — a tempo-synced
+  buffer-repeat/glitch effect. A Trap/Drill production staple that's in
+  neither the stock effects nor other community mods for this device.
 - A personalized "SHOCKER — WEEZ POP" boot splash (SD-card autorun, no SSH,
   no root shell needed).
 
@@ -15,7 +23,7 @@ guesswork.
 
 | Piece | Status |
 | --- | --- |
-| **SHOCKER FX** (the plugin) | **Built and tested, PASS.** Official SDK build + validator: 0 errors. The SDK's own VST2 host simulator (`host_sim`): 20/20 checks passed, 0 warnings, across 5 different random seeds (100 checks total) — load sequence, block-size changes, parameter sweep, state save/restore, in-place processing, NaN/Inf/clipping/denormal checks. See `plugins/SHOCKER FX/README.md`. **Not yet run on physical or emulated hardware** — recommended next step: the QEMU emulator (below), then real hardware. |
+| **SHOCKER FX, SHOCKER MOD, SHOCKER STUTTER** (all 3 plugins) | **Built and tested, PASS.** Official SDK build + validator: 0 errors, each. The SDK's own VST2 host simulator (`host_sim`): 20/20 checks passed, 0 warnings, across 5 different random seeds **per plugin** (300 checks total across all 3) — load sequence, block-size changes, parameter sweep, state save/restore, in-place processing, NaN/Inf/clipping/denormal checks. See each plugin's own README. **Not yet run on physical or emulated hardware** — recommended next step: the QEMU emulator (below), then real hardware. |
 | Splash image byte format (320×240, raw XRGB8888) | **Verified** — matches an independent reference decoder byte-for-byte. See `tools/verify_splash_format.py`. |
 | `autorun.check` (the splash package's integrity hash) | **Verified** — computed with the documented formula (`sha256(autorun.json + autorun.sh + salt)`), cross-checked 400/400 times against an independent shell implementation. See `tools/stress_test_autorun_check.py`. |
 | `autorun.json` | Written to the documented schema (`docs/CUSTOM_FIRMWARE.md` in the emulator project), silent (`askQuestion: false`). |
@@ -27,22 +35,26 @@ QEMU-based emulator first — `python3 lab.py autorun PKG.zip` runs an SD
 autorun package exactly as the real firmware would, with zero risk to your
 actual unit. See "Testing in the emulator" below.
 
-## Install — SHOCKER FX (the plugin)
+## Install — the plugins (SHOCKER FX, MOD, STUTTER)
+
+Same steps for all three — install one or all of them side by side, each gets
+its own folder under `VST2 Plugins`:
 
 1. On the MPC Sample: **MIDI Config** → **Dev Enhancements (Beta)** section →
    turn on **Dev Enhancements (Beta)**, then **Custom Plug-In Support**.
 2. Connect via USB-C, and from the **Project** screen enter **SD Card
    Access** mode — the card mounts as a drive on your computer.
-3. Copy `plugins/SHOCKER FX/build/Weez Pop - VST - SHOCKER FX/` onto the SD
-   card into a folder named exactly `VST2 Plugins` at the card's root
-   (create it if it's not there).
+3. Copy `plugins/<Name>/build/Weez Pop - VST - <Name>/` onto the SD card
+   into a folder named exactly `VST2 Plugins` at the card's root (create it
+   if it's not there; copy each plugin's folder into it).
 4. Eject the card on the computer first, then exit SD Card Access mode on
    the MPC.
-5. Add it as an insert or Input FX — look for **SHOCKER FX** at the bottom
-   of the FX Select list.
+5. Add one as an insert or Input FX — look for **SHOCKER FX** / **SHOCKER
+   MOD** / **SHOCKER STUTTER** in the FX Select list.
 
-Full details, the knob layout, and the DSP design are in
-`plugins/SHOCKER FX/README.md`.
+Full details, the knob layout, and the DSP design for each are in that
+plugin's own README (`plugins/SHOCKER FX/README.md`,
+`plugins/SHOCKER MOD/README.md`, `plugins/SHOCKER STUTTER/README.md`).
 
 ## Install — SHOCKER splash — firmware 1.4.x (this is you — confirmed)
 
