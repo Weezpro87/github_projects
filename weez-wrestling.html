@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>WEEZ WRESTLING</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0710; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+  body { display: flex; align-items: center; justify-content: center; font-family: Impact, "Arial Black", sans-serif; }
+  canvas { display: block; image-rendering: auto; box-shadow: 0 0 40px #7b2ff755; }
+  #touch { position: fixed; inset: auto 0 0 0; height: 0; pointer-events: none; display: none; }
+  #touch.on { display: block; }
+  .pad { position: fixed; bottom: 14px; display: grid; gap: 8px; pointer-events: auto; }
+  .pad.left { left: 14px; grid-template-columns: repeat(3, 58px); grid-template-rows: repeat(2, 58px); }
+  .pad.right { right: 14px; grid-template-columns: repeat(2, 72px); grid-template-rows: repeat(2, 58px); }
+  .btn { border: 3px solid #000; border-radius: 14px; color: #fff; font: 15px Impact, "Arial Black", sans-serif; letter-spacing: 1px;
+         background: #7b2ff7cc; box-shadow: 3px 3px 0 #000; display: flex; align-items: center; justify-content: center; text-shadow: 2px 2px 0 #000; }
+  .btn:active, .btn.down { transform: translate(2px,2px); box-shadow: 1px 1px 0 #000; filter: brightness(1.3); }
+  .btn.y { background: #ffb400cc; } .btn.c { background: #00b4d8cc; } .btn.r { background: #e63946cc; } .btn.g { background: #2ec4b6cc; }
+  #music { position: fixed; top: 8px; right: 8px; z-index: 5; pointer-events: auto; padding: 4px 10px; font-size: 13px; border-radius: 10px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="960" height="540"></canvas>
+<button id="music" class="btn">♪ BEAT: ON</button>
+<div id="touch">
+  <div class="pad left">
+    <div></div><div class="btn" data-code="KeyW">▲</div><div></div>
+    <div class="btn" data-code="KeyA">◀</div><div class="btn" data-code="KeyS">BLK</div><div class="btn" data-code="KeyD">▶</div>
+  </div>
+  <div class="pad right">
+    <div class="btn y" data-code="KeyJ">PUNCH</div><div class="btn c" data-code="KeyK">KICK</div>
+    <div class="btn g" data-code="KeyL">GRAB</div><div class="btn r" data-code="KeyI">SPECIAL</div>
+  </div>
+</div>
+<script>
+"use strict";
+/* =========================================================
+   WEEZ WRESTLING — an original arcade wrestling game
+   One file. No libraries. Canvas + Web Audio.
+   ========================================================= */
+
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+const W = 960, H = 540, GY = 440, RL = 150, RR = 810;
+const FONT = 'Impact, "Arial Black", sans-serif';
+
+function fit() {
+  const s = Math.min(innerWidth / W, innerHeight / H);
+  cv.style.width = (W * s) + 'px';
+  cv.style.height = (H * s) + 'px';
+}
+addEventListener('resize', fit); fit();
+
+/* ---------------- ROSTER (original characters) ---------------- */
+const CHARS = [
+  { name: 'WEEZ', title: 'The Paint Slinger', skin: '#8d5524', trunks: '#7b2ff7', accent: '#ffd400', hair: 'mohawk',
+    pow: 1.0, spd: 4.3, def: 1.0, size: 1.0, special: 'SPRAY CAN SLAM', splat: ['#7b2ff7', '#ffd400', '#00e5ff', '#ff4d6d'] },
+  { name: 'MPC MAMMOTH', title: 'Heavyweight Beatmaker', skin: '#c68642', trunks: '#e63946', accent: '#222222', hair: 'bald',
+    pow: 1.3, spd: 3.0, def: 1.25, size: 1.14, special: '808 DROP', splat: ['#e63946', '#ffffff', '#222222'] },
+  { name: 'KID CROSSFADE', title: 'The Turntable Flyer', skin: '#f1c27d', trunks: '#00b4d8', accent: '#ff4d6d', hair: 'cap',
+    pow: 0.85, spd: 5.5, def: 0.85, size: 0.92, special: 'SCRATCH KICK', splat: ['#00b4d8', '#ff4d6d', '#ffffff'] },
+  { name: 'BIG BURNER', title: 'Wildstyle Grappler', skin: '#5c3a1e', trunks: '#2ec4b6', accent: '#ff9f1c', hair: 'locs',
+    pow: 1.12, spd: 3.8, def: 1.1, size: 1.05, special: 'BURNER BOMB', splat: ['#2ec4b6', '#ff9f1c', '#ffe66d'] },
+];
+
+/* ---------------- INPUT ---------------- */
+const held = new Set(), pressed = new Set();
+const KEYS = [
+  { left: ['KeyA'], right: ['KeyD'], up: ['KeyW'], down: ['KeyS'], punch: ['KeyJ'], kick: ['KeyK'], grab: ['KeyL'], special: ['KeyI', 'Space'] },
+  { left: ['ArrowLeft'], right: ['ArrowRight'], up: ['ArrowUp'], down: ['ArrowDown'],
+    punch: ['Numpad1', 'Comma'], kick: ['Numpad2', 'Period'], grab: ['Numpad3', 'Slash'], special: ['Numpad0', 'Quote'] },
+];
+function keyDown(code) { if (!held.has(code)) pressed.add(code); held.add(code); initAudio(); }
+function keyUp(code) { held.delete(code); }
+addEventListener('keydown', e => {
+  if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'Slash', 'Quote'].includes(e.code)) e.preventDefault();
+  keyDown(e.code);
+});
+addEventListener('keyup', e => keyUp(e.code));
+addEventListener('blur', () => held.clear());
+const isHeld = list => list.some(k => held.has(k));
+const wasPressed = list => list.some(k => pressed.has(k));
+function readInput(p) {
+  const k = KEYS[p];
+  const i = {
+    left: isHeld(k.left), right: isHeld(k.right), up: wasPressed(k.up), down: isHeld(k.down),
+    punch: wasPressed(k.punch), kick: wasPressed(k.kick), grab: wasPressed(k.grab), special: wasPressed(k.special),
+  };
+  i.mash = i.punch || i.kick || i.grab;
+  return i;
+}
+
+// Touch buttons
+const touchEl = document.getElementById('touch');
+if ('ontouchstart' in window || matchMedia('(pointer:coarse)').matches) touchEl.classList.add('on');
+touchEl.querySelectorAll('[data-code]').forEach(b => {
+  const code = b.dataset.code;
+  const on = e => { e.preventDefault(); b.classList.add('down'); keyDown(code); };
+  const off = e => { e.preventDefault(); b.classList.remove('down'); keyUp(code); };
+  b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off);
+  b.addEventListener('pointercancel', off); b.addEventListener('pointerleave', off);
+});
+
+// Canvas taps for menus
+let tap = null;
+cv.addEventListener('pointerdown', e => {
+  initAudio();
+  const r = cv.getBoundingClientRect();
+  tap = { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height };
+});
+
+/* ---------------- AUDIO (all synthesized) ---------------- */
+let AC = null, master = null, noiseBuf = null, musicOn = true, nextNote = 0, step16 = 0;
+function initAudio() {
+  if (AC) { if (AC.state === 'suspended') AC.resume(); return; }
+  try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
+  master = AC.createGain(); master.gain.value = 0.6; master.connect(AC.destination);
+  noiseBuf = AC.createBuffer(1, AC.sampleRate, AC.sampleRate);
+  const d = noiseBuf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  nextNote = AC.currentTime + 0.1;
+  setInterval(scheduler, 25);
+}
+function env(g, t, a, peak, dec) {
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(peak, t + a);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + a + dec);
+}
+function tone(type, f1, f2, dur, vol, t = AC.currentTime, dest = master) {
+  const o = AC.createOscillator(), g = AC.createGain();
+  o.type = type; o.frequency.setValueAtTime(f1, t);
+  if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  env(g, t, 0.005, vol, dur);
+  o.connect(g); g.connect(dest); o.start(t); o.stop(t + dur + 0.05);
+}
+function noise(dur, vol, ftype, freq, t = AC.currentTime, q = 1, dest = master, attack = 0.002) {
+  const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
+  s.buffer = noiseBuf; f.type = ftype; f.frequency.value = freq; f.Q.value = q;
+  env(g, t, attack, vol, dur);
+  s.connect(f); f.connect(g); g.connect(dest); s.start(t, Math.random() * 0.5); s.stop(t + attack + dur + 0.05);
+}
+function sfx(type) {
+  if (!AC) return;
+  const t = AC.currentTime;
+  switch (type) {
+    case 'swing': noise(0.08, 0.12, 'bandpass', 2500, t, 2); break;
+    case 'hit': tone('sine', 140, 45, 0.18, 0.8); noise(0.07, 0.5, 'bandpass', 1400, t, 1); break;
+    case 'block': tone('square', 320, 200, 0.06, 0.15); noise(0.04, 0.2, 'highpass', 3000); break;
+    case 'slam': tone('sine', 100, 28, 0.5, 1.0); noise(0.35, 0.7, 'lowpass', 600); break;
+    case 'count': tone('sine', 90, 40, 0.15, 0.7); noise(0.1, 0.6, 'lowpass', 1200); break;
+    case 'special': tone('sawtooth', 180, 1400, 0.4, 0.2); tone('square', 90, 700, 0.4, 0.12); break;
+    case 'select': tone('square', 660, 990, 0.08, 0.12); break;
+    case 'move': tone('square', 440, 0, 0.04, 0.08); break;
+    case 'crowd': noise(1.6, 0.25, 'bandpass', 900, t, 0.6, master, 0.4); noise(1.2, 0.12, 'bandpass', 2200, t, 0.8, master, 0.3); break;
+    case 'bell':
+      for (let k = 0; k < 3; k++) {
+        const tt = t + k * 0.22;
+        [880, 1320, 2210].forEach((f, i) => tone('sine', f, 0, 1.0, 0.25 / (i + 1), tt));
+      }
+      break;
+    case 'bell1': [880, 1320, 2210].forEach((f, i) => tone('sine', f, 0, 1.2, 0.3 / (i + 1))); break;
+  }
+}
+// Boom-bap loop at 92 BPM
+const BPM = 92, STEP = 60 / BPM / 4;
+const PAT = {
+  kick:  [1,0,0,0, 0,0,0,1, 0,0,1,0, 0,0,0,0],
+  snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1],
+  hat:   [1,0,1,0, 1,0,1,1, 1,0,1,0, 1,0,1,0],
+};
+const CHORDS = [[220, 261.6, 329.6, 392], [174.6, 220, 261.6, 329.6], [196, 246.9, 293.7, 349.2], [164.8, 207.7, 246.9, 293.7]];
+const BASS = [55, 43.65, 49, 41.2];
+function scheduler() {
+  if (!AC) return;
+  while (nextNote < AC.currentTime + 0.12) {
+    if (musicOn) playStep(step16, nextNote);
+    const swing = (step16 % 2 === 0) ? STEP * 1.16 : STEP * 0.84;
+    nextNote += swing; step16 = (step16 + 1) % 64;
+  }
+}
+function playStep(s, t) {
+  const i = s % 16, bar = Math.floor(s / 16);
+  const mv = 0.55;
+  if (PAT.kick[i]) tone('sine', 120, 38, 0.32, 0.9 * mv, t);
+  if (PAT.snare[i]) { noise(0.16, 0.45 * mv, 'highpass', 1500, t); tone('triangle', 220, 160, 0.1, 0.25 * mv, t); }
+  if (PAT.hat[i]) noise(0.03, (i % 4 === 2 ? 0.16 : 0.09) * mv, 'highpass', 8000, t);
+  if (i === 0 || i === 7 || i === 10) tone('sine', BASS[bar], BASS[bar] * 0.98, 0.35, 0.45 * mv, t);
+  if (i === 0) CHORDS[bar].forEach(f => tone('triangle', f, 0, 1.6, 0.035 * mv, t));
+  if (i === 8 && bar % 2 === 1) CHORDS[bar].forEach(f => tone('sine', f * 2, 0, 0.5, 0.02 * mv, t));
+}
+const musicBtn = document.getElementById('music');
+function toggleMusic() { musicOn = !musicOn; musicBtn.textContent = '♪ BEAT: ' + (musicOn ? 'ON' : 'OFF'); }
+musicBtn.addEventListener('click', e => { e.stopPropagation(); initAudio(); toggleMusic(); });
+
+/* ---------------- GAME STATE ---------------- */
+const G = {
+  state: 'title', mode: 1, menuIdx: 0, sel: [0, 1], selDone: [false, false], f: [],
+  timer: 0, intro: 0, pops: [], parts: [], shake: 0, hitstop: 0, banner: null, winner: null, how: '', overT: 0,
+  paused: false, frame: 0, ropeWob: 0,
+};
+
+function makeFighter(def, x, face, idx) {
+  return { def, idx, x, y: 0, vx: 0, vy: 0, face, hp: 100, shownHp: 100, sp: 0, state: 'idle', t: 0, stun: 0,
+           hitDone: false, airKick: false, mash: 0, pinCount: 0, downTime: 0, rot: 0, cpu: false,
+           ai: { cool: 30, block: 0, retreat: 0 } };
+}
+function setState(f, s) { f.state = s; f.t = 0; f.hitDone = false; }
+
+function startMatch() {
+  const a = makeFighter(CHARS[G.sel[0]], 320, 1, 0);
+  const b = makeFighter(CHARS[G.sel[1]], 640, -1, 1);
+  b.cpu = G.mode === 1;
+  G.f = [a, b];
+  G.timer = 99 * 60; G.intro = 150; G.pops = []; G.parts = []; G.winner = null; G.banner = null;
+  G.state = 'fight'; G.paused = false;
+}
+
+/* ---------------- EFFECTS ---------------- */
+function pop(x, y, text, col = '#ffd400', size = 40) { G.pops.push({ x, y, text, col, size, t: 0 }); }
+function splat(x, y, cols, n = 14, pow = 6) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, s = Math.random() * pow + 1;
+    G.parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 2, life: 40 + Math.random() * 30,
+                   col: cols[i % cols.length], r: 2 + Math.random() * 5 });
+  }
+}
+function banner(text, frames = 90, col = '#ffd400') { G.banner = { text, t: 0, max: frames, col }; }
+const PUNCH_W = ['POW!', 'BAM!', 'WHAP!', 'SMAK!'], KICK_W = ['BOOM!', 'KRAK!', 'THWACK!', 'BLAM!'];
+const pick = a => a[(Math.random() * a.length) | 0];
+
+/* ---------------- COMBAT ---------------- */
+const HITTABLE = ['idle', 'walk', 'block', 'punch', 'kick', 'whiff', 'jump', 'hit', 'special'];
+const STANDING = ['idle', 'walk', 'block', 'punch', 'kick', 'whiff', 'hit', 'special', 'jump', 'getup'];
+
+function damage(o, amt) { o.hp = Math.max(0, o.hp - amt); }
+function knockDown(o, dir, kb) {
+  setState(o, 'down'); o.vx = dir * kb; o.vy = 0; o.y = 0; o.rot = 0;
+  o.downTime = 60 + (1 - o.hp / 100) * 90;
+}
+function tryHit(f, o, a) {
+  if (f.hitDone || !HITTABLE.includes(o.state)) return;
+  const dx = (o.x - f.x) * f.face;
+  if (dx < -10 || dx > a.reach * f.def.size) return;
+  if (Math.abs(o.y - f.y) > 70) return;
+  f.hitDone = true;
+  const hx = f.x + f.face * Math.min(dx, a.reach * 0.8), hy = GY - f.y - 95;
+  const blocking = o.state === 'block' && o.face === -f.face && !a.unblockable;
+  let dmg = a.dmg * f.def.pow / o.def.def;
+  if (blocking) {
+    damage(o, dmg * 0.15); o.vx = f.face * a.kb * 0.7;
+    f.sp = Math.min(100, f.sp + 3); o.sp = Math.min(100, o.sp + 6);
+    sfx('block'); pop(hx, hy, 'BLOCK', '#00e5ff', 26); G.hitstop = 2;
+    return;
+  }
+  damage(o, dmg);
+  f.sp = Math.min(100, f.sp + 10); o.sp = Math.min(100, o.sp + 7);
+  sfx('hit'); G.hitstop = a.kind === 'special' ? 8 : 4; G.shake = a.kind === 'special' ? 16 : 6;
+  splat(hx, hy, f.def.splat, a.kind === 'special' ? 40 : 14, a.kind === 'special' ? 11 : 6);
+  pop(hx, hy - 20, a.kind === 'punch' ? pick(PUNCH_W) : a.kind === 'kick' ? pick(KICK_W) : f.def.special + '!',
+      a.kind === 'special' ? '#ff4d6d' : '#ffd400', a.kind === 'special' ? 46 : 38);
+  if (o.hp <= 0 || Math.random() < (a.kd || 0) || o.y > 0) {
+    knockDown(o, f.face, a.kb);
+    if (o.hp <= 0) { pop(o.x, GY - 200, 'K.O.!', '#ff4d6d', 70); sfx('crowd'); }
+  } else {
+    setState(o, 'hit'); o.stun = a.stun; o.vx = f.face * a.kb;
+  }
+}
+function canGrab(f, o) {
+  return ['idle', 'walk', 'block', 'hit', 'whiff', 'punch', 'kick'].includes(o.state) && o.y <= 0 && Math.abs(o.x - f.x) < 75 * f.def.size;
+}
+function startGrab(f, o) {
+  setState(f, 'grabbing'); setState(o, 'grabbed'); o.mash = 0; o.vx = 0; f.vx = 0;
+  f.face = o.x > f.x ? 1 : -1; o.face = -f.face;
+  sfx('swing'); pop(f.x + f.face * 40, GY - 160, 'GRAB!', '#2ec4b6', 28);
+}
+function startPin(f, o) {
+  setState(f, 'pinning'); setState(o, 'pinned'); f.pinCount = 0; o.mash = 0; f.vx = 0; o.vx = 0;
+  f.face = o.face; banner('PIN!', 50, '#ff4d6d'); sfx('crowd');
+}
+
+function update(f, o, inp) {
+  f.t++;
+  const d = f.def;
+  switch (f.state) {
+    case 'idle': case 'walk': {
+      f.face = o.x > f.x ? 1 : -1;
+      if (inp.special && f.sp >= 100) { f.sp = 0; setState(f, 'special'); sfx('special'); banner(d.special, 70, '#ff4d6d'); break; }
+      if (inp.grab) {
+        if ((o.state === 'down') && Math.abs(o.x - f.x) < 120) { startPin(f, o); break; }
+        if (canGrab(f, o)) { startGrab(f, o); break; }
+        setState(f, 'whiff'); break;
+      }
+      if (inp.punch) { setState(f, 'punch'); sfx('swing'); break; }
+      if (inp.kick) { setState(f, 'kick'); sfx('swing'); break; }
+      if (inp.up) { setState(f, 'jump'); f.vy = 13; f.y = 1; f.airKick = false;
+                    f.vx = ((inp.right ? 1 : 0) - (inp.left ? 1 : 0)) * d.spd * 1.2; break; }
+      if (inp.down) { setState(f, 'block'); f.vx = 0; break; }
+      const dir = (inp.right ? 1 : 0) - (inp.left ? 1 : 0);
+      f.vx = dir * d.spd;
+      f.state = dir ? 'walk' : 'idle';
+      break;
+    }
+    case 'block': f.vx *= 0.7; if (!inp.down) setState(f, 'idle'); break;
+    case 'punch':
+      f.vx *= 0.5;
+      if (f.t >= 5 && f.t <= 9) tryHit(f, o, { reach: 66, dmg: 6, kb: 4, stun: 16, kd: 0, kind: 'punch' });
+      if (f.t >= 18) setState(f, 'idle');
+      break;
+    case 'kick':
+      f.vx *= 0.5;
+      if (f.t >= 9 && f.t <= 14) tryHit(f, o, { reach: 92, dmg: 9, kb: 7, stun: 22, kd: 0.22, kind: 'kick' });
+      if (f.t >= 28) setState(f, 'idle');
+      break;
+    case 'whiff': f.vx = 0; if (f.t >= 22) setState(f, 'idle'); break;
+    case 'jump':
+      if (inp.kick && !f.airKick) { f.airKick = true; sfx('swing'); }
+      if (inp.punch && !f.airKick) { f.airKick = true; sfx('swing'); }
+      if (f.airKick) tryHit(f, o, { reach: 86, dmg: 10, kb: 8, stun: 24, kd: 0.4, kind: 'kick' });
+      break;
+    case 'hit': f.vx *= 0.85; if (f.t >= f.stun) setState(f, 'idle'); break;
+    case 'grabbing': {
+      f.vx = 0;
+      if (o.state !== 'grabbed') { setState(f, 'hit'); f.stun = 20; break; }
+      const p = Math.min(1, f.t / 36);
+      o.x = f.x + f.face * (50 - p * 120);
+      o.y = Math.sin(p * Math.PI) * 95;
+      o.rot = f.face * p * Math.PI * 1.1;
+      if (f.t >= 36) {
+        o.x = f.x - f.face * 75; o.rot = 0;
+        damage(o, 14 * d.pow / o.def.def);
+        f.sp = Math.min(100, f.sp + 14); o.sp = Math.min(100, o.sp + 8);
+        knockDown(o, -f.face, 3);
+        sfx('slam'); G.shake = 14; G.hitstop = 6; G.ropeWob = 1;
+        splat(o.x, GY - 10, d.splat, 24, 8);
+        pop(o.x, GY - 120, 'SLAM!', '#ff9f1c', 54);
+        if (o.hp <= 0) { pop(o.x, GY - 200, 'K.O.!', '#ff4d6d', 70); sfx('crowd'); }
+        setState(f, 'idle');
+      }
+      break;
+    }
+    case 'grabbed':
+      f.vx = 0;
+      if (inp.mash) f.mash++;
+      if (f.mash >= 7 && o.state === 'grabbing' && o.t < 16) {
+        setState(f, 'idle'); f.y = 0; f.rot = 0;
+        setState(o, 'hit'); o.stun = 22; o.vx = -o.face * 6; f.vx = -f.face * 4;
+        pop((f.x + o.x) / 2, GY - 170, 'ESCAPE!', '#00e5ff', 32);
+      }
+      break;
+    case 'down':
+      f.vx *= 0.85;
+      if (f.hp > 0 && f.t >= f.downTime) setState(f, 'getup');
+      break;
+    case 'getup': f.vx = 0; if (f.t >= 24) setState(f, 'idle'); break;
+    case 'pinning':
+      f.vx = 0; f.x = o.x;
+      if (o.state !== 'pinned') break;
+      if (f.t % 55 === 0) {
+        f.pinCount++; sfx('count'); G.shake = 4;
+        pop(W / 2, 200, f.pinCount >= 3 ? '3!!!' : String(f.pinCount), '#ffffff', 110);
+        if (f.pinCount >= 3) { endMatch(f, 'PINFALL'); }
+      }
+      break;
+    case 'pinned': {
+      if (inp.mash) { f.mash++; splat(f.x, GY - 20, ['#ffffff'], 2, 3); }
+      const need = f.hp <= 0 ? Infinity : 6 + (1 - f.hp / 100) * 30;
+      if (f.mash >= need) {
+        setState(f, 'getup');
+        setState(o, 'hit'); o.stun = 30; o.vx = o.face * 7; o.y = 0;
+        pop(f.x, GY - 150, 'KICK OUT!', '#00e5ff', 44); sfx('crowd'); G.shake = 8;
+      }
+      break;
+    }
+    case 'special':
+      f.vx = f.hitDone ? f.vx * 0.8 : f.face * (9 + d.spd);
+      if (f.t % 3 === 0) splat(f.x - f.face * 20, GY - 80, d.splat, 2, 2);
+      tryHit(f, o, { reach: 74, dmg: 22, kb: 12, stun: 30, kd: 1, kind: 'special', unblockable: true });
+      if (f.t >= 34) setState(f, 'idle');
+      break;
+    case 'celebrate': f.vx = 0; break;
+  }
+}
+
+function physics(f) {
+  if (f.state === 'grabbed') return;
+  if (f.state !== 'pinning') f.x += f.vx;
+  if (f.y > 0 || f.state === 'jump') {
+    f.y += f.vy; f.vy -= 0.75;
+    if (f.y <= 0) {
+      f.y = 0; f.vy = 0; f.airKick = false;
+      if (f.state === 'jump') setState(f, 'idle');
+    }
+  }
+  if (['walk', 'idle'].includes(f.state)) { /* velocity set by input each frame */ }
+  else if (!['jump', 'special'].includes(f.state)) f.vx *= 0.92;
+  if (f.x < RL) { f.x = RL; if (Math.abs(f.vx) > 6) { f.vx = -f.vx * 0.7; G.ropeWob = 1; } else f.vx = 0; }
+  if (f.x > RR) { f.x = RR; if (Math.abs(f.vx) > 6) { f.vx = -f.vx * 0.7; G.ropeWob = 1; } else f.vx = 0; }
+}
+function separate(a, b) {
+  if (!STANDING.includes(a.state) || !STANDING.includes(b.state)) return;
+  if (Math.abs(a.y - b.y) > 60) return;
+  const min = 44 * (a.def.size + b.def.size) / 2;
+  const dx = b.x - a.x;
+  if (Math.abs(dx) < min) {
+    const push = (min - Math.abs(dx)) / 2 * (dx >= 0 ? 1 : -1);
+    a.x -= push; b.x += push;
+    a.x = Math.max(RL, Math.min(RR, a.x)); b.x = Math.max(RL, Math.min(RR, b.x));
+  }
+}
+
+/* ---------------- CPU AI ---------------- */
+const DIFF = 0.8;
+function aiInput(f, o) {
+  const inp = { left: false, right: false, up: false, down: false, punch: false, kick: false, grab: false, special: false, mash: false };
+  if (f.state === 'pinned') { inp.mash = Math.random() < 0.12 + DIFF * 0.05; return inp; }
+  if (f.state === 'grabbed') { inp.mash = Math.random() < 0.3 * DIFF; return inp; }
+  if (!['idle', 'walk', 'block', 'jump'].includes(f.state)) return inp;
+  const ai = f.ai, dist = Math.abs(o.x - f.x), toward = o.x > f.x ? 'right' : 'left', away = toward === 'right' ? 'left' : 'right';
+  if (ai.block > 0) { ai.block--; inp.down = true; return inp; }
+  if (f.state === 'jump') { if (dist < 90 && Math.random() < 0.3) inp.kick = true; return inp; }
+  if (ai.cool > 0) ai.cool--;
+  // Opponent on the mat: go for the pin
+  if (o.state === 'down') {
+    if (dist > 90) inp[toward] = true;
+    else if (o.hp < 60 || o.t > 25) inp.grab = Math.random() < 0.15;
+    return inp;
+  }
+  if (['getup', 'pinned', 'grabbed'].includes(o.state)) return inp;
+  // React to incoming attacks
+  if (['punch', 'kick', 'special'].includes(o.state) && o.t < 8 && dist < 110 && Math.random() < 0.25 * DIFF) {
+    if (o.state !== 'special') { ai.block = 14 + (Math.random() * 10 | 0); inp.down = true; return inp; }
+    inp.up = true; return inp;
+  }
+  if (f.sp >= 100 && dist < 320 && dist > 60 && Math.random() < 0.04) { inp.special = true; return inp; }
+  if (ai.retreat > 0) { ai.retreat--; inp[away] = true; return inp; }
+  if (dist > 78 * f.def.size) {
+    inp[toward] = true;
+    if (Math.random() < 0.004) inp.up = true;
+    return inp;
+  }
+  if (ai.cool <= 0) {
+    const r = Math.random();
+    if (r < 0.38) inp.punch = true;
+    else if (r < 0.68) inp.kick = true;
+    else if (r < 0.88) inp.grab = true;
+    else ai.retreat = 20 + (Math.random() * 20 | 0);
+    ai.cool = (14 + Math.random() * 34) / DIFF;
+  }
+  return inp;
+}
+
+/* ---------------- MATCH FLOW ---------------- */
+function endMatch(w, how) {
+  if (G.state !== 'fight') return;
+  G.winner = w; G.how = how; G.state = 'over'; G.overT = 0;
+  sfx('bell'); sfx('crowd');
+  setTimeout(() => { if (G.state === 'over') { setState(w, 'celebrate'); w.y = 0; } }, 900);
+}
+
+function step() {
+  G.frame++;
+  if (G.state === 'title') stepTitle();
+  else if (G.state === 'select') stepSelect();
+  else if (G.state === 'fight') stepFight();
+  else if (G.state === 'over') stepOver();
+  stepEffects();
+  pressed.clear(); tap = null;
+}
+function confirmPressed() { return pressed.has('Enter') || pressed.has('KeyJ') || pressed.has('Space'); }
+
+function stepTitle() {
+  if (pressed.has('KeyW') || pressed.has('ArrowUp')) { G.menuIdx = 0; sfx('move'); }
+  if (pressed.has('KeyS') || pressed.has('ArrowDown')) { G.menuIdx = 1; sfx('move'); }
+  let go = confirmPressed();
+  if (tap) {
+    if (tap.y > 300 && tap.y < 350) { G.menuIdx = 0; go = true; }
+    else if (tap.y >= 350 && tap.y < 400) { G.menuIdx = 1; go = true; }
+  }
+  if (pressed.has('KeyM')) toggleMusic();
+  if (go) {
+    sfx('select'); G.mode = G.menuIdx === 0 ? 1 : 2;
+    G.state = 'select'; G.selDone = [false, G.mode === 1 ? true : false];
+    G.sel = [0, 1];
+  }
+}
+function cardRect(i) { const w = 190, gap = 24, x0 = (W - (w * 4 + gap * 3)) / 2; return { x: x0 + i * (w + gap), y: 120, w, h: 290 }; }
+function stepSelect() {
+  if (pressed.has('Escape')) { G.state = 'title'; return; }
+  if (!G.selDone[0]) {
+    if (pressed.has('KeyA')) { G.sel[0] = (G.sel[0] + 3) % 4; sfx('move'); }
+    if (pressed.has('KeyD')) { G.sel[0] = (G.sel[0] + 1) % 4; sfx('move'); }
+    if (pressed.has('KeyJ') || pressed.has('Enter') || pressed.has('Space')) { G.selDone[0] = true; sfx('select'); }
+  }
+  if (G.mode === 2 && !G.selDone[1]) {
+    if (pressed.has('ArrowLeft')) { G.sel[1] = (G.sel[1] + 3) % 4; sfx('move'); }
+    if (pressed.has('ArrowRight')) { G.sel[1] = (G.sel[1] + 1) % 4; sfx('move'); }
+    if (pressed.has('Numpad1') || pressed.has('Comma') || pressed.has('NumpadEnter')) { G.selDone[1] = true; sfx('select'); }
+  }
+  if (tap) {
+    for (let i = 0; i < 4; i++) {
+      const r = cardRect(i);
+      if (tap.x > r.x && tap.x < r.x + r.w && tap.y > r.y && tap.y < r.y + r.h) {
+        const p = !G.selDone[0] ? 0 : (G.mode === 2 && !G.selDone[1] ? 1 : -1);
+        if (p >= 0) { G.sel[p] = i; G.selDone[p] = true; sfx('select'); }
+      }
+    }
+  }
+  if (G.selDone[0] && G.selDone[1]) {
+    if (G.mode === 1) { let c; do { c = (Math.random() * 4) | 0; } while (c === G.sel[0]); G.sel[1] = c; }
+    startMatch();
+  }
+}
+function stepFight() {
+  if (pressed.has('Escape')) { G.state = 'title'; return; }
+  if (pressed.has('KeyP')) G.paused = !G.paused;
+  if (pressed.has('KeyM')) toggleMusic();
+  if (G.paused) return;
+  const [a, b] = G.f;
+  if (G.hitstop > 0) { G.hitstop--; return; }
+  if (G.intro > 0) {
+    G.intro--;
+    if (G.intro === 149) banner('WEEZ WRESTLING', 90, '#ffd400');
+    if (G.intro === 45) { banner('FIGHT!', 45, '#ff4d6d'); sfx('bell1'); sfx('crowd'); }
+    return;
+  }
+  const ia = readInput(0);
+  const ib = b.cpu ? aiInput(b, a) : readInput(1);
+  update(a, b, ia); update(b, a, ib);
+  physics(a); physics(b); separate(a, b);
+  if (G.state !== 'fight') return;
+  G.timer--;
+  if (G.timer <= 0) {
+    if (a.hp === b.hp) endMatch(a.sp >= b.sp ? a : b, 'DECISION');
+    else endMatch(a.hp > b.hp ? a : b, 'DECISION');
+  }
+}
+function stepOver() {
+  G.overT++;
+  G.f.forEach(physics);
+  if (G.overT > 60) {
+    if (confirmPressed() || tap) startMatch();
+    else if (pressed.has('Escape')) G.state = 'title';
+    else if (pressed.has('KeyC')) { G.state = 'select'; G.selDone = [false, G.mode === 1]; }
+  }
+}
+function stepEffects() {
+  G.pops = G.pops.filter(p => ++p.t < 50);
+  G.parts = G.parts.filter(p => { p.x += p.vx; p.y += p.vy; p.vy += 0.3; p.vx *= 0.97; if (p.y > GY + 20) { p.y = GY + 20; p.vy = 0; p.vx *= 0.5; } return --p.life > 0; });
+  if (G.banner && ++G.banner.t > G.banner.max) G.banner = null;
+  G.shake *= 0.85; if (G.shake < 0.3) G.shake = 0;
+  G.ropeWob *= 0.93;
+  G.f.forEach(f => { f.shownHp += (f.hp - f.shownHp) * 0.05; });
+}
+
+/* ---------------- BACKGROUND ART (pre-rendered) ---------------- */
+const bg = document.createElement('canvas'); bg.width = W; bg.height = H;
+(function paintBackground() {
+  const b = bg.getContext('2d');
+  const g = b.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#1a0f2e'); g.addColorStop(1, '#07040c');
+  b.fillStyle = g; b.fillRect(0, 0, W, H);
+  // brick wall
+  for (let y = 0; y < 300; y += 22) {
+    for (let x = (y / 22) % 2 ? -30 : 0; x < W; x += 60) {
+      b.fillStyle = `hsl(${12 + Math.random() * 10},35%,${14 + Math.random() * 6}%)`;
+      b.fillRect(x + 2, y + 2, 56, 18);
+    }
+  }
+  // graffiti tags
+  const tags = [['WEEZ', '#7b2ff7'], ['BOOM BAP', '#ffd400'], ['MPC', '#ff4d6d'], ['90s KIDS', '#00e5ff'], ['TAG KING', '#2ec4b6'], ['LOGIC', '#ff9f1c'], ['DRIP', '#e63946']];
+  for (let i = 0; i < 11; i++) {
+    const [txt, col] = tags[i % tags.length];
+    b.save();
+    b.translate(40 + Math.random() * (W - 120), 40 + Math.random() * 190);
+    b.rotate((Math.random() - 0.5) * 0.4);
+    b.font = `italic 900 ${28 + Math.random() * 30}px ${FONT}`;
+    b.lineWidth = 8; b.strokeStyle = '#000'; b.lineJoin = 'round';
+    b.globalAlpha = 0.55;
+    b.strokeText(txt, 0, 0);
+    b.fillStyle = col; b.fillText(txt, 0, 0);
+    // drips
+    b.fillStyle = col;
+    for (let k = 0; k < 4; k++) b.fillRect(Math.random() * 90, 2, 3, 8 + Math.random() * 22);
+    b.restore();
+  }
+  b.globalAlpha = 1;
+  // shadow band behind crowd
+  const sg = b.createLinearGradient(0, 220, 0, 330); sg.addColorStop(0, 'rgba(0,0,0,0)'); sg.addColorStop(1, 'rgba(0,0,0,0.85)');
+  b.fillStyle = sg; b.fillRect(0, 220, W, 110);
+})();
+
+function drawCrowd() {
+  const fr = G.frame, hype = G.state === 'over' ? 2 : 1;
+  for (let row = 0; row < 3; row++) {
+    const y0 = 300 + row * 26;
+    for (let i = 0; i < 26; i++) {
+      const x = i * 38 + (row % 2) * 19 + 6;
+      const bob = Math.abs(Math.sin(fr * 0.08 * hype + i * 1.7 + row)) * 6 * hype;
+      ctx.fillStyle = ['#140c20', '#1b1129', '#22163a'][row];
+      ctx.beginPath(); ctx.arc(x, y0 - bob, 11, 0, 7); ctx.fill();
+      ctx.fillRect(x - 15, y0 - bob + 8, 30, 40);
+      if ((i * 7 + row * 3) % 11 === 0) { // raised arm with sign
+        ctx.fillRect(x + 10, y0 - bob - 26, 5, 30);
+        ctx.fillStyle = ['#ffd400', '#7b2ff7', '#00e5ff'][(i + row) % 3];
+        ctx.fillRect(x - 6, y0 - bob - 46, 40, 22);
+        ctx.fillStyle = '#000'; ctx.font = `14px ${FONT}`; ctx.fillText('WEEZ!', x - 3, y0 - bob - 30);
+      }
+    }
+  }
+  // camera flashes
+  for (let k = 0; k < 3; k++) {
+    if (Math.random() < 0.04 * hype) {
+      ctx.fillStyle = 'rgba(255,255,255,0.9)';
+      ctx.beginPath(); ctx.arc(Math.random() * W, 290 + Math.random() * 60, 3 + Math.random() * 3, 0, 7); ctx.fill();
+    }
+  }
+}
+
+function drawSpotlights() {
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  [[200, '#7b2ff7'], [760, '#00e5ff'], [480, '#ffd400']].forEach(([x, c], i) => {
+    const sway = Math.sin(G.frame * 0.01 + i * 2) * 80;
+    const g = ctx.createLinearGradient(x, 0, x + sway, GY);
+    g.addColorStop(0, c + '55'); g.addColorStop(1, c + '00');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.moveTo(x - 10, 0); ctx.lineTo(x + 10, 0); ctx.lineTo(x + sway + 120, GY); ctx.lineTo(x + sway - 120, GY); ctx.fill();
+  });
+  ctx.restore();
+}
+
+const MAT_BACK = GY - 55, MAT_FRONT = GY + 30;
+function ropeY(base, x, idx) {
+  const w = G.ropeWob * Math.sin(G.frame * 0.6 + idx) * 6 * Math.sin((x - 60) / 840 * Math.PI);
+  return base + w;
+}
+function drawRingBack() {
+  // posts back
+  ctx.fillStyle = '#ccc';
+  [[110, MAT_BACK], [850, MAT_BACK]].forEach(([x, y]) => { ctx.fillStyle = '#333'; ctx.fillRect(x - 6, y - 110, 12, 110); });
+  // back ropes
+  const cols = ['#e63946', '#ffffff', '#7b2ff7'];
+  for (let r = 0; r < 3; r++) {
+    ctx.strokeStyle = cols[r]; ctx.lineWidth = 4; ctx.beginPath();
+    for (let x = 110; x <= 850; x += 20) { const y = ropeY(MAT_BACK - 30 - r * 30, x, r); x === 110 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+    ctx.stroke();
+  }
+  // mat
+  ctx.fillStyle = '#d8d2e4';
+  ctx.beginPath(); ctx.moveTo(110, MAT_BACK); ctx.lineTo(850, MAT_BACK); ctx.lineTo(900, MAT_FRONT); ctx.lineTo(60, MAT_FRONT); ctx.fill();
+  // center logo on mat
+  ctx.save(); ctx.translate(480, (MAT_BACK + MAT_FRONT) / 2); ctx.scale(1, 0.28);
+  ctx.fillStyle = '#7b2ff7'; ctx.beginPath(); ctx.arc(0, 0, 120, 0, 7); ctx.fill();
+  ctx.fillStyle = '#ffd400'; ctx.font = `italic 900 70px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('WEEZ', 0, 25);
+  ctx.restore(); ctx.textAlign = 'left';
+  // apron
+  const ag = ctx.createLinearGradient(0, MAT_FRONT, 0, H);
+  ag.addColorStop(0, '#2b1745'); ag.addColorStop(1, '#0d0618');
+  ctx.fillStyle = ag; ctx.fillRect(60, MAT_FRONT, 840, H - MAT_FRONT);
+  ctx.fillStyle = '#ffd400'; ctx.fillRect(60, MAT_FRONT, 840, 5);
+  ctx.save(); ctx.font = `italic 900 46px ${FONT}`; ctx.textAlign = 'center';
+  ctx.lineWidth = 8; ctx.strokeStyle = '#000'; ctx.strokeText('WEEZ WRESTLING', 480, MAT_FRONT + 58);
+  const tg = ctx.createLinearGradient(0, MAT_FRONT + 20, 0, MAT_FRONT + 60); tg.addColorStop(0, '#ffd400'); tg.addColorStop(1, '#ff4d6d');
+  ctx.fillStyle = tg; ctx.fillText('WEEZ WRESTLING', 480, MAT_FRONT + 58);
+  ctx.restore();
+}
+function drawRingFront() {
+  [[60, MAT_FRONT], [900, MAT_FRONT]].forEach(([x, y]) => {
+    ctx.fillStyle = '#222'; ctx.fillRect(x - 8, y - 125, 16, 125);
+    ctx.fillStyle = '#ffd400'; ctx.fillRect(x - 11, y - 128, 22, 16);
+  });
+  const cols = ['#e63946', '#ffffff', '#7b2ff7'];
+  ctx.globalAlpha = 0.75;
+  for (let r = 0; r < 3; r++) {
+    ctx.strokeStyle = '#000'; ctx.lineWidth = 7; ctx.beginPath();
+    for (let x = 60; x <= 900; x += 20) { const y = ropeY(MAT_FRONT - 35 - r * 32, x, r + 3); x === 60 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+    ctx.stroke();
+    ctx.strokeStyle = cols[r]; ctx.lineWidth = 4; ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+}
+
+/* ---------------- WRESTLER RENDERING ---------------- */
+function shade(hex, amt) {
+  const n = parseInt(hex.slice(1), 16);
+  const c = v => Math.max(0, Math.min(255, v + amt));
+  return `rgb(${c(n >> 16)},${c((n >> 8) & 255)},${c(n & 255)})`;
+}
+function seg(pts, w, col) {
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+  ctx.strokeStyle = '#000'; ctx.lineWidth = w + 6; ctx.stroke();
+  ctx.strokeStyle = col; ctx.lineWidth = w; ctx.stroke();
+}
+function getPose(f) {
+  const t = f.t, fr = G.frame;
+  // default stance
+  const P = {
+    hip: [0, -62], neck: [0, -112], head: [0, -134],
+    fE: [18, -84], fH: [30, -102], bE: [4, -86], bH: [20, -108],
+    fK: [12, -32], fF: [16, 0], bK: [-10, -32], bF: [-16, 0], lying: false,
+  };
+  const breathe = Math.sin(fr * 0.08) * 1.5;
+  P.neck[1] += breathe; P.head[1] += breathe;
+  switch (f.state) {
+    case 'walk': {
+      const s = Math.sin(fr * 0.28);
+      P.fF = [14 + s * 16, 0]; P.bF = [-14 - s * 16, 0];
+      P.fK = [10 + s * 10, -32 - Math.max(0, s) * 6]; P.bK = [-10 - s * 10, -32 - Math.max(0, -s) * 6];
+      P.hip[1] -= Math.abs(s) * 3;
+      break;
+    }
+    case 'punch': {
+      const ext = t >= 4 && t <= 11;
+      if (ext) { P.fE = [36, -104]; P.fH = [64, -108]; P.neck = [8, -110]; P.head = [10, -132]; }
+      else { P.fE = [20, -90]; P.fH = [26, -108]; }
+      break;
+    }
+    case 'kick': {
+      const ext = t >= 8 && t <= 16;
+      P.neck = [-12, -108]; P.head = [-16, -130]; P.fE = [-2, -90]; P.fH = [8, -104];
+      if (ext) { P.fK = [38, -66]; P.fF = [84, -74]; P.bK = [-6, -32]; P.bF = [-10, 0]; }
+      else { P.fK = [28, -58]; P.fF = [30, -28]; }
+      break;
+    }
+    case 'whiff': P.fE = [30, -92]; P.fH = [52, -86]; P.bE = [22, -90]; P.bH = [46, -82]; P.neck = [10, -108]; P.head = [16, -128]; break;
+    case 'block': P.fE = [22, -100]; P.fH = [26, -128]; P.bE = [16, -96]; P.bH = [20, -124]; P.hip = [0, -56]; P.fK = [16, -28]; P.bK = [-14, -28]; break;
+    case 'hit': {
+      const k = Math.min(1, t / 6);
+      P.neck = [-16 * k, -106]; P.head = [-24 * k, -126]; P.fE = [-6, -82]; P.fH = [-20, -70]; P.bE = [-14, -90]; P.bH = [-34, -96];
+      break;
+    }
+    case 'jump':
+      P.fK = [22, -48]; P.fF = [8, -20]; P.bK = [-4, -46]; P.bF = [-18, -18];
+      P.fE = [20, -120]; P.fH = [26, -140]; P.bE = [-14, -116]; P.bH = [-24, -134];
+      if (f.airKick) { P.fK = [36, -56]; P.fF = [80, -50]; P.fE = [10, -96]; P.fH = [-10, -110]; }
+      break;
+    case 'grabbing': {
+      P.fE = [30, -98]; P.fH = [46, -112]; P.bE = [24, -88]; P.bH = [42, -96];
+      const p = Math.min(1, t / 36);
+      if (p > 0.3) { P.neck = [-30 * p, -100 + p * 30]; P.head = [-46 * p, -116 + p * 40]; P.fH = [-10 * p, -150 + p * 40]; P.bH = [-20 * p, -146 + p * 40]; }
+      break;
+    }
+    case 'grabbed': P.fE = [10, -82]; P.fH = [6, -66]; P.bE = [-6, -84]; P.bH = [-12, -66]; P.fK = [10, -32]; P.fF = [20, -4]; break;
+    case 'down': case 'pinned': {
+      const kick = f.state === 'pinned' && Math.sin(fr * 0.9) > 0.5 ? -6 : 0;
+      Object.assign(P, { hip: [0, -12], neck: [-50, -16], head: [-72, -18], fE: [-38, -4], fH: [-20, -2], bE: [-52, -30], bH: [-66, -40 + kick],
+        fK: [26, -14 + kick], fF: [52, -6], bK: [24, -8], bF: [50, -4], lying: true });
+      break;
+    }
+    case 'getup': {
+      const p = Math.min(1, t / 24);
+      P.hip = [0, -30 - p * 30]; P.neck = [10 - p * 10, -74 - p * 38]; P.head = [14 - p * 14, -94 - p * 40];
+      P.fK = [22, -24]; P.fF = [28, 0]; P.bK = [-12, -4 - p * 26]; P.bF = [-34 + p * 18, 0];
+      P.fE = [20, -60 - p * 26]; P.fH = [26, -40 - p * 60]; P.bE = [4, -62 - p * 24]; P.bH = [8, -44 - p * 60];
+      break;
+    }
+    case 'pinning':
+      Object.assign(P, { hip: [10, -40], neck: [-30, -52], head: [-48, -60], fE: [-40, -34], fH: [-56, -26], bE: [-20, -34], bH: [-34, -28],
+        fK: [22, -20], fF: [40, -2], bK: [8, -16], bF: [-6, -2] });
+      break;
+    case 'special': {
+      P.neck = [18, -104]; P.head = [26, -124]; P.fE = [40, -100]; P.fH = [62, -94]; P.bE = [-14, -96]; P.bH = [-30, -110];
+      const s = Math.sin(fr * 0.6);
+      P.fF = [20 + s * 22, 0]; P.bF = [-20 - s * 22, 0]; P.fK = [18 + s * 8, -36]; P.bK = [-14 - s * 8, -30];
+      break;
+    }
+    case 'celebrate': {
+      const s = Math.sin(fr * 0.15) * 6;
+      P.fE = [16, -136]; P.fH = [24, -168 + s]; P.bE = [-14, -136]; P.bH = [-22, -168 - s];
+      break;
+    }
+  }
+  return P;
+}
+function drawHead(f, P) {
+  const d = f.def, [hx, hy] = P.head, lying = P.lying;
+  ctx.fillStyle = d.skin; ctx.strokeStyle = '#000'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(hx, hy, 17, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.save(); ctx.translate(hx, hy); if (lying) ctx.rotate(-Math.PI / 2);
+  // hair / headgear
+  if (d.hair === 'mohawk') {
+    ctx.fillStyle = d.accent; ctx.beginPath();
+    for (let i = 0; i < 5; i++) { const a = -2.6 + i * 0.35; ctx.moveTo(Math.cos(a) * 15, Math.sin(a) * 15); ctx.lineTo(Math.cos(a + 0.17) * 30, Math.sin(a + 0.17) * 30); ctx.lineTo(Math.cos(a + 0.35) * 15, Math.sin(a + 0.35) * 15); }
+    ctx.fill(); ctx.stroke();
+  } else if (d.hair === 'bald') {
+    ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.beginPath(); ctx.ellipse(-4, -9, 6, 3, -0.4, 0, 7); ctx.fill();
+    ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(2, 9, 9, 0.1, Math.PI - 0.1); ctx.fill(); // beard
+  } else if (d.hair === 'cap') {
+    ctx.fillStyle = d.accent; ctx.beginPath(); ctx.arc(0, -3, 17, Math.PI, 0); ctx.fill(); ctx.stroke();
+    ctx.fillRect(-28, -6, 14, 6); ctx.strokeRect(-28, -6, 14, 6);
+    ctx.fillStyle = '#000'; ctx.fillRect(-4, -4, 22, 7); // mask band
+  } else if (d.hair === 'locs') {
+    ctx.strokeStyle = '#1a1006'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+    for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.moveTo(-14 + i * 4, -12); ctx.quadraticCurveTo(-22 + i * 3, 4, -20 + i * 2 + Math.sin(G.frame * 0.1 + i) * 2, 22); ctx.stroke(); }
+    ctx.fillStyle = d.accent; ctx.fillRect(-16, -12, 32, 5); // headband
+  }
+  // eye
+  const hurt = ['hit', 'down', 'pinned', 'grabbed'].includes(f.state);
+  if (hurt) { ctx.strokeStyle = '#000'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(6, -4); ctx.lineTo(12, 2); ctx.moveTo(12, -4); ctx.lineTo(6, 2); ctx.stroke(); }
+  else { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(9, -2, 4, 3.5, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(11, -2, 2, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#000'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(4, -9); ctx.lineTo(15, -6); ctx.stroke(); }
+  ctx.restore();
+}
+function drawFighter(f) {
+  const d = f.def, s = d.size;
+  // shadow
+  ctx.fillStyle = 'rgba(0,0,0,0.35)';
+  ctx.beginPath(); ctx.ellipse(f.x, GY + 4, 36 * s * Math.max(0.4, 1 - f.y / 200), 8, 0, 0, 7); ctx.fill();
+  ctx.save();
+  ctx.translate(f.x, GY - f.y);
+  if (f.state === 'grabbed' && f.rot) { ctx.translate(0, -60); ctx.rotate(f.rot); ctx.translate(0, 60); }
+  ctx.scale(f.face * s, s);
+  const P = getPose(f);
+  const skinD = shade(d.skin, -35), trD = shade(d.trunks, -50);
+  const flash = (f.state === 'hit' && f.t < 4) || (f.state === 'special' && G.frame % 4 < 2);
+  // back leg + back arm
+  seg([P.hip, P.bK], 15, trD); seg([P.bK, P.bF], 12, skinD);
+  ctx.fillStyle = shade(d.accent, -40); ctx.strokeStyle = '#000'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.ellipse(P.bF[0] + 4, P.bF[1] - 2, 11, 6, 0, 0, 7); ctx.fill(); ctx.stroke();
+  seg([P.neck, P.bE, P.bH], 11, skinD);
+  // torso
+  seg([P.hip, P.neck], 30, d.skin);
+  // chest stripe / tank top line for flavor
+  ctx.strokeStyle = shade(d.skin, -25); ctx.lineWidth = 2;
+  ctx.beginPath(); const mx = (P.hip[0] + P.neck[0]) / 2, my = (P.hip[1] + P.neck[1]) / 2;
+  ctx.moveTo(mx - 6, my - 8); ctx.lineTo(mx + 6, my - 8); ctx.stroke();
+  // trunks
+  ctx.save(); ctx.translate(P.hip[0], P.hip[1]);
+  ctx.rotate(Math.atan2(P.neck[0] - P.hip[0], -(P.neck[1] - P.hip[1])));
+  ctx.fillStyle = d.trunks; ctx.strokeStyle = '#000'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-19, -10, 38, 24, 6) : ctx.rect(-19, -10, 38, 24); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = d.accent; ctx.fillRect(-19, -10, 38, 5);
+  ctx.restore();
+  // front leg
+  seg([P.hip, P.fK], 15, d.trunks); seg([P.fK, P.fF], 12, d.skin);
+  ctx.fillStyle = d.accent; ctx.strokeStyle = '#000'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.ellipse(P.fF[0] + 4, P.fF[1] - 2, 12, 6, 0, 0, 7); ctx.fill(); ctx.stroke();
+  // head
+  drawHead(f, P);
+  // front arm + glove
+  seg([P.neck, P.fE, P.fH], 12, d.skin);
+  ctx.fillStyle = d.accent; ctx.beginPath(); ctx.arc(P.fH[0], P.fH[1], 8, 0, 7); ctx.fill(); ctx.stroke();
+  if (flash) { ctx.globalCompositeOperation = 'source-atop'; }
+  ctx.restore();
+  if (flash) {
+    ctx.save(); ctx.globalAlpha = 0.35; ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.ellipse(f.x, GY - f.y - 70 * s, 34 * s, 75 * s, 0, 0, 7); ctx.fill(); ctx.restore();
+  }
+  // player marker
+  if (G.state === 'fight' && !['down', 'pinned'].includes(f.state)) {
+    const lbl = f.cpu ? 'CPU' : 'P' + (f.idx + 1), my2 = GY - f.y - 175 * s + Math.sin(G.frame * 0.1) * 3;
+    ctx.font = `16px ${FONT}`; ctx.textAlign = 'center';
+    ctx.fillStyle = f.idx === 0 ? '#ffd400' : '#00e5ff';
+    ctx.fillText(lbl, f.x, my2);
+    ctx.beginPath(); ctx.moveTo(f.x - 6, my2 + 4); ctx.lineTo(f.x + 6, my2 + 4); ctx.lineTo(f.x, my2 + 11); ctx.fill();
+    ctx.textAlign = 'left';
+  }
+}
+
+/* ---------------- HUD & TEXT ---------------- */
+function graffitiText(txt, x, y, size, fill = '#ffd400', align = 'center', stroke = '#000') {
+  ctx.save(); ctx.font = `italic 900 ${size}px ${FONT}`; ctx.textAlign = align; ctx.lineJoin = 'round';
+  ctx.lineWidth = size * 0.22; ctx.strokeStyle = stroke; ctx.strokeText(txt, x + size * 0.06, y + size * 0.06);
+  ctx.strokeText(txt, x, y);
+  if (Array.isArray(fill)) { const g = ctx.createLinearGradient(0, y - size, 0, y); g.addColorStop(0, fill[0]); g.addColorStop(1, fill[1]); ctx.fillStyle = g; }
+  else ctx.fillStyle = fill;
+  ctx.fillText(txt, x, y);
+  ctx.restore();
+}
+function drawHUD() {
+  const [a, b] = G.f;
+  [a, b].forEach((f, i) => {
+    const bw = 360, x = i === 0 ? 30 : W - 30 - bw, y = 30, dir = i === 0 ? 1 : -1;
+    ctx.fillStyle = '#000'; ctx.fillRect(x - 4, y - 4, bw + 8, 30);
+    ctx.fillStyle = '#3a0d14'; ctx.fillRect(x, y, bw, 22);
+    const lag = bw * f.shownHp / 100, cur = bw * f.hp / 100;
+    ctx.fillStyle = '#fff';
+    if (dir === 1) ctx.fillRect(x, y, lag, 22); else ctx.fillRect(x + bw - lag, y, lag, 22);
+    const g = ctx.createLinearGradient(0, y, 0, y + 22);
+    const hc = f.hp > 50 ? ['#ffe66d', '#ffb400'] : f.hp > 25 ? ['#ffb400', '#ff6b00'] : ['#ff4d6d', '#b0001e'];
+    g.addColorStop(0, hc[0]); g.addColorStop(1, hc[1]); ctx.fillStyle = g;
+    if (dir === 1) ctx.fillRect(x, y, cur, 22); else ctx.fillRect(x + bw - cur, y, cur, 22);
+    graffitiText(f.def.name, i === 0 ? x : x + bw, y + 54, 24, i === 0 ? '#ffd400' : '#00e5ff', i === 0 ? 'left' : 'right');
+    // special meter
+    const sw = 200, sx = i === 0 ? x : x + bw - sw, sy = y + 62;
+    ctx.fillStyle = '#000'; ctx.fillRect(sx - 3, sy - 3, sw + 6, 14);
+    ctx.fillStyle = '#1b1129'; ctx.fillRect(sx, sy, sw, 8);
+    const full = f.sp >= 100;
+    ctx.fillStyle = full ? (G.frame % 10 < 5 ? '#ff4d6d' : '#ffd400') : '#7b2ff7';
+    const sv = sw * f.sp / 100;
+    if (dir === 1) ctx.fillRect(sx, sy, sv, 8); else ctx.fillRect(sx + sw - sv, sy, sv, 8);
+    if (full) {
+      const key = f.cpu ? '' : (i === 0 ? ' [I]' : ' [0]');
+      ctx.font = `13px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = i === 0 ? 'left' : 'right';
+      ctx.fillText('SPECIAL READY' + key, i === 0 ? sx : sx + sw, sy + 24); ctx.textAlign = 'left';
+    }
+  });
+  // timer
+  ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(W / 2, 46, 34, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#ffd400'; ctx.lineWidth = 4; ctx.stroke();
+  graffitiText(String(Math.ceil(G.timer / 60)), W / 2, 60, 36, G.timer < 600 ? '#ff4d6d' : '#fff');
+  // pin mash prompt
+  G.f.forEach(f => {
+    if (f.state === 'pinned' && !f.cpu && f.hp > 0 && G.frame % 20 < 14) graffitiText('MASH ATTACK BUTTONS TO KICK OUT!', W / 2, 290, 26, '#00e5ff');
+    if (f.state === 'grabbed' && !f.cpu && G.frame % 20 < 14) graffitiText('MASH TO ESCAPE!', W / 2, 290, 26, '#00e5ff');
+  });
+  if (G.paused) { ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(0, 0, W, H); graffitiText('PAUSED', W / 2, H / 2, 80, ['#ffd400', '#ff4d6d']); }
+}
+function burst(x, y, r, col) {
+  ctx.beginPath();
+  for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2, rr = i % 2 ? r * 0.55 : r; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr * 0.75); }
+  ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#000'; ctx.stroke();
+}
+function drawEffects() {
+  G.parts.forEach(p => { ctx.globalAlpha = Math.min(1, p.life / 20); ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); });
+  ctx.globalAlpha = 1;
+  G.pops.forEach(p => {
+    const k = p.t < 6 ? p.t / 6 * 1.25 : 1.25 - Math.min(0.25, (p.t - 6) / 20);
+    const sz = p.size * k, yy = p.y - p.t * 0.8;
+    ctx.globalAlpha = p.t > 38 ? (50 - p.t) / 12 : 1;
+    if (p.size < 100) burst(p.x, yy - sz * 0.35, sz * 1.3, p.col === '#ffffff' ? '#7b2ff7' : '#fff');
+    graffitiText(p.text, p.x, yy, sz, p.col);
+    ctx.globalAlpha = 1;
+  });
+  if (G.banner) {
+    const bnr = G.banner, k = Math.min(1, bnr.t / 8);
+    ctx.save(); ctx.globalAlpha = bnr.t > bnr.max - 10 ? (bnr.max - bnr.t) / 10 : 1;
+    ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(0, 175, W, 90 * k);
+    graffitiText(bnr.text, W / 2 + (1 - k) * 300, 245, 72, [bnr.col, '#ff4d6d']);
+    ctx.restore();
+  }
+}
+
+/* ---------------- SCREENS ---------------- */
+function drawTitle() {
+  ctx.drawImage(bg, 0, 0); drawSpotlights(); drawCrowd();
+  ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillRect(0, 0, W, H);
+  const wob = Math.sin(G.frame * 0.05) * 4;
+  graffitiText('WEEZ', W / 2, 150 + wob, 120, ['#ffd400', '#ff4d6d']);
+  graffitiText('WRESTLING', W / 2, 245 - wob, 92, ['#00e5ff', '#7b2ff7']);
+  // drips under logo
+  ctx.fillStyle = '#ff4d6d';
+  for (let i = 0; i < 9; i++) { const x = 290 + i * 47, h = 10 + ((G.frame * 0.3 + i * 13) % 40); ctx.fillRect(x, 255, 5, h); ctx.beginPath(); ctx.arc(x + 2.5, 255 + h, 4, 0, 7); ctx.fill(); }
+  const opts = ['1 PLAYER  vs  CPU', '2 PLAYERS'];
+  opts.forEach((o, i) => {
+    const sel = G.menuIdx === i, y = 335 + i * 50;
+    if (sel) { ctx.fillStyle = '#7b2ff7'; ctx.fillRect(W / 2 - 190, y - 34, 380, 44); }
+    graffitiText((sel ? '▶ ' : '') + o, W / 2, y, 34, sel ? '#ffd400' : '#bbb');
+  });
+  ctx.font = `15px ${FONT}`; ctx.fillStyle = '#ddd'; ctx.textAlign = 'center';
+  ctx.fillText('P1: A/D move • W jump • S block • J punch • K kick • L grab/pin • I special', W / 2, 455);
+  ctx.fillText('P2: ←/→ move • ↑ jump • ↓ block • 1 punch • 2 kick • 3 grab/pin • 0 special  (numpad, or , . / \')', W / 2, 478);
+  ctx.fillText('Grab a downed opponent to PIN for the 3-count • Mash to escape • P pause • M beat on/off', W / 2, 501);
+  ctx.fillStyle = G.frame % 60 < 40 ? '#ffd400' : '#ff4d6d';
+  ctx.fillText('PRESS ENTER OR TAP TO START', W / 2, 526);
+  ctx.textAlign = 'left';
+}
+function drawStatBar(x, y, label, v) {
+  ctx.font = `13px ${FONT}`; ctx.fillStyle = '#fff'; ctx.fillText(label, x, y + 9);
+  ctx.fillStyle = '#000'; ctx.fillRect(x + 50, y, 110, 10);
+  ctx.fillStyle = '#ffd400'; ctx.fillRect(x + 50, y, 110 * Math.min(1, v), 10);
+}
+function drawSelect() {
+  ctx.drawImage(bg, 0, 0); drawSpotlights();
+  ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(0, 0, W, H);
+  graffitiText('PICK YOUR WRESTLER', W / 2, 80, 52, ['#ffd400', '#ff4d6d']);
+  CHARS.forEach((c, i) => {
+    const r = cardRect(i);
+    ctx.fillStyle = '#140c20'; ctx.fillRect(r.x, r.y, r.w, r.h);
+    ctx.fillStyle = c.trunks + '44'; ctx.fillRect(r.x, r.y, r.w, 180);
+    const p1 = G.sel[0] === i, p2 = G.mode === 2 && G.sel[1] === i;
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = p1 && p2 ? (G.frame % 20 < 10 ? '#ffd400' : '#00e5ff') : p1 ? '#ffd400' : p2 ? '#00e5ff' : '#333';
+    ctx.strokeRect(r.x, r.y, r.w, r.h);
+    // preview fighter
+    const pf = makeFighter(c, 0, 1, 0);
+    pf.state = (p1 && G.selDone[0]) || (p2 && G.selDone[1]) ? 'celebrate' : 'idle';
+    ctx.save(); ctx.translate(r.x + r.w / 2, r.y + 175 - GY); ctx.scale(0.95, 0.95);
+    const savedState = G.state; G.state = 'select'; drawFighter(pf); G.state = savedState;
+    ctx.restore();
+    graffitiText(c.name, r.x + r.w / 2, r.y + 208, c.name.length > 10 ? 19 : 24, c.accent === '#222222' ? '#fff' : c.accent);
+    ctx.font = `13px ${FONT}`; ctx.fillStyle = '#ccc'; ctx.textAlign = 'center'; ctx.fillText(c.title, r.x + r.w / 2, r.y + 226); ctx.textAlign = 'left';
+    drawStatBar(r.x + 14, r.y + 236, 'POWER', c.pow / 1.35);
+    drawStatBar(r.x + 14, r.y + 252, 'SPEED', c.spd / 5.6);
+    drawStatBar(r.x + 14, r.y + 268, 'TOUGH', c.def / 1.3);
+    if (p1) graffitiText(G.selDone[0] ? 'P1 ✓' : 'P1', r.x + 30, r.y + 30, 22, '#ffd400');
+    if (p2) graffitiText(G.selDone[1] ? 'P2 ✓' : 'P2', r.x + r.w - 30, r.y + 30, 22, '#00e5ff');
+  });
+  ctx.font = `16px ${FONT}`; ctx.fillStyle = '#ddd'; ctx.textAlign = 'center';
+  ctx.fillText(G.mode === 1 ? 'A/D to choose • J or ENTER to lock in (or tap a card) • CPU picks a rival' :
+               'P1: A/D + J   •   P2: ←/→ + 1 (or comma)   •   tap cards in order', W / 2, 450);
+  ctx.fillText('ESC: back', W / 2, 475);
+  ctx.textAlign = 'left';
+}
+function drawArena() {
+  ctx.drawImage(bg, 0, 0); drawSpotlights(); drawCrowd(); drawRingBack();
+  // draw downed fighters first so standing ones are on top
+  const order = [...G.f].sort((p, q) => (['down', 'pinned'].includes(q.state) ? 1 : 0) - (['down', 'pinned'].includes(p.state) ? 1 : 0));
+  order.forEach(drawFighter);
+  drawRingFront();
+  drawEffects();
+}
+function drawOver() {
+  ctx.fillStyle = `rgba(0,0,0,${Math.min(0.55, G.overT / 80)})`; ctx.fillRect(0, 0, W, H);
+  if (G.overT > 40) {
+    const w = G.winner;
+    graffitiText(w.def.name, W / 2, 200, w.def.name.length > 10 ? 70 : 96, ['#ffd400', '#ff4d6d']);
+    graffitiText('WINS BY ' + G.how + '!', W / 2, 270, 48, ['#00e5ff', '#7b2ff7']);
+    if (G.overT > 60 && G.frame % 60 < 42) {
+      ctx.font = `20px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+      ctx.fillText('ENTER / TAP: REMATCH   •   C: CHARACTER SELECT   •   ESC: MENU', W / 2, 330); ctx.textAlign = 'left';
+    }
+  }
+}
+
+function render() {
+  ctx.save();
+  if (G.shake) ctx.translate((Math.random() - 0.5) * G.shake, (Math.random() - 0.5) * G.shake);
+  if (G.state === 'title') drawTitle();
+  else if (G.state === 'select') drawSelect();
+  else { drawArena(); drawHUD(); if (G.state === 'over') drawOver(); }
+  ctx.restore();
+}
+
+/* ---------------- MAIN LOOP ---------------- */
+let last = performance.now(), acc = 0;
+const DT = 1000 / 60;
+function loop(now) {
+  acc += Math.min(200, now - last); last = now;
+  while (acc >= DT) { step(); acc -= DT; }
+  render();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
