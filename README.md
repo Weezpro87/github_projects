@@ -32,6 +32,15 @@ Change the title or tagline in `src/Composition.tsx` (`defaultProps`), or straig
 
 **15-second promo:** [`examples/beat-tape-promo-15s`](examples/beat-tape-promo-15s) is a vertical 1080×1920 promo for Reels, TikTok and Shorts with four scenes (intro, title, tracklist, out now). Its spectrum bars react to the real audio. It uses a placeholder beat until you drop in your own track. [Watch `promo-15s.mp4`](examples/beat-tape-promo-15s/promo-15s.mp4).
 
+## Motion cloning: MotionClone
+
+[`.claude/skills/motionclone`](.claude/skills/motionclone/SKILL.md) teaches Claude Code to set up and run [MotionClone](https://github.com/LPengYang/MotionClone) (ICLR 2025). MotionClone copies the camera move or a subject's motion from a reference video onto new AI-generated clips, from text, an image or a sketch.
+
+- **Needs an NVIDIA GPU** (CUDA 11.8). It won't run on a Mac, so use a cloud GPU or a PC with an NVIDIA card.
+- Output is about 2 seconds per clip at 512×512 (Stable Diffusion 1.5 + AnimateDiff). Good for b-roll and textures that you upscale.
+- MotionClone has **no license**, so its code isn't copied here. The skill clones it from upstream at a pinned commit, deletes the compiled `.pyc` files, and downloads models only from their official Hugging Face repos.
+- The skill also fixes upstream gotchas: a dead model link, a misnamed adapter file, a ~45 GB download cut to ~6 GB, a misspelled prompt key that silently drops the quality prompt, and a stale motion cache.
+
 ## Three.js Skills for Claude Code
 
 Skill files that give Claude Code current, verified knowledge of three.js, so the code it writes runs on the release you actually install.
