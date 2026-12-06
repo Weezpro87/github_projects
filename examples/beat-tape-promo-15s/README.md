@@ -7,7 +7,7 @@ A 15-second, 1080×1920 promo for Reels, TikTok and Shorts, made with the Remoti
 | 0–3 s | Intro | "WEEZ" slams in letter by letter, then "POP BEATS PRESENTS" |
 | 3–7 s | Title | "THE NEW / WEEZ BEAT TAPES" stamped on with paint drips |
 | 7–11 s | Tracklist | Homebuilt, Douser, Cram, Ounces slide in, one per beat at 90 BPM |
-| 11–15 s | Out now | "OUT NOW", "STREAM EVERYWHERE", "WEEZ POP BEATS" |
+| 11–15 s | Out now | "OUT NOW", "STREAM EVERYWHERE", "Weezpop.com" |
 
 The spectrum bars and the pink glow behind the text react to the actual audio file, not a timer.
 

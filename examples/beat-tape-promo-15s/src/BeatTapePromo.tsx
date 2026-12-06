@@ -37,7 +37,7 @@ export const BeatTapePromo: React.FC = () => {
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: 10 })} />
         <TransitionSeries.Sequence name="Out now" durationInFrames={3.5 * fps + 30}>
-          <OutNow name="Out now" headline="OUT NOW" platforms="STREAM EVERYWHERE" handle="WEEZ POP BEATS" style={sceneStyle} />
+          <OutNow name="Out now" headline="OUT NOW" platforms="STREAM EVERYWHERE" handle="Weezpop.com" style={sceneStyle} />
         </TransitionSeries.Sequence>
       </TransitionSeries>
       <Audio
