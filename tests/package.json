@@ -1,0 +1,32 @@
+{
+  "name": "threejs-skills-tests",
+  "private": true,
+  "type": "module",
+  "description": "Runs the code from the skill files against the pinned package versions in headless Chromium.",
+  "scripts": {
+    "fixtures": "python3 fixtures/make-env.py && node fixtures/make-model.mjs && node fixtures/optimize.mjs fixtures/raw.glb fixtures/model.glb",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.webgpu.json",
+    "build": "esbuild r3f/App.tsx r3f/Gpu.tsx --bundle --format=esm --outdir=dist --log-level=error",
+    "test": "npm run fixtures && npm run typecheck && npm run build && node run.mjs"
+  },
+  "dependencies": {
+    "three": "0.186.1",
+    "@react-three/fiber": "9.8.2",
+    "@react-three/drei": "10.7.9",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "meshoptimizer": "^0.25.0",
+    "sharp": "^0.34.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "0.186.0",
+    "esbuild": "^0.25.0",
+    "playwright": "*",
+    "typescript": "^5.9.0"
+  }
+}

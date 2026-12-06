@@ -1,0 +1,28 @@
+<!doctype html><html><body style="margin:0"><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/","three/webgpu":"/node_modules/three/build/three.webgpu.js","three/tsl":"/node_modules/three/build/three.tsl.js"}}</script><script type="module">
+import * as THREE from 'three/webgpu';
+import { Fn, uniform, uv, time, sin, mix, color, positionLocal, normalLocal, pass, instancedArray, instanceIndex } from 'three/tsl';
+import { bloom } from 'three/addons/tsl/display/BloomNode.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
+const renderer = new THREE.WebGPURenderer({ antialias: true, forceWebGL: new URLSearchParams(location.search).has('gl') });
+renderer.setSize(400,300); renderer.toneMapping = THREE.ACESFilmicToneMapping; document.body.appendChild(renderer.domElement);
+await renderer.init();
+new KTX2Loader().setTranscoderPath('/node_modules/three/examples/jsm/libs/basis/').detectSupport(renderer);
+const scene = new THREE.Scene(); const camera = new THREE.PerspectiveCamera(50, 4/3, 0.1, 100); camera.position.z = 4;
+const tint = uniform(color(0xff3366));
+const material = new THREE.MeshStandardNodeMaterial({ roughness: 0.3 });
+material.colorNode = mix(tint, color(0x33ccff), uv().y);
+material.positionNode = Fn(() => { const wave = sin(positionLocal.y.mul(4).add(time.mul(2))).mul(0.1); return positionLocal.add(normalLocal.mul(wave)); })();
+scene.add(new THREE.Mesh(new THREE.TorusKnotGeometry(1, 0.3, 200, 32), material));
+scene.add(new THREE.DirectionalLight(0xffffff, 3));
+const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('/fixtures/model.glb'); scene.add(gltf.scene);
+const positions = instancedArray(1000, 'vec3');
+const kernel = Fn(() => { positions.element(instanceIndex).addAssign(1); })().compute(1000);
+renderer.compute(kernel);
+const pipeline = new THREE.RenderPipeline(renderer);
+const scenePass = pass(scene, camera); const sceneColor = scenePass.getTextureNode('output');
+pipeline.outputNode = sceneColor.add(bloom(sceneColor, 0.6, 0.4, 0.8));
+tint.value.set(0x00ff00);
+let n=0; renderer.setAnimationLoop(()=>{ pipeline.render(); if(++n===10) window.__done='ok backend=' + (renderer.backend.isWebGPUBackend?'webgpu':'webgl2'); });
+</script></body></html>

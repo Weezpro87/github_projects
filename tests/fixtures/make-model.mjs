@@ -1,0 +1,11 @@
+import { Document, NodeIO } from '@gltf-transform/core';
+import sharp from 'sharp';
+const doc = new Document(); const buf = doc.createBuffer();
+const pos = doc.createAccessor().setType('VEC3').setArray(new Float32Array(Array.from({length: 3000*9}, () => Math.random()))).setBuffer(buf);
+const png = await sharp({create:{width:512,height:512,channels:3,background:'#f53'}}).png().toBuffer();
+const tex = doc.createTexture().setImage(new Uint8Array(png)).setMimeType('image/png');
+const mat = doc.createMaterial().setBaseColorTexture(tex);
+const uvs = doc.createAccessor().setType('VEC2').setArray(new Float32Array(9000*2)).setBuffer(buf);
+const prim = doc.createPrimitive().setAttribute('POSITION', pos).setAttribute('TEXCOORD_0', uvs).setMaterial(mat);
+doc.createScene().addChild(doc.createNode('Thing').setMesh(doc.createMesh().addPrimitive(prim)));
+await new NodeIO().write(new URL('./raw.glb', import.meta.url).pathname, doc);

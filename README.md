@@ -1,2 +1,65 @@
 # github_projects
-Thus trying to code i came up with this so far
+
+## Three.js Skills for Claude Code
+
+Skill files that give Claude Code current, verified knowledge of three.js, so the code it writes runs on the release you actually install.
+
+The skills target **three.js r186** (`three@0.186.x`), **React Three Fiber 9.8** with **drei 10.7**, and **glTF-Transform 4.5**. Rendering examples use `WebGLRenderer`, directly or through React Three Fiber. The WebGPU and TSL section in every skill covers `WebGPURenderer`.
+
+| Skill | Use it for |
+|---|---|
+| [`threejs`](.claude/skills/threejs/SKILL.md) | Plain three.js: renderer, color management, loaders, `Timer`, `HDRLoader`, post-processing, disposal, WebGPU + TSL |
+| [`react-three-fiber`](.claude/skills/react-three-fiber/SKILL.md) | R3F + drei in React 19: `<Canvas>`, hooks, `useGLTF`, environments, performance, TypeScript, R3F on WebGPU |
+| [`gltf-transform`](.claude/skills/gltf-transform/SKILL.md) | Shrinking GLB/glTF files (Blender exports): Meshopt, Draco, WebP/KTX2, and the loader setup each one needs |
+
+### Why
+
+Claude Code knows three.js from its training data, which mixes many releases. A lot changed between r160 and r186:
+
+- `RGBELoader` became `HDRLoader` (r180)
+- `Clock` gave way to `Timer` (r183)
+- `PostProcessing` became `RenderPipeline` (r183)
+- `renderAsync()` was deprecated in favor of `await renderer.init()` + `render()` (r181)
+- `PCFSoftShadowMap` was deprecated and falls back to `PCFShadowMap` (r186)
+- WebGL 1 support is gone (r163)
+- the three.js docs now point to `WebGPURenderer` with TSL for custom shaders and materials
+
+These skills give Claude Code the current API, working examples, and a **Common mistakes** table of the outdated patterns models still reach for.
+
+### Install
+
+Claude Code picks up skills from `.claude/skills/` in a project, or from `~/.claude/skills/` for all your projects.
+
+```bash
+# one project
+cp -r .claude/skills/* /path/to/your-project/.claude/skills/
+
+# every project
+mkdir -p ~/.claude/skills && cp -r .claude/skills/* ~/.claude/skills/
+```
+
+Claude loads a skill on its own when the task matches its description: three.js code, an R3F component, or "optimize my GLB". You can also call one by name, e.g. `/threejs`.
+
+### How it was verified
+
+Every API in the skills was checked against the published npm packages (`three@0.186.1`, `@react-three/fiber@9.8.2`, `@react-three/drei@10.7.9`, `@gltf-transform/*@4.5.1`). The `tests/` folder runs the skills' own examples:
+
+- type-checks the R3F examples with TypeScript
+- runs the glTF-Transform script on a generated model
+- renders the plain three.js, WebGPU/TSL (WebGL 2 fallback), R3F, and R3F-on-WebGPU examples in headless Chromium
+- fails if three.js logs any warning or error
+
+```bash
+cd tests
+npm install
+npx playwright install chromium     # or: export CHROMIUM_PATH=/path/to/chromium
+npm test
+```
+
+One warning is allowed: React Three Fiber 9.8 creates a `THREE.Clock` internally, so three r186 logs a Clock deprecation from inside R3F. It isn't from your code.
+
+The WebGPU backend itself was not exercised here. Headless Chromium has no stable WebGPU device, so the WebGPU examples run on `WebGPURenderer`'s WebGL 2 fallback (`forceWebGL`). To see the real WebGPU path, run `npm run fixtures`, serve the `tests` folder (for example `npx serve .`), and open `/pages/webgpu.html` in a desktop Chrome, Edge or Safari.
+
+### Updating to a newer three.js
+
+When you move to r187 or later, bump the versions in `tests/package.json` and run `npm test`. New deprecation warnings show up as failures and tell you which skill lines to update. Deprecated three.js APIs carry a `@deprecated, rNNN` comment in `node_modules/three/src`.
