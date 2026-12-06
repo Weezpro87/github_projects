@@ -25,19 +25,19 @@ export const BeatTapePromo: React.FC = () => {
       <Visualizer src={BEAT_SRC} />
       <TransitionSeries name="Scenes">
         <TransitionSeries.Sequence name="Intro" durationInFrames={3 * fps}>
-          <Intro name="Intro" artist="WEEZ" kicker="PRESENTS" style={sceneStyle} />
+          <Intro name="Intro" artist="WEEZ" kicker="POP BEATS PRESENTS" style={sceneStyle} />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition presentation={wipe({ direction: "from-left" })} timing={linearTiming({ durationInFrames: 10 })} />
         <TransitionSeries.Sequence name="Title" durationInFrames={4 * fps}>
-          <TitleCard name="Title" title="BEAT TAPE" volume="VOL. 1" style={sceneStyle} />
+          <TitleCard name="Title" title="WEEZ BEAT TAPES" volume="" style={sceneStyle} />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition presentation={slide({ direction: "from-bottom" })} timing={linearTiming({ durationInFrames: 10 })} />
         <TransitionSeries.Sequence name="Tracklist" durationInFrames={4.5 * fps}>
-          <Tracklist name="Tracklist" track1="Track 1" track2="Track 2" track3="Track 3" track4="Track 4" style={sceneStyle} />
+          <Tracklist name="Tracklist" track1="Homebuilt" track2="Douser" track3="Cram" track4="Ounces" style={sceneStyle} />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: 10 })} />
         <TransitionSeries.Sequence name="Out now" durationInFrames={3.5 * fps + 30}>
-          <OutNow name="Out now" headline="OUT NOW" platforms="STREAM EVERYWHERE" handle="@weez" style={sceneStyle} />
+          <OutNow name="Out now" headline="OUT NOW" platforms="STREAM EVERYWHERE" handle="WEEZ POP BEATS" style={sceneStyle} />
         </TransitionSeries.Sequence>
       </TransitionSeries>
       <Audio

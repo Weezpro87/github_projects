@@ -89,7 +89,8 @@ const TitleInner = ({ title, volume }: { readonly title: string; readonly volume
       <div
         style={{
           fontFamily: TAG_FONT,
-          fontSize: 210,
+          fontSize: 165,
+          maxWidth: 920,
           lineHeight: 1,
           textAlign: "center",
           color: COLORS.yellow,
@@ -124,17 +125,19 @@ const TitleInner = ({ title, volume }: { readonly title: string; readonly volume
           />
         ))}
       </div>
+      {volume ? (
       <div
-        style={{
-          fontFamily: POSTER_FONT,
-          fontSize: 96,
-          color: COLORS.white,
-          letterSpacing: 14,
-          opacity: interpolate(frame, [1.2 * fps, 1.6 * fps], [0, 1], clamp),
-        }}
-      >
-        {volume}
-      </div>
+          style={{
+            fontFamily: POSTER_FONT,
+            fontSize: 96,
+            color: COLORS.white,
+            letterSpacing: 14,
+            opacity: interpolate(frame, [1.2 * fps, 1.6 * fps], [0, 1], clamp),
+          }}
+        >
+          {volume}
+        </div>
+      ) : null}
     </>
   );
 };
