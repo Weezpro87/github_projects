@@ -1,5 +1,35 @@
 # github_projects
 
+## Video skills: Remotion
+
+`.claude/skills/remotion-*` holds [Remotion's official agent skills](https://github.com/remotion-dev/skills) (v4.0.548, commit `10b5cd0`), copied unchanged. With them Claude Code can make videos as React code: create a project, animate, add captions and audio, preview in Remotion Studio, and render to MP4.
+
+| Skill | Use it for |
+|---|---|
+| `/remotion-create` | Start a new video project |
+| `/remotion-markup` | Animation, text, images, audio, effects, transitions, 3D |
+| `/remotion-studio` | Live preview in the browser |
+| `/remotion-render` | Export MP4, a still image or a timeline |
+| `/remotion-captions` | Transcribe and animate subtitles |
+| `/remotion-best-practices` | Not sure which one? This one routes to the rest |
+
+The others are `remotion-docs`, `remotion-elements`, `remotion-interactivity`, `remotion-maps`, `remotion-multimedia`, `remotion-saas`, `remotion-upgrade` and `remotion-license`.
+
+Before they were added, every file was read for unsafe commands or data access. None were found. The only keys are blank placeholders for the optional map services.
+
+**License:** Remotion is free for individuals and teams of up to 3 people. Bigger companies need a [company license](https://www.remotion.dev/docs/license).
+
+**Sample:** [`examples/remotion-beat-tape`](examples/remotion-beat-tape) is a 5-second, 1080×1080 beat-tape promo made with these skills: a springing title and bars pulsing at 90 BPM. [Watch `promo.mp4`](examples/remotion-beat-tape/promo.mp4). To edit it:
+
+```bash
+cd examples/remotion-beat-tape
+npm install
+npx remotion studio                                    # live preview
+npx remotion render BeatTapePromo out/promo.mp4        # export
+```
+
+Change the title or tagline in `src/Composition.tsx` (`defaultProps`), or straight in Studio.
+
 ## Three.js Skills for Claude Code
 
 Skill files that give Claude Code current, verified knowledge of three.js, so the code it writes runs on the release you actually install.
