@@ -30,7 +30,7 @@ npx remotion render BeatTapePromo out/promo.mp4        # export
 
 Change the title or tagline in `src/Composition.tsx` (`defaultProps`), or straight in Studio.
 
-**15-second promo:** [`examples/beat-tape-promo-15s`](examples/beat-tape-promo-15s) is a vertical 1080×1920 promo for Reels, TikTok and Shorts with four scenes (intro, title, tracklist, out now). Its spectrum bars react to the real audio. It uses a placeholder beat until you drop in your own track. [Watch `promo-15s.mp4`](examples/beat-tape-promo-15s/promo-15s.mp4).
+**15-second promo:** [`examples/beat-tape-promo-15s`](examples/beat-tape-promo-15s) is a vertical 1080×1920 promo for Reels, TikTok and Shorts with four scenes (intro, title, tracklist, out now). It plays over Weez's own navy-and-gold painting with a slow camera drift, and the gold veins and spectrum bars react to the real audio. It uses a placeholder beat until you drop in your own track. [Watch `promo-15s.mp4`](examples/beat-tape-promo-15s/promo-15s.mp4).
 
 ## Motion cloning: MotionClone
 

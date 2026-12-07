@@ -6,10 +6,13 @@ import { wipe } from "@remotion/transitions/wipe";
 import { AbsoluteFill, interpolate, staticFile, useVideoConfig } from "remotion";
 import { Intro, OutNow, TitleCard, Tracklist } from "./scenes";
 import { COLORS } from "./theme";
+import { Backdrop } from "./Backdrop";
 import { Visualizer } from "./Visualizer";
 
 // Swap this file for your own track from Logic (public/beat.wav or .mp3).
 const BEAT_SRC = "beat.wav";
+// Weez's painting, used as the moving background.
+const PAINTING_SRC = "painting.jpg";
 
 const sceneStyle = {
   justifyContent: "center",
@@ -22,6 +25,7 @@ export const BeatTapePromo: React.FC = () => {
   const { fps, durationInFrames } = useVideoConfig();
   return (
     <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 40%, ${COLORS.purple}, ${COLORS.night} 75%)` }}>
+      <Backdrop painting={PAINTING_SRC} audio={BEAT_SRC} />
       <Visualizer src={BEAT_SRC} />
       <TransitionSeries name="Scenes">
         <TransitionSeries.Sequence name="Intro" durationInFrames={3 * fps}>

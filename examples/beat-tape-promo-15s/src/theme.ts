@@ -12,10 +12,11 @@ export const { fontFamily: POSTER_FONT } = loadAnton("normal", {
 });
 
 export const COLORS = {
-  night: "#0b0414",
-  purple: "#3a1460",
-  yellow: "#ffd23f",
-  pink: "#ff3d7f",
-  cyan: "#3df5ff",
+  // Pulled from Weez's navy-and-gold painting (public/painting.jpg).
+  night: "#05060f",
+  purple: "#1a1446",
+  yellow: "#f0c96a", // gold vein
+  pink: "#6f4cff", // violet from the deep pools
+  cyan: "#c9dcf5", // pale blue from the top-left wash
   white: "#ffffff",
 };

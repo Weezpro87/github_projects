@@ -42,7 +42,7 @@ export const Visualizer: React.FC<{ readonly src: string }> = ({ src }) => {
     <AbsoluteFill>
       <AbsoluteFill
         style={{
-          background: `radial-gradient(circle at 50% 42%, rgba(255,61,127,${0.15 + glow * 0.45}) 0%, transparent ${45 + glow * 20}%)`,
+          background: `radial-gradient(circle at 50% 42%, rgba(240,201,106,${0.05 + glow * 0.25}) 0%, transparent ${45 + glow * 20}%)`,
         }}
       />
       <AbsoluteFill
