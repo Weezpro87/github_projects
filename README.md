@@ -32,6 +32,26 @@ Change the title or tagline in `src/Composition.tsx` (`defaultProps`), or straig
 
 **15-second promo:** [`examples/beat-tape-promo-15s`](examples/beat-tape-promo-15s) is a vertical 1080×1920 promo for Reels, TikTok and Shorts with four scenes (intro, title, tracklist, out now). It plays over Weez's own navy-and-gold painting with a slow camera drift, and the gold veins and spectrum bars react to the real audio. It uses a placeholder beat until you drop in your own track. [Watch `promo-15s.mp4`](examples/beat-tape-promo-15s/promo-15s.mp4).
 
+## Video skills: HyperFrames
+
+Nine skills from [HeyGen's HyperFrames](https://github.com/heygen-com/hyperframes) (Apache-2.0), copied unchanged into `.claude/skills/`. HyperFrames writes each video as HTML + GSAP, then renders it to MP4. It does the same job as Remotion, with no React.
+
+| Skill | What it's for |
+|---|---|
+| `/hyperframes` | Start here: make, edit or render any video |
+| `/hyperframes-cli` | Scaffold, check, preview, render |
+| `/hyperframes-registry` | About 450 ready-made titles, transitions, captions and overlays |
+| `/media-use` | Music, SFX, voiceover, transcripts, color grades (some need a HeyGen or Google key) |
+| `/remotion-to-hyperframes` | Port a Remotion video (like the beat tape promo) over |
+| `/reverse-any-video` | Rebuild a video file as an editable project |
+| `/style-sampling` | New episode in one of five explainer styles |
+| `/slideshow` | Live presentation decks |
+| `/figma` | Bring Figma designs into a video |
+
+**Telemetry is off** in this repo: `.claude/settings.json` sets `HYPERFRAMES_NO_TELEMETRY=1` and `DO_NOT_TRACK=1`. Source commit and license: `.claude/skills/hyperframes/UPSTREAM.md`.
+
+**Sample:** [`examples/hyperframes-sample`](examples/hyperframes-sample) is a 6-second vertical "Weez Beat Tapes" clip over Weez's painting. [Watch `sample.mp4`](examples/hyperframes-sample/sample.mp4).
+
 ## Motion cloning: MotionClone
 
 [`.claude/skills/motionclone`](.claude/skills/motionclone/SKILL.md) teaches Claude Code to set up and run [MotionClone](https://github.com/LPengYang/MotionClone) (ICLR 2025). MotionClone copies the camera move or a subject's motion from a reference video onto new AI-generated clips, from text, an image or a sketch.

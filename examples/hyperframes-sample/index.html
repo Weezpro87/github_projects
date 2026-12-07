@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Palette pulled from Weez's navy-and-gold painting. */
+      :root {
+        --ground: #05060f;
+        --gold: #f0c96a;
+        --violet: #6f4cff;
+        --pale: #c9dcf5;
+        --font-display: "League Gothic";
+        --font-small: "Oswald";
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { width: 100%; height: 100%; position: relative; overflow: hidden; }
+      #bg-wrap { position: absolute; inset: 0; overflow: hidden; }
+      #painting { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      #shade {
+        position: absolute; inset: 0;
+        background: linear-gradient(to bottom, rgba(5,6,15,.55), rgba(5,6,15,.2) 40%, rgba(5,6,15,.85));
+      }
+      #copy {
+        position: absolute; inset: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 28px; text-align: center;
+      }
+      #kicker { font-family: var(--font-small); font-weight: 700; color: var(--pale); font-size: 64px; letter-spacing: .3em; }
+      #title {
+        font-family: var(--font-display); color: var(--gold); font-size: 300px; line-height: .9;
+        text-shadow: 10px 10px 0 var(--violet);
+      }
+      #handle { font-family: var(--font-small); color: #fff; font-size: 56px; letter-spacing: .12em; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="1920">
+      <div id="bg" class="clip" data-start="0" data-duration="6" data-track-index="0" data-track-kind="graphics"
+           style="position:absolute;inset:0">
+        <div id="bg-wrap"><img id="painting" src="assets/painting.jpg" data-var-src="painting" alt="" /></div>
+        <div id="shade"></div>
+      </div>
+      <div id="copy" class="clip" data-start="0" data-duration="6" data-track-index="1" data-track-kind="graphics">
+        <div id="kicker" data-var-text="kicker">THE NEW</div>
+        <div id="title" data-var-text="title">WEEZ<br />BEAT TAPES</div>
+        <div id="handle" data-var-text="handle">WEEZPOP.COM</div>
+      </div>
+      <audio id="beat" src="assets/beat.wav" data-start="0" data-duration="6" data-track-index="2"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // slow camera drift across the painting
+      tl.fromTo("#bg-wrap", { scale: 1.15, xPercent: -6 }, { scale: 1.3, xPercent: 6, duration: 6, ease: "sine.inOut" }, 0);
+      tl.from("#kicker", { opacity: 0, y: 40, duration: 0.5, ease: "power3.out" }, 0.2);
+      tl.from("#title", { opacity: 0, scale: 1.4, duration: 0.45, ease: "back.out(2)" }, 0.6);
+      // a thump on each beat at 90 BPM
+      for (let t = 1.333; t < 5.5; t += 0.6667) {
+        tl.fromTo("#title", { scale: 1.06 }, { scale: 1, duration: 0.3, ease: "power2.out" }, t);
+      }
+      tl.from("#handle", { opacity: 0, y: 30, duration: 0.5, ease: "power3.out" }, 2.0);
+      tl.to("#copy", { opacity: 0, duration: 0.4, ease: "power1.in" }, 5.5);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
