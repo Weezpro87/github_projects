@@ -1,0 +1,32 @@
+{
+  "lanes": [
+    "KICK",
+    "SNARE",
+    "CLAP",
+    "HAT_CLOSED",
+    "HAT_OPEN",
+    "BASS"
+  ],
+  "name": "Dusty Off-Beat",
+  "bpm": 70,
+  "steps": {
+    "KICK": [
+      0,
+      10
+    ],
+    "SNARE": [
+      4,
+      12
+    ],
+    "HAT_CLOSED": [
+      2,
+      6,
+      10,
+      14
+    ],
+    "BASS": [
+      0
+    ]
+  },
+  "tip": "Hats land off the downbeat instead of on it \u2014 that's what gives lo-fi its head-nod laziness."
+}

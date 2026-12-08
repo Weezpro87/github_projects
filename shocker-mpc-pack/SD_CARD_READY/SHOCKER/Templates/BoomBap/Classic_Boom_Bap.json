@@ -1,0 +1,36 @@
+{
+  "lanes": [
+    "KICK",
+    "SNARE",
+    "CLAP",
+    "HAT_CLOSED",
+    "HAT_OPEN",
+    "BASS"
+  ],
+  "name": "Classic Boom Bap",
+  "bpm": 92,
+  "steps": {
+    "KICK": [
+      0,
+      10
+    ],
+    "SNARE": [
+      4,
+      12
+    ],
+    "HAT_CLOSED": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14
+    ],
+    "BASS": [
+      0
+    ]
+  },
+  "tip": "Boom bap lives in the swing. Keep hats on straight 8ths and let the kick/snare talk \u2014 the low end stays mono so it hits hard on anything."
+}

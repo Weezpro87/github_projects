@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MPCVObject>
+  <Version>
+    <File_Version>2.1</File_Version>
+    <Application>MPC-V</Application>
+    <Application_Version>2.9.0</Application_Version>
+    <Platform>Linux</Platform>
+  </Version>
+  <Program type="Drum">
+    <ProgramName>SHOCKER DRILL</ProgramName>
+    <ProgramPads count="128">
+      <ProgramPad number="0">
+        <SampleName>KICK</SampleName>
+        <SampleFile>../Samples/Kicks/SHOCKER_DRILL_KICK.WAV</SampleFile>
+        <Layers>
+          <Layer number="0">
+            <SampleName>KICK</SampleName>
+            <SampleFile>../Samples/Kicks/SHOCKER_DRILL_KICK.WAV</SampleFile>
+            <VelStart>0</VelStart>
+            <VelEnd>127</VelEnd>
+          </Layer>
+        </Layers>
+      </ProgramPad>
+      <ProgramPad number="1">
+        <SampleName>KICK_ALT</SampleName>
+        <SampleFile>../Samples/Kicks/SHOCKER_DRILL_KICK_ALT.WAV</SampleFile>
+        <Layers>
+          <Layer number="0">
+            <SampleName>KICK_ALT</SampleName>
+            <SampleFile>../Samples/Kicks/SHOCKER_DRILL_KICK_ALT.WAV</SampleFile>
+            <VelStart>0</VelStart>
+            <VelEnd>127</VelEnd>
+          </Layer>
+        </Layers>
+      </ProgramPad>
+      <ProgramPad number="2">
+        <SampleName>SNARE</SampleName>
+        <SampleFile>../Samples/SnaresClaps/SHOCKER_DRILL_SNARE.WAV</SampleFile>
+        <Layers>
+          <Layer number="0">
+            <SampleName>SNARE</SampleName>
+            <SampleFile>../Samples/SnaresClaps/SHOCKER_DRILL_SNARE.WAV</SampleFile>
+            <VelStart>0</VelStart>
+            <VelEnd>127</VelEnd>
+          </Layer>
+        </Layers>
+      </ProgramPad>
+      <ProgramPad number="3">
+        <SampleName>CLAP</SampleName>
+        <SampleFile>../Samples/SnaresClaps/SHOCKER_DRILL_CLAP.WAV</SampleFile>
+        <Layers>
+          <Layer number="0">
+            <SampleName>CLAP</SampleName>
+            <SampleFile>../Samples/SnaresClaps/SHOCKER_DRILL_CLAP.WAV</SampleFile>
+            <VelStart>0</VelStart>
+            <VelEnd>127</VelEnd>
+          </Layer>
+        </Layers>
+      </ProgramPad>
+      <ProgramPad number="4">
+        <SampleName>HAT_CLOSED</SampleName>
+        <SampleFile>../Samples/Hats/SHOCKER_DRILL_HAT_CLOSED.WAV</SampleFile>
+        <Layers>
+          <Layer number="0">
+            <SampleName>HAT_CLOSED</SampleName>
+            <SampleFile>../Samples/Hats/SHOCKER_DRILL_HAT_CLOSED.WAV</SampleFile>
+            <VelStart>0</VelStart>
+            <VelEnd>127</VelEnd>
+          </Layer>
+        </Layers>
+      </ProgramPad>
+      <ProgramPad number="5">
+        <SampleName>HAT_OPEN</SampleName>
+        <SampleFile>../Samples/Hats/SHOCKER_DRILL_HAT_OPEN.WAV</SampleFile>
+        <Layers>
+          <Layer number="0">
+            <SampleName>HAT_OPEN</SampleName>
+            <SampleFile>../Samples/Hats/SHOCKER_DRILL_HAT_OPEN.WAV</SampleFile>
+            <VelStart>0</VelStart>
+            <VelEnd>127</VelEnd>
+          </Layer>
+        </Layers>
+      </ProgramPad>
+      <ProgramPad number="6">
+        <SampleName>HAT_ROLL</SampleName>
+        <SampleFile>../Samples/Hats/SHOCKER_DRILL_HAT_ROLL.WAV</SampleFile>
+        <Layers>
+          <Layer number="0">
+            <SampleName>HAT_ROLL</SampleName>
+            <SampleFile>../Samples/Hats/SHOCKER_DRILL_HAT_ROLL.WAV</SampleFile>
+            <VelStart>0</VelStart>
+            <VelEnd>127</VelEnd>
+          </Layer>
+        </Layers>
+      </ProgramPad>
+      <ProgramPad number="7">
+        <SampleName>BASS</SampleName>
+        <SampleFile>../Samples/Bass808/SHOCKER_DRILL_BASS.WAV</SampleFile>
+        <Layers>
+          <Layer number="0">
+            <SampleName>BASS</SampleName>
+            <SampleFile>../Samples/Bass808/SHOCKER_DRILL_BASS.WAV</SampleFile>
+            <VelStart>0</VelStart>
+            <VelEnd>127</VelEnd>
+          </Layer>
+        </Layers>
+      </ProgramPad>
+      <ProgramPad number="8">
+        <SampleName>PERC1</SampleName>
+        <SampleFile>../Samples/PercsFX/SHOCKER_DRILL_PERC1.WAV</SampleFile>
+        <Layers>
+          <Layer number="0">
+            <SampleName>PERC1</SampleName>
+            <SampleFile>../Samples/PercsFX/SHOCKER_DRILL_PERC1.WAV</SampleFile>
+            <VelStart>0</VelStart>
+            <VelEnd>127</VelEnd>
+          </Layer>
+        </Layers>
+      </ProgramPad>
+      <ProgramPad number="9">
+        <SampleName>PERC2</SampleName>
+        <SampleFile>../Samples/PercsFX/SHOCKER_DRILL_PERC2.WAV</SampleFile>
+        <Layers>
+          <Layer number="0">
+            <SampleName>PERC2</SampleName>
+            <SampleFile>../Samples/PercsFX/SHOCKER_DRILL_PERC2.WAV</SampleFile>
+            <VelStart>0</VelStart>
+            <VelEnd>127</VelEnd>
+          </Layer>
+        </Layers>
+      </ProgramPad>
+      <ProgramPad number="10">
+        <SampleName>FX</SampleName>
+        <SampleFile>../Samples/PercsFX/SHOCKER_DRILL_FX.WAV</SampleFile>
+        <Layers>
+          <Layer number="0">
+            <SampleName>FX</SampleName>
+            <SampleFile>../Samples/PercsFX/SHOCKER_DRILL_FX.WAV</SampleFile>
+            <VelStart>0</VelStart>
+            <VelEnd>127</VelEnd>
+          </Layer>
+        </Layers>
+      </ProgramPad>
+      <ProgramPad number="11">
+        <SampleName>TEXTURE</SampleName>
+        <SampleFile>../Samples/PercsFX/SHOCKER_DRILL_TEXTURE.WAV</SampleFile>
+        <Layers>
+          <Layer number="0">
+            <SampleName>TEXTURE</SampleName>
+            <SampleFile>../Samples/PercsFX/SHOCKER_DRILL_TEXTURE.WAV</SampleFile>
+            <VelStart>0</VelStart>
+            <VelEnd>127</VelEnd>
+          </Layer>
+        </Layers>
+      </ProgramPad>
+    </ProgramPads>
+  </Program>
+</MPCVObject>
