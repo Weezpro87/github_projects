@@ -1,69 +1,104 @@
-SHOCKER — READY FOR YOUR MICRO SD CARD (MPC Sample, firmware 1.4.x)
-=====================================================================
+SHOCKER by WEEZ POP: READY FOR YOUR MICRO SD CARD
+(Akai MPC Sample, firmware 1.4.x)
+=================================================
 
-This folder's contents go STRAIGHT onto your microSD card's root — don't
-rename or nest this folder itself, copy what's INSIDE it.
+The files in this zip go STRAIGHT onto the root (top level) of your microSD
+card. Don't put them inside another folder.
 
 WHAT'S IN HERE
 --------------
-VST2 Plugins/            <- the 3 Shocker plugins, pre-built and ready
+VST2 Plugins/              the 3 Shocker plugins, built and ready to use
   Weez Pop - VST - SHOCKER FX/        3-mode character effect (Dirty/Warm/Clean)
   Weez Pop - VST - SHOCKER MOD/       LFO filter / tremolo / auto-pan
-  Weez Pop - VST - SHOCKER STUTTER/   tempo-synced buffer-repeat / glitch
+  Weez Pop - VST - SHOCKER STUTTER/   tempo-synced stutter / glitch
 
-autorun.sh                <- shows the "SHOCKER — WEEZ POP" boot splash,
-shocker_splash.raw            then hands off to the stock app automatically
+autorun.sh                 shows the "SHOCKER, WEEZ POP" boot splash for about
+shocker_splash.raw         3 seconds, then starts the normal MPC app
 
-SHOCKER/                  <- the sample/kit pack (Trap, Boom Bap, Lo-Fi,
-                              Drill) + Shocker_Academy.html tutorial
+SHOCKER/                   the kit pack: Trap, Boom Bap, Lo-Fi and Drill
+                           programs (.xpm) with 12 samples each, pad maps,
+                           pattern templates, and Shocker_Academy.html
+                           (open that one on your computer, it's a tutorial)
 
-ONE-TIME SETUP ON THE MPC (do this before anything shows up)
--------------------------------------------------------------
-1. MIDI Config (hold SHIFT + press PAD 8) → find "Dev Enhancements (Beta)".
-2. Turn ON "Dev Enhancements (Beta)".
-3. Turn ON "Custom Plug-In Support" (this is what makes the MPC actually
-   look inside VST2 Plugins and list what it finds).
+README_INSTALL.txt         this file
 
-COPY IT TO THE CARD
---------------------
-1. Format the microSD card exFAT if it isn't already.
-2. Insert it into the MPC with NO Shocker files on it yet, power on, and
-   let the MPC read/initialize the card once (confirms it works and that
-   the MPC has written its own folder structure to it first).
-3. Power off, take the card out, put it in your computer.
-4. Copy everything INSIDE this SD_CARD_READY folder to the card's root —
-   you should end up with VST2 Plugins, autorun.sh, shocker_splash.raw and
-   SHOCKER all sitting directly at the top level of the card, not inside
-   another folder.
-5. Eject properly, insert into the MPC, power on.
+STEP 1: TURN ON PLUGIN SUPPORT ON THE MPC (one time only)
+---------------------------------------------------------
+1. Hold SHIFT and press PAD 8 to open MIDI Config.
+2. Scroll to the bottom and find "Dev Enhancements (Beta)".
+3. Turn ON "Dev Enhancements (Beta)".
+4. Turn ON "Custom Plug-In Support". This is what makes the MPC look inside
+   the "VST2 Plugins" folder.
 
-WHAT HAPPENS ON FIRST BOOT
----------------------------
-- The SHOCKER splash should show for about 3 seconds, then the stock app
-  starts normally. (This is the one piece that hasn't been tested on real
-  hardware yet — watch this first boot. If anything looks wrong, pull the
-  card and power on without it: that's always safe and changes nothing.)
-- The 3 plugins don't need the splash or autorun to work — once Custom
-  Plug-In Support is on, they just show up: add an insert or Input FX on
-  any track, and look for SHOCKER FX / SHOCKER MOD / SHOCKER STUTTER at
-  the bottom of the FX Select list.
+STEP 2: GET THE CARD READY
+--------------------------
+1. Use a microSD card formatted exFAT.
+2. Put the card in the MPC with nothing from this zip on it yet and power on,
+   so the MPC reads the card and sets up its own folders on it first.
+3. Power off and put the card in your computer (or connect the MPC over USB-C
+   and choose SD Card Access from the Project screen).
+
+STEP 3: COPY THE FILES
+----------------------
+1. Unzip this zip on your computer.
+2. Copy EVERYTHING that came out of it onto the card's root. When you're done,
+   the top level of the card should show:
+       VST2 Plugins
+       SHOCKER
+       autorun.sh
+       shocker_splash.raw
+       README_INSTALL.txt
+   (plus whatever folders the MPC already made).
+   If there's already a "VST2 Plugins" folder on the card, just drop the three
+   "Weez Pop - VST - ..." folders inside it.
+3. Eject the card properly on the computer, then put it back in the MPC.
+
+STEP 4: FIRST BOOT
+------------------
+- Because autorun.sh is on the card, the MPC will ASK you whether to run the
+  script when it reads the card (that's Akai's own safety prompt). Say yes to
+  see the SHOCKER splash. Say no and everything else still works.
+- The splash shows for about 3 seconds, then the normal MPC app comes up.
+  This splash has never been run on a real MPC yet, so watch this first boot.
+  If anything looks wrong, pull the card out and power on without it. That
+  always brings the MPC back to stock, nothing is changed inside it.
+
+STEP 5: USE THE PLUGINS
+-----------------------
+Add an insert effect or Input FX on any track and scroll to the bottom of the
+FX Select list: you'll see SHOCKER FX, SHOCKER MOD and SHOCKER STUTTER.
+Each plugin has 3 knobs, plus 3 more when you hold SHIFT:
+
+  SHOCKER FX        Drive / Tone / Mix        SHIFT: Mode / Texture / Output
+  SHOCKER MOD       Rate / Depth / Target     SHIFT: Shape / Mix / Width
+  SHOCKER STUTTER   Division / Repeats / Mix  SHIFT: Smooth / Decay / Reverse
+
+STEP 6: LOAD THE KITS
+---------------------
+Browse to SHOCKER > (Trap, BoomBap, LoFi or Drill) > Programs and load the
+.xpm file. The PADMAP picture in each kit folder shows what's on each pad.
 
 IF SOMETHING DOESN'T SHOW UP
-------------------------------
-- Plugins missing from FX Select: double check "Custom Plug-In Support" is
-  actually ON (not just Dev Enhancements), and that the folder is named
-  exactly "VST2 Plugins" at the card's ROOT, not inside another folder.
-- Splash doesn't appear: not fatal — the plugins work independently of it.
-  Delete autorun.sh and shocker_splash.raw from the card and everything
-  else still works exactly the same.
-- Nothing shows up at all: remove the card, power on without it (always
-  returns to stock, untouched), and tell me exactly what you saw.
+----------------------------
+- Plugins missing from FX Select: check that "Custom Plug-In Support" is ON
+  (not just Dev Enhancements), and that the folder is called exactly
+  "VST2 Plugins" and sits at the card's root, not inside another folder.
+- Splash doesn't show: not a problem, the plugins don't need it. You can
+  delete autorun.sh and shocker_splash.raw and everything else still works.
+- Card doesn't show up at all: make sure it's exFAT and that the MPC read it
+  once before you added files (Step 2). Power on without the card to get back
+  to stock any time.
 
-Every plugin was built with Akai's own official MPC Plugin SDK and passed
-20/20 checks with 0 warnings in its VST2 host simulator, across 5 random
-seeds each (300 checks total, 0 failures) — see each plugin's own README
-in the main project repo for the full verification details. None of this
-has been run on physical or emulated hardware yet, so this first install
-is the real first test.
+TO REMOVE
+---------
+Delete the three "Weez Pop - VST - ..." folders, the SHOCKER folder,
+autorun.sh and shocker_splash.raw from the card. Or turn Dev Enhancements off.
 
-— Built for Weez Pop.
+ABOUT TESTING
+-------------
+All 3 plugins were built with Akai's official MPC Plugin SDK and passed its
+VST2 host simulator: 20/20 checks, 0 warnings, across 5 random seeds each.
+They have not yet been run on a physical MPC, so this install is the first
+real-hardware test.
+
+Built for Weez Pop.
