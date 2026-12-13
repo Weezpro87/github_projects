@@ -8,25 +8,37 @@ import { Intro, OutNow, TitleCard, Tracklist } from "./scenes";
 import { COLORS } from "./theme";
 import { Backdrop } from "./Backdrop";
 import { Visualizer } from "./Visualizer";
+import { Captions, type CaptionLine } from "./Captions";
 
 // Swap this file for your own track from Logic (public/beat.wav or .mp3).
 const BEAT_SRC = "beat.wav";
 // Weez's painting, used as the moving background.
 const PAINTING_SRC = "painting.jpg";
 
-const sceneStyle = {
+const baseSceneStyle = {
   justifyContent: "center",
   alignItems: "center",
   flexDirection: "column",
-  paddingBottom: 380, // keep text clear of the spectrum bars
 } as const;
 
-export const BeatTapePromo: React.FC = () => {
+// The social cuts (Reel, Story) pass captions and a safe-zone layout.
+// With no props this renders the original promo unchanged.
+export type PromoProps = {
+  readonly captions?: readonly CaptionLine[];
+  readonly captionTop?: number;
+  readonly sceneShift?: number; // extra space under the scenes, to make room for captions
+  readonly barsBottom?: number;
+  readonly barsMaxHeight?: number;
+};
+
+export const BeatTapePromo: React.FC<PromoProps> = ({ captions, captionTop = 1100, sceneShift = 0, barsBottom, barsMaxHeight }) => {
   const { fps, durationInFrames } = useVideoConfig();
+  // keep text clear of the spectrum bars (and captions, in the social cuts)
+  const sceneStyle = { ...baseSceneStyle, paddingBottom: 380 + sceneShift };
   return (
     <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 40%, ${COLORS.purple}, ${COLORS.night} 75%)` }}>
       <Backdrop painting={PAINTING_SRC} audio={BEAT_SRC} />
-      <Visualizer src={BEAT_SRC} />
+      <Visualizer src={BEAT_SRC} bottom={barsBottom} maxHeight={barsMaxHeight} />
       <TransitionSeries name="Scenes">
         <TransitionSeries.Sequence name="Intro" durationInFrames={3 * fps}>
           <Intro name="Intro" artist="WEEZ" kicker="POP BEATS PRESENTS" style={sceneStyle} />
@@ -44,6 +56,7 @@ export const BeatTapePromo: React.FC = () => {
           <OutNow name="Out now" headline="OUT NOW" platforms="STREAM EVERYWHERE" handle="Weezpop.com" style={sceneStyle} />
         </TransitionSeries.Sequence>
       </TransitionSeries>
+      {captions ? <Captions lines={captions} top={captionTop} /> : null}
       <Audio
         name="Beat"
         src={staticFile(BEAT_SRC)}

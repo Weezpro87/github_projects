@@ -6,7 +6,13 @@ const BAR_COUNT = 24;
 
 // Spectrum bars and a bass-reactive glow, driven by the actual audio file.
 // Rendered once for the whole video, so it never jumps at scene cuts.
-export const Visualizer: React.FC<{ readonly src: string }> = ({ src }) => {
+// `bottom` and `maxHeight` let the social cuts lift the bars above the
+// Reels / Stories buttons; the defaults keep the original promo's look.
+export const Visualizer: React.FC<{ readonly src: string; readonly bottom?: number; readonly maxHeight?: number }> = ({
+  src,
+  bottom = 140,
+  maxHeight = 420,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -50,7 +56,7 @@ export const Visualizer: React.FC<{ readonly src: string }> = ({ src }) => {
           flexDirection: "row",
           alignItems: "flex-end",
           gap: 10,
-          padding: "0 80px 140px",
+          padding: `0 80px ${bottom}px`,
         }}
       >
         {levels.map((v, i) => (
@@ -58,7 +64,7 @@ export const Visualizer: React.FC<{ readonly src: string }> = ({ src }) => {
             key={i}
             style={{
               flex: 1,
-              height: 24 + v * 420,
+              height: 24 + v * maxHeight,
               borderRadius: 8,
               background: `linear-gradient(to top, ${COLORS.pink}, ${i % 3 === 0 ? COLORS.cyan : COLORS.yellow})`,
               opacity: 0.85,
