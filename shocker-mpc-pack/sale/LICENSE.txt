@@ -1,0 +1,44 @@
+SHOCKER by WEEZ POP: LICENSE FOR BUYERS
+=======================================
+
+Thanks for buying SHOCKER. In plain words, here is what you can and can't do.
+
+YOU CAN
+- Install the SHOCKER FX, SHOCKER MOD and SHOCKER STUTTER plugins on any
+  MPC Sample (or other MPC) units you own.
+- Use the SHOCKER drum sounds (the .WAV one-shots and .xpm programs) in your
+  own music, royalty-free: beats, songs, albums, streams, sync, film, games,
+  YouTube, client work, anything. You don't owe Weez Pop anything more and
+  you don't have to give credit (a shout-out is always appreciated).
+- Sell or give away beats and songs you made with these sounds and plugins.
+
+YOU CAN'T
+- Share, resell, re-upload, give away or trade the pack itself, the plugin
+  files, or the drum sounds as samples (on their own, in another sample pack,
+  drum kit, construction kit, preset bank or plugin), whether for free or for
+  money.
+- Claim the sounds or plugins as your own.
+- Register the raw one-shots, alone or lightly changed, with Content ID or
+  any similar fingerprinting service.
+
+NO WARRANTY
+The plugins and boot splash are community add-ons for the Akai MPC Sample's
+Dev Enhancements (Beta) and Custom Plug-In Support features. They are
+provided "as is", without warranty of any kind. The MPC itself warns that
+third-party plugins are unsupported. Removing the SD card, or turning Dev
+Enhancements off, always returns the MPC to stock. Weez Pop is not liable
+for any loss or damage from using this pack.
+
+NOT AFFILIATED
+SHOCKER is an independent product by Weez Pop. It is not made, endorsed or
+supported by Akai Professional or inMusic Brands. "Akai", "MPC" and
+"MPC Sample" are trademarks of their owners and are used here only to say
+what hardware this works with. "VST" is a trademark of Steinberg Media
+Technologies GmbH, used only to name the plugin format.
+
+CREDITS
+Plugins built with Akai's MPC Plugin Builder SDK (MIT license). All drum
+sounds were synthesized from scratch for this pack; no third-party samples
+are included.
+
+Copyright (c) 2026 Weez Pop. All rights reserved except as granted above.
