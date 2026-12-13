@@ -183,6 +183,8 @@ const TracklistInner = ({
       >
         TRACKLIST
       </div>
+      {/* the list sits as one block, centred under the heading */}
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
       {tracks.map((name, i) => (
         <div
           key={i}
@@ -190,7 +192,6 @@ const TracklistInner = ({
             display: "flex",
             alignItems: "baseline",
             gap: 30,
-            width: 860,
             margin: "14px 0",
             opacity: interpolate(frame, [(i + 0.5) * beat, (i + 0.5) * beat + 6], [0, 1], clamp),
             translate: interpolate(frame, [(i + 0.5) * beat, (i + 0.5) * beat + 0.4 * fps], ["-120px 0px", "0px 0px"], {
@@ -205,6 +206,7 @@ const TracklistInner = ({
           <span style={{ fontFamily: TAG_FONT, fontSize: 92, color: COLORS.yellow }}>{name}</span>
         </div>
       ))}
+      </div>
     </>
   );
 };
