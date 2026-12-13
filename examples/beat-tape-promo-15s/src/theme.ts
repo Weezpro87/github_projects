@@ -1,15 +1,29 @@
-import { loadFont as loadMarker } from "@remotion/google-fonts/PermanentMarker";
-import { loadFont as loadAnton } from "@remotion/google-fonts/Anton";
+import { continueRender, delayRender, staticFile } from "remotion";
 
 // Graffiti tag for the big words, condensed poster type for everything else.
-export const { fontFamily: TAG_FONT } = loadMarker("normal", {
-  weights: ["400"],
-  subsets: ["latin"],
-});
-export const { fontFamily: POSTER_FONT } = loadAnton("normal", {
-  weights: ["400"],
-  subsets: ["latin"],
-});
+// Both fonts (SIL Open Font License) ship in public/fonts, so renders work
+// offline and never wait on Google Fonts.
+export const TAG_FONT = "Permanent Marker";
+export const POSTER_FONT = "Anton";
+
+const loadLocalFont = (family: string, file: string) => {
+  if (typeof FontFace === "undefined") return;
+  const handle = delayRender(`Loading ${family}`);
+  const face = new FontFace(family, `url(${staticFile(`fonts/${file}`)}) format("woff2")`);
+  face
+    .load()
+    .then(() => {
+      document.fonts.add(face);
+      continueRender(handle);
+    })
+    .catch((err) => {
+      console.error(`Could not load ${family}`, err);
+      continueRender(handle);
+    });
+};
+
+loadLocalFont(TAG_FONT, "PermanentMarker-Regular.woff2");
+loadLocalFont(POSTER_FONT, "Anton-Regular.woff2");
 
 export const COLORS = {
   // Pulled from Weez's navy-and-gold painting (public/painting.jpg).
