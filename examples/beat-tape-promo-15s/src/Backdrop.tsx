@@ -11,7 +11,10 @@ import {
 
 // Weez's painting behind the whole promo: a slow camera drift across it,
 // with the gold veins lifting on every kick of the beat.
-export const Backdrop: React.FC<{ readonly painting: string; readonly audio: string }> = ({ painting, audio }) => {
+export const Backdrop: React.FC<{
+  readonly painting: string;
+  readonly audio: string;
+}> = ({ painting, audio }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
 
@@ -22,7 +25,14 @@ export const Backdrop: React.FC<{ readonly painting: string; readonly audio: str
     windowInSeconds: 30,
   });
   const bass = audioData
-    ? visualizeAudio({ fps, frame, audioData, numberOfSamples: 64, optimizeFor: "speed", dataOffsetInSeconds })
+    ? visualizeAudio({
+        fps,
+        frame,
+        audioData,
+        numberOfSamples: 64,
+        optimizeFor: "speed",
+        dataOffsetInSeconds,
+      })
         .slice(0, 4)
         .reduce((a, b) => a + b, 0) / 4
     : 0;
@@ -42,7 +52,11 @@ export const Backdrop: React.FC<{ readonly painting: string; readonly audio: str
     }),
   } as const;
 
-  const imgStyle = { width: "100%", height: "100%", objectFit: "cover" } as const;
+  const imgStyle = {
+    width: "100%",
+    height: "100%",
+    objectFit: "cover",
+  } as const;
 
   return (
     <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#05060f" }}>

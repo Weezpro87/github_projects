@@ -1,5 +1,10 @@
 import { useWindowedAudioData, visualizeAudio } from "@remotion/media-utils";
-import { AbsoluteFill, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import {
+  AbsoluteFill,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
 import { COLORS } from "./theme";
 
 const BAR_COUNT = 24;
@@ -8,7 +13,9 @@ const BAR_COUNT = 24;
 // Rendered once for the whole video, so it never jumps at scene cuts.
 export const Visualizer: React.FC<{ readonly src: string }> = ({ src }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, height } = useVideoConfig();
+  // Bars were sized for the 1920-tall vertical cut; shrink them for shorter frames.
+  const k = height / 1920;
 
   const { audioData, dataOffsetInSeconds } = useWindowedAudioData({
     src: staticFile(src),
@@ -50,7 +57,7 @@ export const Visualizer: React.FC<{ readonly src: string }> = ({ src }) => {
           flexDirection: "row",
           alignItems: "flex-end",
           gap: 10,
-          padding: "0 80px 140px",
+          padding: `0 80px ${Math.round(140 * k)}px`,
         }}
       >
         {levels.map((v, i) => (
@@ -58,7 +65,7 @@ export const Visualizer: React.FC<{ readonly src: string }> = ({ src }) => {
             key={i}
             style={{
               flex: 1,
-              height: 24 + v * 420,
+              height: (24 + v * 420) * k,
               borderRadius: 8,
               background: `linear-gradient(to top, ${COLORS.pink}, ${i % 3 === 0 ? COLORS.cyan : COLORS.yellow})`,
               opacity: 0.85,
