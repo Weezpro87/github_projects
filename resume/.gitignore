@@ -1,0 +1,4 @@
+# Private contact info stays on your computer only
+contact.local.json
+# Built files (rebuild any time with build_resume.py)
+output/

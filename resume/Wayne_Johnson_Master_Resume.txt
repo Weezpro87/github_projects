@@ -1,0 +1,70 @@
+WAYNE JOHNSON — MASTER RESUME
+=============================
+This is the long, keep-everything version. Edit facts here first, then copy
+what fits into resume_data.json for the one-page PDF/DOCX.
+
+Contact details are NOT kept in this public repo. They live in
+contact.local.json on your own computer (see README.md).
+
+TARGET ROLES
+------------
+AV / Broadcast Superintendent, Lead AV Technician, Security Systems Lead,
+Structured Cabling / Fiber Lead.
+
+EXPERIENCE (newest first)
+-------------------------
+
+Superintendent | Diversified | 03/2023 – 11/2026
+- Directed 40+ AV, broadcast, and telecom deployments, including a $2M+
+  AstraZeneca project.
+- Led 8-person crews and commissioned 300+ devices.
+- Oversaw router, TED display, and 300,000+ ft. of Cat6/fiber installations.
+- Delivered 10+ projects ahead of schedule with zero safety incidents.
+- Supported site preparation, troubleshooting, and mission-critical
+  modernization.
+
+AV Technician | International Development and Resources (NIH) | 04/2018 – 01/2023
+- Managed AV/VTC operations across 12 NIH conference rooms.
+- Ran system testing, quality assurance, and rapid fault resolution to keep
+  high-profile government events running.
+
+Lead Security Systems Technician (On call) | Interceptor Security | 09/2017 – Present
+- Deployed Division 28 security systems across 6+ commercial, government, and
+  military facilities.
+- Certified 1,000+ structured cabling runs and installed 500+ security devices.
+- Supported site surveys, system validation, and customer acceptance.
+
+[TO FILL IN] Title | Clockworks | MM/YYYY – MM/YYYY
+- (Weez to supply: what you did and a results number.)
+
+Lead AV Technician III | Innovative Technology | 11/2008 – 05/2017
+- Led a 12-person crew across 2 shifts (24-hour operation) installing
+  structured cabling and fiber for the multiyear Defense Media Activity
+  (Pentagon Channel) build at Fort Meade, MD.
+- Build served 20+ studios, control rooms, edit suites, master control, and
+  VTC rooms.
+
+Aviation Electronics Technician | U.S. Navy, Strike Fighter Squadron (VFA-125) | 2002
+- Maintained mission-critical avionics across 14+ F/A-18 aircraft, supporting
+  fleet readiness.
+- Previously held a security clearance; honorably discharged.
+
+EDUCATION
+---------
+High School Diploma | Calvin Coolidge High School | Washington, DC | 1995
+
+CERTIFICATIONS & TRAINING
+-------------------------
+BICSI Installer 1; Certified Fiber Optic Technician (CFOT); Fiber Optic &
+Copper Certification; Crestron DMC-D; Biamp Tesira Level 1; Q-SYS Level 1;
+Extron AV Associate; Aerial Lift Certification; First Aid/CPR; AVIXA CTS
+coursework; Audio Production Certificate – Omega Studios (2002); Broadcast
+Technician Certificate – Montgomery Community Television (2000).
+
+RESULTS-METRIC BANK ("40% faster" style)
+----------------------------------------
+Only put real numbers here. Each one should say what improved and by how much.
+- 10+ projects delivered ahead of schedule, zero safety incidents (Diversified)
+- 300,000+ ft. of Cat6/fiber overseen (Diversified)
+- 1,000+ cabling runs certified (Interceptor)
+- (Add: e.g. "cut fault-resolution time by X%" at NIH, if you have the number)
