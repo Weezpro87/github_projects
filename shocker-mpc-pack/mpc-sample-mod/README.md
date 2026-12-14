@@ -18,6 +18,8 @@ tools for daily production, not cosmetics — plus a personalized boot splash:
   neither the stock effects nor other community mods for this device.
 - A personalized "SHOCKER — WEEZ POP" boot splash (SD-card autorun, no SSH,
   no root shell needed).
+- **[SHOCKER GOLD](theme/)** — an optional whole-screen gold/black theme for
+  every stock screen. Ships **off**; see its README before turning it on.
 
 ## What's verified vs. not
 
@@ -28,7 +30,7 @@ tools for daily production, not cosmetics — plus a personalized boot splash:
 | `autorun.check` (the splash package's integrity hash) | **Verified** — computed with the documented formula (`sha256(autorun.json + autorun.sh + salt)`), cross-checked 400/400 times against an independent shell implementation. See `tools/stress_test_autorun_check.py`. |
 | `autorun.json` | Written to the documented schema (`docs/CUSTOM_FIRMWARE.md` in the emulator project), silent (`askQuestion: false`). |
 | Splash `autorun.sh`'s logic (stop app → write frame → wait → restart app) | Written from the same patterns proven elsewhere on this device (stopping/starting `ac50.service`, RAM-only, always restores stock via a trap). **Not yet run on physical or emulated hardware.** |
-| Live per-frame screen theming (recoloring the whole UI, not just a splash) | **Not attempted here.** The community guide this is built on shipped it, but only after supervised on-device testing this project deliberately isn't doing. See "What's next" below. |
+| **SHOCKER GOLD** whole-screen theme ([theme/](theme/)) | **Built and host-tested, PASS** (colour math 598 checks, display hook 58 checks, ARM64 library loads under `qemu-aarch64`, `autorun.sh` 27 checks under sh/dash/BusyBox). **Not yet run in the full emulator or on hardware. Ships off** (`shocker-theme/theme.conf`: `mode=off`). |
 
 **Recommended next step before real hardware:** test this package in the free
 QEMU-based emulator first — `python3 lab.py autorun PKG.zip` runs an SD
@@ -64,9 +66,11 @@ Firmware 1.4 has its own **official** Akai feature for this, simpler than
 1. On the MPC: **SHIFT + PAD 8** (MIDI Config) → turn on **Dev Enhancements
    (Beta)**. This is what makes the device look for and offer to run an
    autorun script at all on 1.4.x.
-2. Copy both files from `fw1.4-root/` — `autorun.sh` and
-   `shocker_splash.raw` — straight onto the microSD card's **root** (not
-   inside any folder).
+2. Copy everything in `fw1.4-root/` — `autorun.sh`, `shocker_splash.raw`
+   and the `shocker-theme/` folder — straight onto the microSD card's
+   **root** (not inside any folder). The theme folder ships turned off and
+   does nothing until you change `shocker-theme/theme.conf`
+   (see [theme/README.md](theme/README.md)).
 3. Insert the card, power cycle. The firmware should prompt you to confirm
    running it (per Akai's own Dev Enhancements flow).
 4. Watch the first boot — see "Watch the first boot" below.
@@ -112,44 +116,33 @@ deliberately avoids:
 
 ## Testing in the emulator (recommended, do this first)
 
-[orrpunk-art/virtual-mpc-sample](https://github.com/orrpunk-art/virtual-mpc-sample)
-is a free, open-source, QEMU-based emulator of the real MPC Sample, built by
-a third-party community project (not Akai). It runs the stock firmware
-unmodified and can load an SD autorun package exactly the way a real unit
-would — zero risk to your actual hardware.
+Everything for this now lives in [`../emulator/`](../emulator/README.md):
+`shocker_lab.py` sets up the free QEMU-based
+[virtual-mpc-sample](https://github.com/orrpunk-art/virtual-mpc-sample)
+emulator on firmware 1.4.0.8 and runs the whole SHOCKER card in it
+(splash, plugins, kits, and the theme in `off`, `measure` or `on`), then
+collects the logs and a screenshot. You supply your own copy of Akai's
+firmware file; it never goes in this repo.
 
-1. Install QEMU 9+, Docker, Python 3.9+, and an SSH client on a computer.
-2. Clone it: `git clone https://github.com/orrpunk-art/virtual-mpc-sample`
-3. Get your own copy of `MPCSAMPLE-1.3.0.12-update.img` from Akai's own MPC
-   Sample firmware downloads, and put it at
-   `firmware/Firmware/MPCSAMPLE-1.3.0.12-update.img` inside the cloned repo
-   (the project's README explains exactly where this comes from — it is
-   never included in the repo itself, and isn't included here either).
-4. Build and run it:
-   ```
-   python3 lab.py build
-   python3 lab.py run
-   ```
-5. Zip this mod's `autorun-shocker-splash/` folder, then:
-   ```
-   python3 lab.py autorun shocker-splash.zip --yes
-   ```
-   Open http://127.0.0.1:8765/ to watch it happen in the browser.
+```
+cd ../emulator
+python3 shocker_lab.py check
+python3 shocker_lab.py setup
+python3 shocker_lab.py run                  # then, in another window:
+python3 shocker_lab.py test --theme measure
+```
 
 If it works cleanly in the emulator, that's real evidence (not a guess) that
 it'll behave the same on your actual unit.
 
-## What's next (needs supervised testing, not done yet)
+## The SHOCKER GOLD theme
 
-A live, whole-screen color theme (matching Shocker's gold/black look,
-applied to every stock screen, not just a splash) has been **proven
-possible** by another modder on real hardware — see Sources — using a
-shadow-copy-the-frame-and-recolor technique. It needs short, supervised
-test sessions on the actual unit to verify timing and screen-ownership
-safety, which this project is intentionally not doing right now. If that
-changes, `docs/` has the safety protocol to follow, and the color-math
-side of it (which doesn't need the device at all) can be built and fully
-host-tested in advance.
+The live whole-screen theme that used to be listed here as "next" is built:
+see [`theme/README.md`](theme/README.md). It uses the shadow-copy method
+another modder proved on real hardware (see Sources), keeps every failure
+falling back to the stock screen, and ships turned off. Order of testing:
+emulator `measure` → emulator `on` → hardware `measure` (watch it) →
+hardware `on`.
 
 ## Sources
 

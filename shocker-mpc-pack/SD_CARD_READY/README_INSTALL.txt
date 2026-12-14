@@ -15,6 +15,9 @@ VST2 Plugins/              the 3 Shocker plugins, built and ready to use
 autorun.sh                 shows the "SHOCKER, WEEZ POP" boot splash for about
 shocker_splash.raw         3 seconds, then starts the normal MPC app
 
+shocker-theme/             OPTIONAL gold & black colours for the whole MPC
+                           screen. Ships turned OFF. See STEP 7.
+
 SHOCKER/                   the kit pack: Trap, Boom Bap, Lo-Fi and Drill
                            programs (.xpm) with 12 samples each, pad maps,
                            pattern templates, and Shocker_Academy.html
@@ -47,6 +50,7 @@ STEP 3: COPY THE FILES
        SHOCKER
        autorun.sh
        shocker_splash.raw
+       shocker-theme
        README_INSTALL.txt
    (plus whatever folders the MPC already made).
    If there's already a "VST2 Plugins" folder on the card, just drop the three
@@ -78,6 +82,25 @@ STEP 6: LOAD THE KITS
 Browse to SHOCKER > (Trap, BoomBap, LoFi or Drill) > Programs and load the
 .xpm file. The PADMAP picture in each kit folder shows what's on each pad.
 
+STEP 7 (OPTIONAL): SHOCKER GOLD SCREEN THEME
+--------------------------------------------
+Makes every MPC screen gold and black. It has been tested on a computer and
+in an ARM emulator, but NOT yet on a real MPC, so it ships turned off.
+Best order: try it in the MPC emulator first (emulator/README.md in the
+project), then here.
+
+1. On your computer, open shocker-theme/theme.conf on the card in TextEdit.
+2. Change  mode=off  to  mode=measure  and save. Boot the MPC and say yes to
+   the prompt. The screen stays normal; this is the safe first run. After it,
+   shocker.log on the card should say "app healthy after 15 s".
+3. Change it to  mode=on  and boot again. Watch it: the screen should come
+   up gold and black.
+4. If anything looks wrong: pull the card and power on. That's stock again.
+   The script also removes the theme by itself if the MPC app stops or
+   restarts within 15 seconds, and writes why into shocker.log.
+
+To turn it off: set  mode=off  again (or delete the shocker-theme folder).
+
 IF SOMETHING DOESN'T SHOW UP
 ----------------------------
 - Plugins missing from FX Select: check that "Custom Plug-In Support" is ON
@@ -92,7 +115,7 @@ IF SOMETHING DOESN'T SHOW UP
 TO REMOVE
 ---------
 Delete the three "Weez Pop - VST - ..." folders, the SHOCKER folder,
-autorun.sh and shocker_splash.raw from the card. Or turn Dev Enhancements off.
+the shocker-theme folder, autorun.sh and shocker_splash.raw from the card. Or turn Dev Enhancements off.
 
 ABOUT TESTING
 -------------
