@@ -11,7 +11,13 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 // ---------- Scene 1: "WEEZ PRESENTS" — letters slam in one by one ----------
 
-const IntroInner = ({ artist, kicker }: { readonly artist: string; readonly kicker: string }) => {
+const IntroInner = ({
+  artist,
+  kicker,
+}: {
+  readonly artist: string;
+  readonly kicker: string;
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   return (
@@ -46,10 +52,15 @@ const IntroInner = ({ artist, kicker }: { readonly artist: string; readonly kick
           color: COLORS.white,
           marginTop: 20,
           opacity: interpolate(frame, [0.8 * fps, 1.2 * fps], [0, 1], clamp),
-          translate: interpolate(frame, [0.8 * fps, 1.2 * fps], ["0px 40px", "0px 0px"], {
-            ...clamp,
-            easing: Easing.bezier(0.16, 1, 0.3, 1),
-          }),
+          translate: interpolate(
+            frame,
+            [0.8 * fps, 1.2 * fps],
+            ["0px 40px", "0px 0px"],
+            {
+              ...clamp,
+              easing: Easing.bezier(0.16, 1, 0.3, 1),
+            },
+          ),
         }}
       >
         {kicker}
@@ -64,13 +75,23 @@ export const Intro = Interactive.create({
   schema: {
     ...Interactive.backgroundSchema,
     artist: { type: "string", default: "WEEZ", description: "Artist name" },
-    kicker: { type: "string", default: "PRESENTS", description: "Line under the name" },
+    kicker: {
+      type: "string",
+      default: "PRESENTS",
+      description: "Line under the name",
+    },
   },
 });
 
 // ---------- Scene 2: the tape title, stamped on with a drip ----------
 
-const TitleInner = ({ title, volume }: { readonly title: string; readonly volume: string }) => {
+const TitleInner = ({
+  title,
+  volume,
+}: {
+  readonly title: string;
+  readonly volume: string;
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   return (
@@ -100,10 +121,15 @@ const TitleInner = ({ title, volume }: { readonly title: string; readonly volume
             easing: Easing.spring({ damping: 10 }),
             output: "perceptual-scale",
           }),
-          rotate: interpolate(frame, [0.2 * fps, 0.7 * fps], ["-20deg", "-5deg"], {
-            ...clamp,
-            easing: Easing.spring({ damping: 10 }),
-          }),
+          rotate: interpolate(
+            frame,
+            [0.2 * fps, 0.7 * fps],
+            ["-20deg", "-5deg"],
+            {
+              ...clamp,
+              easing: Easing.spring({ damping: 10 }),
+            },
+          ),
         }}
       >
         {title}
@@ -117,16 +143,21 @@ const TitleInner = ({ title, volume }: { readonly title: string; readonly volume
               width: 22,
               borderRadius: 11,
               background: COLORS.pink,
-              height: interpolate(frame, [0.7 * fps, 2.2 * fps], [0, 220 * len], {
-                ...clamp,
-                easing: Easing.bezier(0.4, 0, 0.2, 1),
-              }),
+              height: interpolate(
+                frame,
+                [0.7 * fps, 2.2 * fps],
+                [0, 220 * len],
+                {
+                  ...clamp,
+                  easing: Easing.bezier(0.4, 0, 0.2, 1),
+                },
+              ),
             }}
           />
         ))}
       </div>
       {volume ? (
-      <div
+        <div
           style={{
             fontFamily: POSTER_FONT,
             fontSize: 96,
@@ -148,7 +179,11 @@ export const TitleCard = Interactive.create({
   schema: {
     ...Interactive.backgroundSchema,
     title: { type: "string", default: "BEAT TAPE", description: "Tape title" },
-    volume: { type: "string", default: "VOL. 1", description: "Volume / subtitle" },
+    volume: {
+      type: "string",
+      default: "VOL. 1",
+      description: "Volume / subtitle",
+    },
   },
 });
 
@@ -192,17 +227,37 @@ const TracklistInner = ({
             gap: 30,
             width: 860,
             margin: "14px 0",
-            opacity: interpolate(frame, [(i + 0.5) * beat, (i + 0.5) * beat + 6], [0, 1], clamp),
-            translate: interpolate(frame, [(i + 0.5) * beat, (i + 0.5) * beat + 0.4 * fps], ["-120px 0px", "0px 0px"], {
-              ...clamp,
-              easing: Easing.spring({ damping: 16 }),
-            }),
+            opacity: interpolate(
+              frame,
+              [(i + 0.5) * beat, (i + 0.5) * beat + 6],
+              [0, 1],
+              clamp,
+            ),
+            translate: interpolate(
+              frame,
+              [(i + 0.5) * beat, (i + 0.5) * beat + 0.4 * fps],
+              ["-120px 0px", "0px 0px"],
+              {
+                ...clamp,
+                easing: Easing.spring({ damping: 16 }),
+              },
+            ),
           }}
         >
-          <span style={{ fontFamily: POSTER_FONT, fontSize: 64, color: COLORS.pink }}>
+          <span
+            style={{
+              fontFamily: POSTER_FONT,
+              fontSize: 64,
+              color: COLORS.pink,
+            }}
+          >
             {String(i + 1).padStart(2, "0")}
           </span>
-          <span style={{ fontFamily: TAG_FONT, fontSize: 92, color: COLORS.yellow }}>{name}</span>
+          <span
+            style={{ fontFamily: TAG_FONT, fontSize: 92, color: COLORS.yellow }}
+          >
+            {name}
+          </span>
         </div>
       ))}
     </>
@@ -223,7 +278,15 @@ export const Tracklist = Interactive.create({
 
 // ---------- Scene 4: call to action ----------
 
-const OutNowInner = ({ headline, platforms, handle }: { readonly headline: string; readonly platforms: string; readonly handle: string }) => {
+const OutNowInner = ({
+  headline,
+  platforms,
+  handle,
+}: {
+  readonly headline: string;
+  readonly platforms: string;
+  readonly handle: string;
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   return (
@@ -267,10 +330,15 @@ const OutNowInner = ({ headline, platforms, handle }: { readonly headline: strin
           marginTop: 50,
           rotate: "-3deg",
           opacity: interpolate(frame, [1 * fps, 1.3 * fps], [0, 1], clamp),
-          translate: interpolate(frame, [1 * fps, 1.3 * fps], ["0px 50px", "0px 0px"], {
-            ...clamp,
-            easing: Easing.bezier(0.16, 1, 0.3, 1),
-          }),
+          translate: interpolate(
+            frame,
+            [1 * fps, 1.3 * fps],
+            ["0px 50px", "0px 0px"],
+            {
+              ...clamp,
+              easing: Easing.bezier(0.16, 1, 0.3, 1),
+            },
+          ),
         }}
       >
         {handle}
@@ -285,7 +353,11 @@ export const OutNow = Interactive.create({
   schema: {
     ...Interactive.backgroundSchema,
     headline: { type: "string", default: "OUT NOW", description: "Headline" },
-    platforms: { type: "string", default: "STREAM EVERYWHERE", description: "Where to listen" },
+    platforms: {
+      type: "string",
+      default: "STREAM EVERYWHERE",
+      description: "Where to listen",
+    },
     handle: { type: "string", default: "@weez", description: "Social handle" },
   },
 });
