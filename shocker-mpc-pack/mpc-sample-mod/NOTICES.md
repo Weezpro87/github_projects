@@ -46,3 +46,25 @@ Original work, written for this project: `tools/make_splash.py`,
 `tools/build_splash_art.py`, `tools/verify_splash_format.py`,
 `code/splash/autorun.sh`, `code/splash/shocker_splash.raw` (generated from
 original artwork), and this file.
+
+## theme/ (SHOCKER GOLD)
+
+All code in `theme/src/`, `theme/tests/`, `theme/sdcard/` and
+`theme/tools/make_theme_preview.py` is original. The method (shadow-copy the
+stock app's frame, recolour the copy, flip the copy) follows the description
+in `docs/techniques/03-colours.md` of
+https://github.com/Daniel-Hillman/mpc-sample-agent-mod-guide; the stock app's
+display calls are as documented in `docs/MPC_SAMPLE_VIRTUAL_LAB_ARCHITECTURE.md`
+of https://github.com/orrpunk-art/virtual-mpc-sample. No code was copied.
+
+`theme/tools/preview_inputs/screen-*.png` are unmodified copies of
+`docs/img/screen-*.png` from https://github.com/orrpunk-art/virtual-mpc-sample
+(MIT, copyright (c) 2026 orrpunk-art; full text in
+`tools/VIRTUAL_MPC_SAMPLE_LICENSE.txt`). Used only to render
+`theme/tools/theme_preview.png`; not shipped to the SD card.
+
+## ../emulator/
+
+`shocker_lab.py` is original; it drives the separately cloned
+virtual-mpc-sample (MIT) through its own `lab.py` and `scripts/qmp.py`. No
+emulator code or Akai firmware is included in this repo.
