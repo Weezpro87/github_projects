@@ -1,8 +1,8 @@
 # Third-party notices
 
-## plugins/SHOCKER FX/, plugins/SHOCKER MOD/, plugins/SHOCKER STUTTER/
+## plugins/SHOCKER FX/, plugins/SHOCKER MOD/, plugins/SHOCKER STUTTER/, plugins/SHOCKER PUMP/
 
-All three built with Akai's official MPC Plugin SDK:
+All four built with Akai's official MPC Plugin SDK:
 https://github.com/inmusic-software/mpc-plugin-builder-sdk (check that
 repository's own LICENSE for its terms). The SDK's framework headers
 (`framework/`) and build tooling are used as provided and not modified;

@@ -1,0 +1,28 @@
+{
+  "name": "SHOCKER PUMP",
+  "manufacturer": "Weez Pop",
+  "version": "1.0.0",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "WPMP",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "SHOCKER PUMP",
+  "knobs": [
+    { "parameter": 0, "label": "Division" },
+    { "parameter": 1, "label": "Depth" },
+    { "parameter": 2, "label": "Curve" }
+  ],
+  "shiftKnobs": [
+    { "parameter": 3, "label": "Attack" },
+    { "parameter": 4, "label": "Release" },
+    { "parameter": 5, "label": "Mode" }
+  ],
+  "file32": "VST/shocker-pump-arm32.so",
+  "file64": "VST/shocker-pump-arm64.so",
+  "description": "SHOCKER PUMP: tempo-synced pump/duck effect. True sidechain compression isn't possible on MPC Sample's single-bus effect slots, so this is the real substitute - a beat-synced ducking pump (Synced mode), or self-sidechain ducking off the plugin's own input transients (Follow mode), with 4 recovery curve shapes.",
+  "author": "Weez Pop",
+  "url": "",
+  "license": "MIT"
+}

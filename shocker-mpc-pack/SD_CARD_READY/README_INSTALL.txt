@@ -6,10 +6,11 @@ rename or nest this folder itself, copy what's INSIDE it.
 
 WHAT'S IN HERE
 --------------
-VST2 Plugins/            <- the 3 Shocker plugins, pre-built and ready
+VST2 Plugins/            <- the 4 Shocker plugins, pre-built and ready
   Weez Pop - VST - SHOCKER FX/        3-mode character effect (Dirty/Warm/Clean)
   Weez Pop - VST - SHOCKER MOD/       LFO filter / tremolo / auto-pan
   Weez Pop - VST - SHOCKER STUTTER/   tempo-synced buffer-repeat / glitch
+  Weez Pop - VST - SHOCKER PUMP/      tempo-synced pump/duck (+ self-sidechain)
 
 autorun.sh                <- shows the "SHOCKER — WEEZ POP" boot splash,
 shocker_splash.raw            then hands off to the stock app automatically
@@ -43,10 +44,10 @@ WHAT HAPPENS ON FIRST BOOT
   starts normally. (This is the one piece that hasn't been tested on real
   hardware yet — watch this first boot. If anything looks wrong, pull the
   card and power on without it: that's always safe and changes nothing.)
-- The 3 plugins don't need the splash or autorun to work — once Custom
+- The 4 plugins don't need the splash or autorun to work — once Custom
   Plug-In Support is on, they just show up: add an insert or Input FX on
-  any track, and look for SHOCKER FX / SHOCKER MOD / SHOCKER STUTTER at
-  the bottom of the FX Select list.
+  any track, and look for SHOCKER FX / SHOCKER MOD / SHOCKER STUTTER /
+  SHOCKER PUMP at the bottom of the FX Select list.
 
 IF SOMETHING DOESN'T SHOW UP
 ------------------------------
@@ -60,10 +61,18 @@ IF SOMETHING DOESN'T SHOW UP
   returns to stock, untouched), and tell me exactly what you saw.
 
 Every plugin was built with Akai's own official MPC Plugin SDK and passed
-20/20 checks with 0 warnings in its VST2 host simulator, across 5 random
-seeds each (300 checks total, 0 failures) — see each plugin's own README
+20/20 checks with 0 warnings in its VST2 host simulator, across 5+ random
+seeds each (420 checks total, 0 failures) — see each plugin's own README
 in the main project repo for the full verification details. None of this
 has been run on physical or emulated hardware yet, so this first install
 is the real first test.
+
+ABOUT SHOCKER PUMP SPECIFICALLY: true sidechain compression (ducking keyed
+off a different track) isn't possible on MPC Sample's effect slots at all —
+confirmed from the official SDK, effects only get one stereo in/out, no
+separate sidechain bus. SHOCKER PUMP is the real substitute: "Synced" mode
+pumps on the beat grid (the classic sidechain-pump sound), "Follow" mode
+ducks off its own input's transients (self-sidechain, no key signal
+needed). Switch modes on SHIFT + Knob 3.
 
 — Built for Weez Pop.
