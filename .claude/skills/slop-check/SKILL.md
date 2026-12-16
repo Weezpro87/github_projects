@@ -1,6 +1,6 @@
 ---
 name: slop-check
-description: Review an AI-generated video clip or frame for "slop" (whatever gives the generation away) in three levels fixed from the bottom up: 1 Integrity (morphing, broken physics, size drift, contact that doesn't happen), 2 Logic (cause and effect breaks), 3 Cinema (blocking, acting, framing, light, a generic AI look). Use when the person shares a generated clip or still and asks if it's good, why it looks fake or AI, what to fix, or whether to regenerate; also before approving a take in the ai-film-workflow.
+description: Review an AI-generated video clip, frame or still image (including reference and start-frame images) for "slop" (whatever gives the generation away) in three levels fixed from the bottom up: 1 Integrity (morphing, broken physics, size drift, contact that doesn't happen), 2 Logic (cause and effect breaks), 3 Cinema (blocking, acting, framing, light, a generic AI look). Use when the person shares a generated clip or still and asks if it's good, why it looks fake or AI, what to fix, or whether to regenerate; also before approving a take in the ai-film-workflow.
 ---
 
 # Slop check
@@ -17,6 +17,14 @@ For a clip, make a timestamped contact sheet and read it (and the clip's own fra
 ```
 
 For fast moments, pull single frames: `ffmpeg -ss 3.2 -i clip.mp4 -frames:v 1 f.png`. Compare against the shot's prompt, map and references when they exist.
+
+For a still (a character reference, a start frame, a frame pulled from a clip), also run the measurable checks, then look at it yourself:
+
+```bash
+python3 .claude/skills/slop-check/scripts/image_tells.py still.png    # needs Pillow and numpy
+```
+
+It measures depth (real film frames score 30x and up; deep-focus AI frames 5-12x), neon colour and blown highlights. Treat its numbers as hints; the eye decides.
 
 ## 2. Check the three levels, in order
 
@@ -37,6 +45,29 @@ For fast moments, pull single frames: `ffmpeg -ss 3.2 -i clip.mp4 -frames:v 1 f.
 - Framing: centred and flat with no foreground or background, no depth, no reason for the lens.
 - Light: unmotivated, flat or everywhere at once.
 - A generic look, the AI tells: neon signs and cyberpunk colourways, god rays, glossy plastic skin, everything glowing, over-sharpened detail. These read as AI even in a high-quality image. A real-looking frame has motivated light, a subject in the foreground and something behind, and skin with texture; it looks like a still from a movie.
+
+## Stills: what gives the image away
+
+Check every reference and start-frame image before it goes into a video model, because the video inherits its look. Six tells:
+
+| Tell | What it looks like | Fix |
+|---|---|---|
+| **Flat fill** | Light from nowhere: everything evenly lit, no shadow side, no source in the set | Name a motivated key light (a window, a practical lamp, the sun) and its side; ask for a shadow side |
+| **Waxy skin** | Smooth, shiny skin; **no catchlight** in the eyes | Ask for natural skin texture, pores, a catchlight from the key light; avoid "flawless", "beautiful skin" |
+| **Oversharpening** | Halos along edges, hair and lashes too crisp | Ask for a real lens, softer edges, slight film grain; don't upscale with heavy sharpening |
+| **Mush** | Fine detail (crowds, hands, text, foliage) melts into noise | Fewer, larger background elements; push crowds out of focus on purpose; fix with a texture-preserving editor |
+| **No depth** | Everything in focus, which is not how a real camera shoots | Name a lens and aperture (50 mm, f/1.8), a foreground and background, focus on the subject |
+| **CG / game look** | Plastic, stock, neon, cyberpunk | Unless the piece is meant to look CG: real materials, restrained grade, a frame that could be from a film |
+
+## Each image model leaves its own mark
+
+Learn the mark of the model you use and prompt against it. From the workshop:
+
+- **GPT Image**: crisp lashes and hair edges, contrast pushed up, a warm cast over the skin, detail that reads sharper than a real lens. Counter with softer edges, lower contrast, neutral skin tone, film grain.
+- **Nano Banana**: flat, even light with no direction, rubbery cheeks, pores that repeat like a texture, a face that drifts toward a generic one. Counter with a directional key light and strong identity references; check the face against the reference every generation.
+- The workshop's team generates stills with **Soul** (Higgsfield), which gives a cinematic image by default, and edits them with **Seedream**, which keeps textures intact through edits.
+
+When a still shows a model's mark, fix it in the still before animating it. A clean start frame is the cheapest slop fix there is.
 
 ## 3. Report
 
