@@ -17,7 +17,7 @@ The others are `remotion-docs`, `remotion-elements`, `remotion-interactivity`, `
 
 Before they were added, every file was read for unsafe commands or data access. None were found. The only keys are blank placeholders for the optional map services.
 
-**License:** Remotion is free for individuals and teams of up to 3 people. Bigger companies need a [company license](https://www.remotion.dev/docs/license).
+**License:** Remotion is free for individuals and teams of up to 3 people. Bigger companies need a [company license](https://www.remotion.dev/docs/license). The full license text is in [`.claude/skills/LICENSE-remotion.md`](.claude/skills/LICENSE-remotion.md), and [`.claude/skills/THIRD_PARTY_NOTICES.md`](.claude/skills/THIRD_PARTY_NOTICES.md) lists where every copied skill came from.
 
 **Sample:** [`examples/remotion-beat-tape`](examples/remotion-beat-tape) is a 5-second, 1080×1080 beat-tape promo made with these skills: a springing title and bars pulsing at 90 BPM. [Watch `promo.mp4`](examples/remotion-beat-tape/promo.mp4). To edit it:
 
