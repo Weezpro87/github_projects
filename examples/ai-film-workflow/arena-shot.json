@@ -1,0 +1,48 @@
+{
+  "title": "Shot 3 \u00b7 Arena orbit",
+  "location": {
+    "name": "Round arena, tiered crowd on every side",
+    "shape": "circle",
+    "size_m": 30
+  },
+  "anchor": {
+    "name": "Zikki's box",
+    "clock": 1.5,
+    "dist": 0.55,
+    "rotation": 25
+  },
+  "characters": [
+    {
+      "name": "Zikki",
+      "clock": 1.5,
+      "dist": 0.42,
+      "facing": "center"
+    }
+  ],
+  "camera": {
+    "direction": "ccw",
+    "path": [
+      {
+        "clock": 5,
+        "dist": 1.12
+      },
+      {
+        "clock": 3,
+        "dist": 1.12
+      },
+      {
+        "clock": 1,
+        "dist": 0.85
+      },
+      {
+        "clock": 11,
+        "dist": 0.5
+      }
+    ],
+    "height": "low, about 1.5 m",
+    "lens_mm": 24,
+    "seconds": 8,
+    "end_look": "the arena"
+  },
+  "context_shot": true
+}

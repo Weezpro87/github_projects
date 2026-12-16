@@ -1,5 +1,26 @@
 # github_projects
 
+## AI film workflow: maps, blocking, previz and context shots
+
+These skills come from the techniques in Higgsfield AI's filmmaking workshop. They keep sets, characters and camera moves consistent when you make a scene with AI video models.
+
+| Skill | What it does |
+|---|---|
+| `/ai-film-workflow` | The whole process, step by step: references and an anchor object, shot list, map, blocking, previz, prompt, generate, trim, edit in iMovie |
+| `/shot-map` | Draws a top-down map of a shot (clock face, anchor, who stands where, dashed camera path) to upload as a reference. Camera moves that text prompts keep getting wrong |
+| `/blender-previz` | Builds a grey blockout in Blender from the same shot file and renders a reference video. Opens as a `.blend` you can adjust |
+| `/shot-prompt` | Writes the timestamped prompt. Now includes blocking, the anchor and the 2-second context shot |
+
+One `shot.json` drives both the map and the previz:
+
+```bash
+python3 .claude/skills/shot-map/scripts/shot_map.py shot.json map.png
+blender --background --python .claude/skills/blender-previz/scripts/previz.py -- shot.json previz/
+.claude/skills/ai-film-workflow/scripts/trim_context.sh clip.mp4      # cut off the 2-second context shot
+```
+
+**Sample:** [`examples/ai-film-workflow`](examples/ai-film-workflow) recreates the workshop's arena orbit: [`arena-shot.json`](examples/ai-film-workflow/arena-shot.json), its [map](examples/ai-film-workflow/arena-map.png) and [`previz/previz.mp4`](examples/ai-film-workflow/previz/previz.mp4), 2 seconds of context shot followed by an 8-second orbit.
+
 ## Shot prompts for AI video: `/shot-prompt`
 
 `.claude/skills/shot-prompt` turns a loose shot idea into a timestamped prompt for reference-based video models such as Seedance, Kling, Veo, Runway and Luma. Every prompt has seven sections in the same order: **References** (what each @tag stands for), **Start** (the first frame), **Action** (timed beats), **Line** (delivery, then the exact words), **Camera** (shot size, angle, lens, movement), **Light** and **End state** (the last frame, so the next shot can start there). It also writes shot lists that carry over from one shot to the next, and changes only the section that went wrong when you revise.
