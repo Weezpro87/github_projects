@@ -1,6 +1,6 @@
 ---
 name: ai-film-workflow
-description: The end-to-end workflow for making a scene with AI video models (Seedance, Kling, Veo, Runway, Higgsfield and similar) so characters, sets and camera moves stay consistent: references and an anchor, a shot map per shot, blocking, Blender previz, a 2-second context shot, the structured shot prompt, generation, trimming and editing. Use when planning or producing an AI music video, short film, scene, trailer or promo with more than one shot, or when the person asks how to keep AI shots consistent or controllable.
+description: The end-to-end workflow for making a scene with AI video models (Seedance, Kling, Veo, Runway, Higgsfield and similar) so characters, sets and camera moves stay consistent: references and an anchor, a shot map per shot, blocking, Blender previz, a 2-second context shot, the structured shot prompt, generation, a slop check, trimming and editing. Use when planning or producing an AI music video, short film, scene, trailer or promo with more than one shot, or when the person asks how to keep AI shots consistent or controllable.
 ---
 
 # AI film workflow
@@ -43,9 +43,9 @@ When a still map is not enough (complex moves, timing, several people moving), r
 
 Write the seven-section prompt: References (including `@Map` or `@Previz` if used), Start (the blocking), Action, Line, Camera, Light, End state. If the blocking is hard, add the **2-second context shot**: the first 2 seconds are a wide, still establishing view of everyone in place, then a cut into the real shot.
 
-## 7. Generate and review
+## 7. Generate and review (slop-check skill)
 
-Generate, then check against the plan: is everyone where the blocking says, does the camera follow the map, is the anchor there, does the end frame match the next shot's start? Fix only the part that is wrong (see shot-prompt's Revising section) and regenerate.
+Generate, then run the slop check on the take, bottom up: Level 1 Integrity (morphing, broken physics, size drift, missed contact), then Level 2 Logic (cause and effect, where the light comes from, continuity with the last shot), then Level 3 Cinema (blocking, acting, framing, light, generic AI look). Also check it against the plan: is everyone where the blocking says, does the camera follow the map, is the anchor there, does the end frame match the next shot's start? Fix only the lowest failing level, regenerate, and check again. Without level 1, directing doesn't matter.
 
 ## 8. Trim and edit
 
@@ -60,5 +60,6 @@ Generate, then check against the plan: is everyone where the blocking says, does
 - [ ] Blocking written relative to the anchor
 - [ ] Previz rendered (if the motion is complex)
 - [ ] Prompt timestamps add up to the clip length (plus 2 s for a context shot)
+- [ ] Slop check passed: integrity, logic, cinema
 - [ ] Context shot trimmed
 - [ ] End frame matches the next shot's start

@@ -46,7 +46,7 @@ End state. <The final frame: positions, expression, what the camera holds on.>
 3. **Action.** Timestamped ranges in `M:SS.s` form. Each range holds actions a camera can see (turns, reads, slides, nods), not feelings. Ranges must not overlap with each other unless an action and a line genuinely happen together.
 4. **Line.** Delivery first (quiet and unhurried, sharp, laughing), then the exact words in quotes, unchanged from the request. Allow about 2.5 words per second of speech plus breaths. If the words do not fit the time, say so and offer a longer shot or a cut line; do not silently trim them.
 5. **Camera.** Shot size (extreme wide, wide, medium, medium close-up, close-up, extreme close-up), angle (frontal, three-quarter, profile, overhead, low, high), lens in mm (24 wide and dramatic, 35 natural, 50 intimate, 85 portrait compression), height (eye level, chest, floor) and one movement (static, slow drift in, push in, pull back, pan, orbit, handheld). One movement per shot.
-6. **Light.** Where the light comes from, its colour and its mood: practical lamps, neon, window, golden hour, haze, film grain. Keep it consistent across shots of the same scene.
+6. **Light.** Where the light comes from, its colour and its mood: practical lamps, a window, golden hour, haze, film grain. Every light needs a source the audience could point to in the set (motivated light). Keep it consistent across shots of the same scene.
 7. **End state.** The last frame, described like the Start. It lets the next shot begin exactly where this one ends.
 
 ## Context shot (for hard blocking)
@@ -65,6 +65,9 @@ The first 2 seconds are not usable footage; they teach the model who sits where.
 - The total of the timestamps equals the requested shot length. Default to the model's usual clip length (5 or 10 seconds) when none is given, and say which you chose.
 - Keep the person's words, tags and tone. Add only what the model needs: placement, timing, camera, light.
 - Name the anchor in Start and End state of every shot in a scene, so the set stays the same.
+- Avoid the looks that give AI away (see the slop-check skill): no neon signs or cyberpunk colourways, god rays, glossy plastic skin or everything glowing, unless the story asks for them. Ask for depth instead: a subject in the foreground, something behind, natural skin texture, a restrained filmic grade.
+- One clear action per range, with real contact ("her fingers close on the sleeve"), so the model has less to morph.
+- Write consequences through: if something breaks, spills or wounds, it stays that way in the later ranges and in End state.
 - No camera jargon the request contradicts, no extra characters, no text on screen unless asked.
 - Real people: only the person themself or characters they created. No celebrities, no famous characters, no logos or brands that are not theirs.
 

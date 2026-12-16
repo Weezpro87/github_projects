@@ -9,13 +9,15 @@ These skills come from the techniques in Higgsfield AI's filmmaking workshop. Th
 | `/ai-film-workflow` | The whole process, step by step: references and an anchor object, shot list, map, blocking, previz, prompt, generate, trim, edit in iMovie |
 | `/shot-map` | Draws a top-down map of a shot (clock face, anchor, who stands where, dashed camera path) to upload as a reference. Camera moves that text prompts keep getting wrong |
 | `/blender-previz` | Builds a grey blockout in Blender from the same shot file and renders a reference video. Opens as a `.blend` you can adjust |
-| `/shot-prompt` | Writes the timestamped prompt. Now includes blocking, the anchor and the 2-second context shot |
+| `/shot-prompt` | Writes the timestamped prompt. Now includes blocking, the anchor and the 2-second context shot, and steers away from looks that give AI away |
+| `/slop-check` | Reviews a generated take in three levels, fixed from the bottom up: integrity (morphing, physics), logic (cause and effect), cinema (blocking, acting, framing, light, generic AI look). Makes a timestamped contact sheet of the clip so problems are named by the second |
 
 One `shot.json` drives both the map and the previz:
 
 ```bash
 python3 .claude/skills/shot-map/scripts/shot_map.py shot.json map.png
 blender --background --python .claude/skills/blender-previz/scripts/previz.py -- shot.json previz/
+.claude/skills/slop-check/scripts/review_sheet.sh clip.mp4             # contact sheet for reviewing a take
 .claude/skills/ai-film-workflow/scripts/trim_context.sh clip.mp4      # cut off the 2-second context shot
 ```
 
