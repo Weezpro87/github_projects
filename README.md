@@ -1,5 +1,11 @@
 # github_projects
 
+## Shot prompts for AI video: `/shot-prompt`
+
+`.claude/skills/shot-prompt` turns a loose shot idea into a timestamped prompt for reference-based video models such as Seedance, Kling, Veo, Runway and Luma. Every prompt has seven sections in the same order: **References** (what each @tag stands for), **Start** (the first frame), **Action** (timed beats), **Line** (delivery, then the exact words), **Camera** (shot size, angle, lens, movement), **Light** and **End state** (the last frame, so the next shot can start there). It also writes shot lists that carry over from one shot to the next, and changes only the section that went wrong when you revise.
+
+Try: `/shot-prompt 8 seconds. @Weez at the @MPC in the @Studio, finger-drums a beat, nods, leans back. Late night, warm.`
+
 ## Video skills: Remotion
 
 `.claude/skills/remotion-*` holds [Remotion's official agent skills](https://github.com/remotion-dev/skills) (v4.0.548, commit `10b5cd0`), copied unchanged. With them Claude Code can make videos as React code: create a project, animate, add captions and audio, preview in Remotion Studio, and render to MP4.

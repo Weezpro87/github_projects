@@ -1,0 +1,60 @@
+---
+name: shot-prompt
+description: Turn a loose shot idea into a structured, timestamped prompt for a reference-based AI video model (Seedance, Kling, Veo, Runway, Luma and similar). Use when asked to write a video prompt, a shot prompt, a shot list, or prompts for a music video, film scene, promo or reel, especially when the request tags characters, sets or props with @names.
+---
+
+# Shot prompt
+
+The person describes a shot in a sentence or two. You write the prompt the video model follows beat by beat. Write it in short, flat lines. A video model reads it as instructions, not as prose.
+
+## The seven sections, always in this order
+
+```
+References. @Name is <who>: face, body, costume and voice. @Set is the <place>. @Prop is the <object>.
+Start. <Where everyone and everything is in the first frame.>
+Action, 0:00–0:0X. <What happens, one visible beat per range.>
+Line, 0:0X–0:0Y. <Delivery>: "<exact words>"
+Camera. <Shot size>, <angle>, <lens> mm, <height>, <movement>.
+Light. <Key source>, <colour temperature>, <atmosphere>.
+End state. <The final frame: positions, expression, what the camera holds on.>
+```
+
+1. **References.** Bind every @tag in the request to what its reference image carries. A character's tag carries face, body, costume and voice. A set or prop tag carries only itself. Never invent a tag the person did not give; describe untagged things in words.
+2. **Start.** One or two sentences that place every subject and prop in frame 1. This stops the model inventing an opening.
+3. **Action.** Timestamped ranges in `M:SS.s` form. Each range holds actions a camera can see (turns, reads, slides, nods), not feelings. Ranges must not overlap with each other unless an action and a line genuinely happen together.
+4. **Line.** Delivery first (quiet and unhurried, sharp, laughing), then the exact words in quotes, unchanged from the request. Allow about 2.5 words per second of speech plus breaths. If the words do not fit the time, say so and offer a longer shot or a cut line; do not silently trim them.
+5. **Camera.** Shot size (extreme wide, wide, medium, medium close-up, close-up, extreme close-up), angle (frontal, three-quarter, profile, overhead, low, high), lens in mm (24 wide and dramatic, 35 natural, 50 intimate, 85 portrait compression), height (eye level, chest, floor) and one movement (static, slow drift in, push in, pull back, pan, orbit, handheld). One movement per shot.
+6. **Light.** Where the light comes from, its colour and its mood: practical lamps, neon, window, golden hour, haze, film grain. Keep it consistent across shots of the same scene.
+7. **End state.** The last frame, described like the Start. It lets the next shot begin exactly where this one ends.
+
+## Rules
+
+- The total of the timestamps equals the requested shot length. Default to the model's usual clip length (5 or 10 seconds) when none is given, and say which you chose.
+- Keep the person's words, tags and tone. Add only what the model needs: placement, timing, camera, light.
+- No camera jargon the request contradicts, no extra characters, no text on screen unless asked.
+- Real people: only the person themself or characters they created. No celebrities, no famous characters, no logos or brands that are not theirs.
+
+## Several shots (a shot list or a scene)
+
+1. Number the shots and give each its own seven-section prompt.
+2. Each shot's Start repeats the previous shot's End state, unless the cut is meant to jump.
+3. Keep References and Light identical across shots in one scene so faces, sets and mood stay consistent.
+4. Vary the Camera between shots (wide, then medium close-up, then insert) the way an editor would cut.
+
+## Revising
+
+When the person says what came out wrong, change only the section that caused it: timing goes in Action or Line, framing in Camera, mood in Light, drift between shots in Start and End state. Show the changed lines.
+
+## Example
+
+Request: "Write a 10-second shot. @Nisa stands at the @Jukebox in the @Bar. She slides a record in and says: 'It's an archive. A planet loses — its record ends up here.' Quiet, unhurried."
+
+```
+References. @Nisa is Nisa: face, body, costume and voice. @Bar is the bar. @Jukebox is the jukebox.
+Start. Nisa stands at the jukebox by the bar wall, one record in her hands.
+Action, 0:00–0:01.5. She turns the record, reads the label, slides it into the slot.
+Line, 0:01.5–0:07. Quiet and unhurried: "It's an archive. A planet loses — its record ends up here."
+Camera. Medium close-up, three-quarter, 50 mm, eye level, slow drift in.
+Light. Warm amber glow from the jukebox, dim bar behind her, light haze.
+End state. 0:07–0:10. She rests one hand on the jukebox and looks at the turning record; the camera holds.
+```
