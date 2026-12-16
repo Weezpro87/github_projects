@@ -52,6 +52,14 @@ Nine skills from [HeyGen's HyperFrames](https://github.com/heygen-com/hyperframe
 
 **Sample:** [`examples/hyperframes-sample`](examples/hyperframes-sample) is a 6-second vertical "Weez Beat Tapes" clip over Weez's painting. [Watch `sample.mp4`](examples/hyperframes-sample/sample.mp4).
 
+## Video skills: claude-shorts
+
+`/shorts` ([AgriciDaniel/claude-shorts](https://github.com/AgriciDaniel/claude-shorts), MIT) turns a long video into vertical Shorts, Reels and TikToks with animated captions. It transcribes the video, Claude picks and scores the best 15–55 s moments, and you choose which to keep and a caption style (bold, bounce or clean). Then it crops to 9:16 (following your face), renders the captions with Remotion, and exports YouTube, TikTok and Instagram versions.
+
+**Setup on a new machine:** `bash .claude/skills/shorts/setup.sh` (needs ffmpeg and jq; on a Mac, `brew install ffmpeg jq`). A few small fixes were needed for current versions of the tools; they're listed in `.claude/skills/shorts/UPSTREAM.md`.
+
+**Sample:** [`examples/shorts-sample`](examples/shorts-sample) is a test run on a 90-second studio talk. [Watch `short_01_tiktok.mp4`](examples/shorts-sample/short_01_tiktok.mp4).
+
 ## Motion cloning: MotionClone
 
 [`.claude/skills/motionclone`](.claude/skills/motionclone/SKILL.md) teaches Claude Code to set up and run [MotionClone](https://github.com/LPengYang/MotionClone) (ICLR 2025). MotionClone copies the camera move or a subject's motion from a reference video onto new AI-generated clips, from text, an image or a sketch.
