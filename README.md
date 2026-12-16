@@ -23,7 +23,7 @@ blender --background --python .claude/skills/blender-previz/scripts/previz.py --
 
 ## Shot prompts for AI video: `/shot-prompt`
 
-`.claude/skills/shot-prompt` turns a loose shot idea into a timestamped prompt for reference-based video models such as Seedance, Kling, Veo, Runway and Luma. Every prompt has seven sections in the same order: **References** (what each @tag stands for), **Start** (the first frame), **Action** (timed beats), **Line** (delivery, then the exact words), **Camera** (shot size, angle, lens, movement), **Light** and **End state** (the last frame, so the next shot can start there). It also writes shot lists that carry over from one shot to the next, and changes only the section that went wrong when you revise.
+`.claude/skills/shot-prompt` takes four things from you (model and length, who and where, what happens, the line and how it's said) and turns them into a timestamped prompt for reference-based video models such as Seedance, Kling, Veo, Runway and Luma. Every prompt has seven sections in the same order: **References** (what each @tag stands for), **Start** (the first frame), **Action** (timed beats), **Line** (delivery, then the exact words), **Camera** (shot size, angle, lens, movement), **Light** and **End state** (the last frame, so the next shot can start there). It also writes shot lists that carry over from one shot to the next, and changes only the section that went wrong when you revise.
 
 Try: `/shot-prompt 8 seconds. @Weez at the @MPC in the @Studio, finger-drums a beat, nods, leans back. Late night, warm.`
 

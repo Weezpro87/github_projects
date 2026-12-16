@@ -7,6 +7,28 @@ description: Turn a loose shot idea into a structured, timestamped prompt for a 
 
 The person describes a shot in a sentence or two. You write the prompt the video model follows beat by beat. Write it in short, flat lines. A video model reads it as instructions, not as prose.
 
+## First: the four things the request must give
+
+Before writing, check that the request contains these four. They are all the person has to say; everything else (placement detail, camera, light, end state) is yours to add.
+
+| Input | Example | If it is missing |
+|---|---|---|
+| **Model + length** | "Seedance 2.5, one shot, 10 seconds" | Ask which model. Default the length to that model's usual clip length and say so. |
+| **Who + where** | "@Nisa at the @Jukebox in the @Bar" | Ask. Without tagged characters and a place, the model invents them and nothing stays consistent. |
+| **What happens** | "She slides a record in" | Ask. One or two visible actions is enough. |
+| **The line** | "It's an archive. A planet loses — its record ends up here." Quiet, unhurried | Optional. No line means no Line section. A line without a delivery note: pick a delivery that fits and say which. |
+
+Ask only for what is missing, in one short message, then write the prompt. Name the model in your answer and fit the prompt to it: keep within its clip length, and use its own reference syntax if it differs from @tags.
+
+When the person is new to this, show them the four as a fill-in card they can reuse:
+
+```
+Model + length: ______, one shot, __ seconds
+Who + where:    @______ at the @______ in the @______
+What happens:   ______
+The line:       "______"  (delivery: ______)
+```
+
 ## The seven sections, always in this order
 
 ```

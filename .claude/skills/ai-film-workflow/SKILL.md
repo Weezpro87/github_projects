@@ -15,7 +15,17 @@ Run these steps in order for each scene. Steps 3 to 5 are for shots that need th
 
 ## 2. Shot list
 
-Write the scene as numbered shots: length, what happens, any dialogue, and how hard the camera move or the blocking is. Each shot ends where the next begins.
+Write the scene as numbered shots. Each shot gets the four inputs the shot-prompt skill asks for, plus a note on how hard its camera move or blocking is:
+
+```
+Shot 2 · Model + length: Seedance 2.5, 10 s
+         Who + where:    @Nisa at the @Jukebox in the @Bar
+         What happens:   She slides a record in
+         The line:       "It's an archive. A planet loses — its record ends up here." Quiet, unhurried
+         Hard parts:     none (or: orbit → map; bartender placement → blocking / context shot)
+```
+
+Each shot ends where the next begins.
 
 ## 3. Shot map: hard camera moves (shot-map skill)
 
