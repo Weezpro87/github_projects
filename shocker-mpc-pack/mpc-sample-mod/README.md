@@ -25,7 +25,7 @@ tools for daily production, not cosmetics — plus a personalized boot splash:
 
 | Piece | Status |
 | --- | --- |
-| **SHOCKER FX, SHOCKER MOD, SHOCKER STUTTER** (all 3 plugins) | **Built and tested, PASS.** Official SDK build + validator: 0 errors, each. The SDK's own VST2 host simulator (`host_sim`): 20/20 checks passed, 0 warnings, across 5 different random seeds **per plugin** (300 checks total across all 3) — load sequence, block-size changes, parameter sweep, state save/restore, in-place processing, NaN/Inf/clipping/denormal checks. See each plugin's own README. **Not yet run on physical or emulated hardware** — recommended next step: the QEMU emulator (below), then real hardware. |
+| **SHOCKER FX, SHOCKER MOD, SHOCKER STUTTER** (all 3 plugins) | **Built and tested, PASS.** Official SDK build + validator: 0 errors, each. The SDK's own VST2 host simulator (`host_sim`): 20/20 checks passed, 0 warnings, across 5 different random seeds **per plugin** (300 checks total across all 3) — load sequence, block-size changes, parameter sweep, state save/restore, in-place processing, NaN/Inf/clipping/denormal checks. See each plugin's own README. The shipped ARM32 and ARM64 files also pass `host_sim` under `qemu-arm` / `qemu-aarch64` (`tools/safe_test.py`, below). **Not yet run on the full MPC emulator or real hardware** — recommended next step: the QEMU emulator (below), then real hardware. |
 | Splash image byte format (320×240, raw XRGB8888) | **Verified** — matches an independent reference decoder byte-for-byte. See `tools/verify_splash_format.py`. |
 | `autorun.check` (the splash package's integrity hash) | **Verified** — computed with the documented formula (`sha256(autorun.json + autorun.sh + salt)`), cross-checked 400/400 times against an independent shell implementation. See `tools/stress_test_autorun_check.py`. |
 | `autorun.json` | Written to the documented schema (`docs/CUSTOM_FIRMWARE.md` in the emulator project), silent (`askQuestion: false`). |
@@ -113,6 +113,45 @@ deliberately avoids:
 - **Guaranteed restore.** A shell `trap` restarts the stock app no matter
   how the script ends — normal completion, a failed write, or a kill
   signal.
+
+## Safe test on your computer (run this after every change)
+
+One command rebuilds the three plugins from `src/` and checks the whole
+card, with nothing touching your MPC:
+
+```
+python3 tools/safe_test.py                 # Linux: everything
+sh tools/safe_test_docker.sh               # Mac: everything, inside Docker
+```
+
+It ends with `Result: PASS` or `Result: FAIL` and lists what failed. It
+takes about 3 minutes (the first run also downloads Akai's SDK and its
+compiler into `.safe-test/`, which git ignores).
+
+| Step | What it proves |
+| --- | --- |
+| **build** | Each plugin still builds from source with [Akai's MPC Plugin SDK](https://github.com/inmusic-software/mpc-plugin-builder-sdk) (pinned commit), for your computer, ARM32 and ARM64, and passes the SDK's validator. Built in a scratch copy: the committed `build/` folders are never touched. |
+| **params** | The committed build has the same knobs as the source, so a code change that was never rebuilt gets caught. |
+| **host-sim** | The SDK's MPC host simulator loads each plugin like the MPC does and checks the audio (NaN, clipping, denormals, state save/restore, block sizes), 5 random seeds each. |
+| **elf** | The `.so` files that go on the card are the right chip type, have the plugin entry point and need glibc 2.31 or older. |
+| **qemu** | The **exact ARM32 and ARM64 files on the card** run inside an ARM copy of the host simulator under `qemu-arm` / `qemu-aarch64`: the real device code on an emulated ARM chip, through the same checks. |
+| **card** | Every copy on `SD_CARD_READY` matches its source (plugins, splash, theme library, `autorun.sh`), the theme library matches its `.sha256`, `autorun.check` hashes recompute, every `autorun.sh` parses under sh/dash/bash, and the theme **ships off**. |
+| **splash** | The splash pixel format and `autorun.check` stress tests from `tools/`. |
+| **theme** | SHOCKER GOLD's own tests, its ARM64 tests and the `LD_PRELOAD` smoke test under `qemu-aarch64`. |
+
+Options: `--no-build` checks only what's committed (fast, no download),
+`--verbose` shows every command's output, `--strict` turns a missing tool
+into a failure instead of a skip. Linux needs `qemu-user`,
+`g++-aarch64-linux-gnu`, `g++-arm-linux-gnueabihf`, `make`, `dash` and
+`python3-pil`; on a Mac, Docker Desktop is enough (`brew install qemu`
+doesn't include the ARM user-mode runners this needs).
+
+GitHub runs the same thing with `--strict` on every push and pull request
+that changes `shocker-mpc-pack/` (`.github/workflows/shocker-mpc-mod.yml`).
+
+**What this can't catch:** it never boots Akai's firmware, so it can't
+prove the MPC Sample's own plugin host, screen or `ac50.service` behave
+the same way. That's the next step below.
 
 ## Testing in the emulator (recommended, do this first)
 
