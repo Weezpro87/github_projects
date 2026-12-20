@@ -1,0 +1,47 @@
+name: SHOCKER MPC mod safe test
+
+# Builds the SHOCKER plugins from source with Akai's MPC Plugin SDK and runs
+# every host-side and QEMU check in shocker-mpc-pack/mpc-sample-mod/tools/safe_test.py.
+# Nothing here talks to a real MPC.
+
+on:
+  push:
+    paths:
+      - "shocker-mpc-pack/**"
+      - ".github/workflows/shocker-mpc-mod.yml"
+  pull_request:
+    paths:
+      - "shocker-mpc-pack/**"
+      - ".github/workflows/shocker-mpc-mod.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  safe-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: shocker-mpc-pack/mpc-sample-mod
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install compilers, QEMU and shells
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+            make gcc g++ dash busybox python3-pil \
+            qemu-user g++-aarch64-linux-gnu g++-arm-linux-gnueabihf
+
+      - name: Cache the SDK and its Zig compiler
+        uses: actions/cache@v4
+        with:
+          path: |
+            shocker-mpc-pack/mpc-sample-mod/.safe-test/sdk
+            ~/.cache/zig
+          key: mpc-sdk-${{ hashFiles('shocker-mpc-pack/mpc-sample-mod/tools/safe_test.py') }}
+
+      - name: Safe test
+        run: python3 tools/safe_test.py --strict
