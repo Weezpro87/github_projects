@@ -1,5 +1,38 @@
 # github_projects
 
+## AI film workflow: maps, blocking, previz and context shots
+
+These skills come from the techniques in Higgsfield AI's filmmaking workshop. They keep sets, characters and camera moves consistent when you make a scene with AI video models.
+
+| Skill | What it does |
+|---|---|
+| `/ai-film-workflow` | The whole process, step by step: references and an anchor object, shot list, map, blocking, previz, prompt, generate, trim, edit in iMovie |
+| `/shot-map` | Draws a top-down map of a shot (clock face, anchor, who stands where, dashed camera path) to upload as a reference. Camera moves that text prompts keep getting wrong |
+| `/blender-previz` | Builds a grey blockout in Blender from the same shot file and renders a reference video. Opens as a `.blend` you can adjust |
+| `/shot-prompt` | Writes the timestamped prompt. Now includes blocking, the anchor and the 2-second context shot, and steers away from looks that give AI away |
+| `/slop-check` | Reviews a generated take or still image in three levels, fixed from the bottom up: integrity (morphing, physics), logic (cause and effect), cinema (blocking, acting, framing, light, generic AI look). Makes a timestamped contact sheet of the clip so problems are named by the second. Checks stills for the six image tells and each image model's mark, and measures depth and neon |
+| `/beat-cut` | Measures a reference film's cut rhythm, plans coverage, and assembles a rough cut where every cut lands on your track's beat, with optional 2.39:1 letterbox |
+
+One `shot.json` drives both the map and the previz:
+
+```bash
+python3 .claude/skills/shot-map/scripts/shot_map.py shot.json map.png
+blender --background --python .claude/skills/blender-previz/scripts/previz.py -- shot.json previz/
+.claude/skills/slop-check/scripts/review_sheet.sh clip.mp4             # contact sheet for reviewing a take
+.claude/skills/ai-film-workflow/scripts/trim_context.sh clip.mp4      # cut off the 2-second context shot
+python3 .claude/skills/slop-check/scripts/image_tells.py still.png     # depth, neon and blown highlights in a still
+python3 .claude/skills/beat-cut/scripts/cut_rhythm.py ref.mp4 --bpm 90 # how fast a film you like cuts
+python3 .claude/skills/beat-cut/scripts/rough_cut.py cut.json rough.mp4 # clips cut to the beat
+```
+
+**Sample:** [`examples/ai-film-workflow`](examples/ai-film-workflow) recreates the workshop's arena orbit: [`arena-shot.json`](examples/ai-film-workflow/arena-shot.json), its [map](examples/ai-film-workflow/arena-map.png) and [`previz/previz.mp4`](examples/ai-film-workflow/previz/previz.mp4), 2 seconds of context shot followed by an 8-second orbit.
+
+## Shot prompts for AI video: `/shot-prompt`
+
+`.claude/skills/shot-prompt` takes four things from you (model and length, who and where, what happens, the line and how it's said) and turns them into a timestamped prompt for reference-based video models such as Seedance, Kling, Veo, Runway and Luma. Every prompt has seven sections in the same order: **References** (what each @tag stands for), **Start** (the first frame), **Action** (timed beats), **Line** (delivery, then the exact words), **Camera** (shot size, angle, lens, movement), **Light** and **End state** (the last frame, so the next shot can start there). It also writes shot lists that carry over from one shot to the next, and changes only the section that went wrong when you revise.
+
+Try: `/shot-prompt 8 seconds. @Weez at the @MPC in the @Studio, finger-drums a beat, nods, leans back. Late night, warm.`
+
 ## Video skills: Remotion
 
 `.claude/skills/remotion-*` holds [Remotion's official agent skills](https://github.com/remotion-dev/skills) (v4.0.548, commit `10b5cd0`), copied unchanged. With them Claude Code can make videos as React code: create a project, animate, add captions and audio, preview in Remotion Studio, and render to MP4.
