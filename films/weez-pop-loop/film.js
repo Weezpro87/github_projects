@@ -9,6 +9,7 @@ const srv=http.createServer((q,s)=>{const u=decodeURIComponent(new URL(q.url,'ht
  const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),pg=await b.newPage({viewport:shape==='tall'?{width:1080,height:1920}:{width:1920,height:1080}});
  pg.on('console',m=>{if(!/GL Driver/.test(m.text()))console.log(m.text())});pg.on('pageerror',e=>console.log('ERR',e.message));
  await pg.goto(`http://127.0.0.1:${srv.address().port}/film.html${shape==='tall'?'?v':''}`);await pg.waitForFunction('window.ready',null,{timeout:120000});
+ const bad=await pg.evaluate('captionGaps()');if(bad){console.log('CAPTIONS MISSING:',bad);process.exit(1)}
  for(const i of list){const t0=Date.now(),d=await pg.evaluate(t=>{seek(t);return document.getElementById('c').toDataURL('image/png')},i/24);
   const p=path.join(out,`f${String(i).padStart(4,'0')}.png`);fs.writeFileSync(p+'.tmp',Buffer.from(d.split(',')[1],'base64'));fs.renameSync(p+'.tmp',p);if(what!=='frames')console.log((i/24).toFixed(2),Date.now()-t0+'ms')}
  await b.close();srv.close()});
