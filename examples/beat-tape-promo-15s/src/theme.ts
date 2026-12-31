@@ -9,7 +9,10 @@ export const POSTER_FONT = "Anton";
 const loadLocalFont = (family: string, file: string) => {
   if (typeof FontFace === "undefined") return;
   const handle = delayRender(`Loading ${family}`);
-  const face = new FontFace(family, `url(${staticFile(`fonts/${file}`)}) format("woff2")`);
+  const face = new FontFace(
+    family,
+    `url(${staticFile(`fonts/${file}`)}) format("woff2")`,
+  );
   face
     .load()
     .then(() => {
