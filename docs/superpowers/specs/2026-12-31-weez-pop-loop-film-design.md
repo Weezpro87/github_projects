@@ -1,6 +1,6 @@
 # Weez Pop brand film: "Loop"
 
-About 55 s, 1920x1080, 24 fps. Story and button idea approved by Weez on 2026-12-31. The rendered button is awaiting his approval.
+About 55 s, 1920x1080, 24 fps. Story and button idea approved by Weez on 2026-12-31. He approved the rendered button the same day, as it is.
 
 ## Intent
 One feeling, one idea: everybody starts a beat, almost nobody finishes one. Weez Pop is where a generation finishes its first record. Tagline: "Press play."
@@ -33,6 +33,9 @@ Face traced from the clean turnaround sheet as a height map, displaced into a th
 2. AI video: faster, but text, logo and timing drift.
 3. Blender: best lighting, but splits the film across two tools.
 
+## Cold open line
+"Successful selling in this business or any other isn't all just a matter of natural ability or the will to win. It takes a lot of hard work, study, practice." The Things People Want, 112.80-122.55 s, archive.org/details/ThingsPe1948. The clip is 9.75 s, so the open runs about 2 s longer than the brief unless the first words are trimmed.
+
 ## Rules
 - Counters use real, sourced numbers, or they are cut.
 - Names, emails and phone numbers in old posts are blurred.
@@ -42,4 +45,5 @@ Face traced from the clean turnaround sheet as a height map, displaced into a th
 ## Open
 - Full audio of "Leonardo Life", instrumental if possible, to find the drop.
 - Old web pages: web.archive.org is blocked here; allow it or supply screenshots.
-- ElevenLabs premade narrator voice: Weez picks from samples.
+- Narrator: Weez's own voice, or an ElevenLabs premade voice (Bill or Brian). The free ElevenLabs plan has no commercial licence, so its takes are for timing only.
+- Song audio source: Weez's master. His YouTube link (FyAekj1MFIU) confirms the track.
