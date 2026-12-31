@@ -1,0 +1,17 @@
+{
+  "bpm": 125,
+  "push_in": 0.05,
+  "opening": {"title": "Claude + Blender", "sub": "Free models and textures", "badge": "NO AI VIDEO MODEL INVOLVED"},
+  "steps": [
+    {"stage": 1, "title": "Modeling", "sub": "Walls, fire escape, boombox."},
+    {"stage": 2, "title": "Base color", "sub": "One flat color per piece."},
+    {"stage": 3, "title": "Textures", "sub": "Brick, asphalt and rust."},
+    {"stage": 4, "title": "Materials", "sub": "Wet brick and puddles."},
+    {"stage": 5, "title": "Lighting", "sub": "Moonlight, one lamp, neon."},
+    {"stage": 6, "title": "Steam", "sub": "Rising off the street."},
+    {"stage": 7, "title": "Storm", "sub": "Rain and lightning."},
+    {"stage": 8, "title": "Post-processing", "sub": "Glow, contrast and grain."}
+  ],
+  "credit": {"title": "Made with Claude and Blender.", "sub": "Base textures and models: Poly Haven"},
+  "question": ["Which step", "changed it most?"]
+}
