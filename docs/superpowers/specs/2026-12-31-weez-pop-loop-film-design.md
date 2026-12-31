@@ -16,14 +16,22 @@ Features, the book, product screens, fake UI, stock footage, purple, rainbow gra
 | Time | Picture | Narrator |
 |---|---|---|
 | 0-8 s | "The Things People Want" (1948, Prelinger, public domain) on a glowing CRT | The film's own dialogue |
-| 8-17 s | Real 2000 web page, cursor lands on a musician's "wanted" post, pages strobe, counter runs | "People have always asked how to make music." / "Today, everybody has a studio." |
+| 8-17 s | Real 2001 newsgroup post, "what is a sampler?", cursor lands on it, other real posts strobe, counter runs | "People have always asked how to make music." / "Today, everybody has a studio." |
 | 17-30 s | Galaxy of real old posts, one snaps to a white outline with a "loop" chip, archival hands | "Most of them start. Then they stop." / "We call that a loop." / "Take by take. Tape by tape. Night by night." |
 | 30 s | Button rises from black, rim light first, colourless. Flat grey line | "Weez Pop finishes the loop." / "This is how you make beats alone." |
 | Drop | Button turns red on the exact frame. Curve, waveform with comet head, platform strikes, galaxy, hyperspace | "And this... is with Weez Pop." / "Every loop, finished." |
 | End | One cream frame on the kick, then logo and weezpop.com in silence | "Stop making loops. Start finishing beats." / "Press play." / "Weez Pop is live." |
 
-## Music
-"Leonardo Life" by Weez Pop (2023, 3:10). About 81 BPM, measured on the 30 s preview. This replaces the brief's 100-120 BPM: cut on the beat (17.8 frames) and half-beat (8.9 frames). The waveform in the drop is drawn from the track.
+## Music and timing
+"Leonardo Life" by Weez Pop (2023, 3:10), 80.99 BPM measured on the full song. The bass is nearly silent for 8 bars, then enters at 23.80 s. The song starts at 9.74 s in the film, straight after the 1948 line, so the drop lands on frame 805 (33.54 s). The cream frame falls on the kick 7 bars later (54.28 s), then silence to 56.5 s. Cut on the beat (17.8 frames) and half-beat (8.9 frames). An instrumental separated from the track sits under the narrator. The waveform in the drop is drawn from the track. `mix.py` builds this and writes `timing.json`.
+
+The song, the separated parts and the narrator recordings stay out of this public repository.
+
+## Narrator
+Weez's own voice, at his request: generated with Chatterbox (MIT licence, run locally) from his vocals on the song. He can replace it with a straight recording at any time.
+
+## Old posts
+Real Usenet posts from archive.org (usenet-alt collection), 2000-2002. Names and emails are never shown. This replaces the old web page, because the Wayback Machine refuses connections from the build machine.
 
 ## Button
 Face traced from the clean turnaround sheet as a height map, displaced into a three.js cap with a clearcoat, in a brushed-metal ring. One bright stud in his left ear. A small play triangle sits under the chin. Cover red.
@@ -43,7 +51,6 @@ Face traced from the clean turnaround sheet as a height map, displaced into a th
 - No Akai or MPC branding on screen.
 
 ## Open
-- Full audio of "Leonardo Life", instrumental if possible, to find the drop.
-- Old web pages: web.archive.org is blocked here; allow it or supply screenshots.
-- Narrator: Weez's own voice, or an ElevenLabs premade voice (Bill or Brian). The free ElevenLabs plan has no commercial licence, so its takes are for timing only.
-- Song audio source: Weez's master. His YouTube link (FyAekj1MFIU) confirms the track.
+- Weez picks the narrator take by ear.
+- Sourced numbers for the counters.
+- Archival shots for "Take by take. Tape by tape. Night by night."
