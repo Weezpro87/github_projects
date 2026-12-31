@@ -117,7 +117,7 @@ const COLD=[["Successful",.1],["selling",.56],"|",["in",.98],["this",1.12],["bus
 const CUES=[];{let g=[];for(const w of [...COLD,"|"]){if(w==="|"){CUES.push({w:g});g=[]}else g.push(w)}}
 const N0=CUES.length;for(const l of T.lines)CUES.push({w:l.words.map(q=>[q.w,q.t]),end:l.end});
 CUES.forEach((c,i)=>{c.s=c.w[0][1]-.12;const nx=CUES[i+1]?.w[0][1]-.12;const e=(c.end??(i<N0?c.w.at(-1)[1]+.75:0))+.42;c.e=Math.min(e,nx??99,c.s<DROP?DROP:KICK)});
-const caption=(t,o)=>{const c=CUES.find(c=>t>=c.s&&t<c.e);if(c&&!o?.dark){const g=g2.createLinearGradient(0,820,0,1080);g.addColorStop(0,'rgba(5,4,3,0)');g.addColorStop(.5,'rgba(5,4,3,.72)');g.addColorStop(1,'rgba(5,4,3,.92)');g2.fillStyle=g;g2.fillRect(0,820,W,260)}if(c)say(t,c.w,{...o,a:Math.min(ss(c.s,c.s+.08,t),1-ss(c.e-.1,c.e,t)*.999)})};
+const caption=(t,o)=>{const c=CUES.find(c=>t>=c.s&&t<c.e);if(c&&!o?.dark){const g=g2.createLinearGradient(0,640,0,1080);for(let q=0;q<=10;q++)g.addColorStop(q/10,`rgba(5,4,3,${.88*ss(0,1,q/10)})`);g2.fillStyle=g;g2.fillRect(0,640,W,440)}if(c)say(t,c.w,{...o,a:Math.min(ss(c.s,c.s+.08,t),1-ss(c.e-.1,c.e,t)*.999)})};
 
 // ---------- posts
 const mono=(s,w='')=>`${w} ${s}px "DejaVu Sans Mono"`;
@@ -208,7 +208,7 @@ const S=[
 [KICK+1/24,(t,u)=>{black();button({rim:.8,key:1,red:1,press:0,cam:[0,-4.9,7.2],look:[0,-1.55,-.15],fov:44-u*.5});g2.textAlign='center';g2.textBaseline='alphabetic';g2.fillStyle='#fffaf0';g2.font=font(104,700);g2.letterSpacing='6px';g2.fillText('WEEZ POP',W/2+3,800);g2.letterSpacing='1px';g2.font=font(38);g2.fillStyle='#b9b3a7';g2.fillText('weezpop.com',W/2,872);g2.letterSpacing='0px'}]
 ];
 const GLITCH=[234,538,705]; // real cuts only, two frames each
-window.seek=t=>{t+=1e-6;let i=S.length-1;while(S[i][0]>t+1e-4)i--;g2.setTransform(1,0,0,1,0,0);g2.globalAlpha=1;S[i][1](t,t-S[i][0]);
+window.seek=t=>{t+=1e-6;let i=S.length-1;while(S[i][0]>t+1e-4)i--;g2.setTransform(1,0,0,1,0,0);g2.globalAlpha=1;g2.textBaseline='alphabetic';g2.textAlign='left';g2.letterSpacing='0px';S[i][1](t,t-S[i][0]);
   const f=Math.floor(t*24+.01);if(GLITCH.some(q=>f===q||f===q+1)){const n=f*13.7;for(let k=0;k<9;k++){const y=Math.floor(hash(n+k)*1000),h=14+Math.floor(hash(n+k*2.2)*80),dx=(hash(n+k*5.1)-.5)*260;g2.drawImage(g2.canvas,0,y,W,h,dx,y,W,h)}}};
 window.cuts=S.map(s=>s[0]);window.ready=true;
 </script>
