@@ -189,7 +189,7 @@ def main():
             f.write(pcm.tobytes())
         audio = ["-f", "s16le", "-ar", str(RATE), "-ac", "1", "-i", raw]
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
-                            "-i", "-", *audio, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-crf", str(plan.get("crf", 19)),
+                            "-i", "-", *audio, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-crf", str(plan.get("crf", 26)),
                             "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-t", f"{end:.3f}",
                             "-movflags", "+faststart", a.out], stdin=subprocess.PIPE)
     total = int(end * FPS)

@@ -525,6 +525,7 @@ def main():
     if not a.only:
         apply_stage(7, slots, studio, night)
         sc.render.filepath = "//render/"
+        bpy.ops.file.pack_all()                      # textures travel inside the .blend
         bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, "scene.blend"))
 
 
