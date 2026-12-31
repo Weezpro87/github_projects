@@ -1,0 +1,28 @@
+{
+  "name": "SHOCKER MOD",
+  "manufacturer": "Weez Pop",
+  "version": "1.0.0",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "WXT8",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "Shocker Mod",
+  "knobs": [
+    { "parameter": 0, "label": "Rate" },
+    { "parameter": 1, "label": "Depth" },
+    { "parameter": 2, "label": "Target" }
+  ],
+  "shiftKnobs": [
+    { "parameter": 3, "label": "Shape" },
+    { "parameter": 4, "label": "Mix" },
+    { "parameter": 5, "label": "Width" }
+  ],
+  "file32": "VST/shocker-mod-arm32.so",
+  "file64": "VST/shocker-mod-arm64.so",
+  "description": "SHOCKER MOD: an LFO-driven filter / tremolo / auto-pan effect by Weez Pop -- the basic modulation real MPC Sample owners have asked for and the stock effects don't have.",
+  "author": "Weez Pop",
+  "url": "",
+  "license": "MIT"
+}

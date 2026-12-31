@@ -1,0 +1,94 @@
+{
+  "name": "SHOCKER MOD",
+  "vendor": "Weez Pop",
+  "uid": "WXT8",
+  "uidInt": 1465406520,
+  "version": 1000,
+  "isInstrument": false,
+  "numInputs": 2,
+  "numOutputs": 2,
+  "numPrograms": 3,
+  "programs": [
+    "Auto-Filter",
+    "Tremolo",
+    "Auto-Pan"
+  ],
+  "params": [
+    {
+      "index": 0,
+      "id": null,
+      "name": "Rate",
+      "label": "Hz",
+      "display": "2.50",
+      "default": 0.685865,
+      "automatable": true,
+      "kind": "float",
+      "choices": []
+    },
+    {
+      "index": 1,
+      "id": null,
+      "name": "Depth",
+      "label": "%",
+      "display": "70",
+      "default": 0.7,
+      "automatable": true,
+      "kind": "int",
+      "choices": []
+    },
+    {
+      "index": 2,
+      "id": null,
+      "name": "Target",
+      "label": "",
+      "display": "Filter",
+      "default": 0.0,
+      "automatable": true,
+      "kind": "choice",
+      "choices": [
+        "Filter",
+        "Tremolo",
+        "Pan"
+      ]
+    },
+    {
+      "index": 3,
+      "id": null,
+      "name": "Shape",
+      "label": "",
+      "display": "Sine",
+      "default": 0.0,
+      "automatable": true,
+      "kind": "choice",
+      "choices": [
+        "Sine",
+        "Triangle",
+        "Saw",
+        "Square",
+        "S&H"
+      ]
+    },
+    {
+      "index": 4,
+      "id": null,
+      "name": "Mix",
+      "label": "%",
+      "display": "100",
+      "default": 1.0,
+      "automatable": true,
+      "kind": "int",
+      "choices": []
+    },
+    {
+      "index": 5,
+      "id": null,
+      "name": "Width",
+      "label": "deg",
+      "display": "60",
+      "default": 0.333333,
+      "automatable": true,
+      "kind": "int",
+      "choices": []
+    }
+  ]
+}

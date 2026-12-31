@@ -1,0 +1,38 @@
+{
+  "lanes": [
+    "KICK",
+    "SNARE",
+    "CLAP",
+    "HAT_CLOSED",
+    "HAT_OPEN",
+    "BASS"
+  ],
+  "name": "Dusty Swing",
+  "bpm": 90,
+  "steps": {
+    "KICK": [
+      0,
+      6,
+      10
+    ],
+    "SNARE": [
+      4,
+      12
+    ],
+    "HAT_CLOSED": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14
+    ],
+    "BASS": [
+      0,
+      6
+    ]
+  },
+  "tip": "Programmed straight here \u2014 nudge the second kick a touch late in MPC's timing correction and you'll feel real human swing."
+}

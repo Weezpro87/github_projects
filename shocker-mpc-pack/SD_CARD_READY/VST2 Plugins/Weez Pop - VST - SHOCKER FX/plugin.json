@@ -1,0 +1,28 @@
+{
+  "name": "SHOCKER FX",
+  "manufacturer": "Weez Pop",
+  "version": "1.0.0",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "W4ez",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "Shocker FX",
+  "knobs": [
+    { "parameter": 0, "label": "Drive" },
+    { "parameter": 1, "label": "Tone" },
+    { "parameter": 2, "label": "Mix" }
+  ],
+  "shiftKnobs": [
+    { "parameter": 3, "label": "Mode" },
+    { "parameter": 4, "label": "Texture" },
+    { "parameter": 5, "label": "Output" }
+  ],
+  "file32": "VST/shocker-fx-arm32.so",
+  "file64": "VST/shocker-fx-arm64.so",
+  "description": "SHOCKER FX: a 3-mode character effect (Dirty / Warm / Clean) by Weez Pop -- drive, tone and mix on the main knobs, mode/texture/output under SHIFT.",
+  "author": "Weez Pop",
+  "url": "",
+  "license": "MIT"
+}

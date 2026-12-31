@@ -1,0 +1,110 @@
+{
+  "name": "SHOCKER PUMP",
+  "vendor": "Weez Pop",
+  "uid": "WPMP",
+  "uidInt": 1464880464,
+  "version": 1000,
+  "isInstrument": false,
+  "numInputs": 2,
+  "numOutputs": 2,
+  "numPrograms": 3,
+  "programs": [
+    "Classic Pump",
+    "Tight Glue",
+    "Transient Duck"
+  ],
+  "params": [
+    {
+      "index": 0,
+      "id": null,
+      "name": "Division",
+      "label": "",
+      "display": "1/8",
+      "default": 0.4375,
+      "automatable": true,
+      "kind": "choice",
+      "choices": [
+        "1/64",
+        "1/32T",
+        "1/32",
+        "1/16T",
+        "1/16",
+        "1/8T",
+        "1/16D",
+        "1/8",
+        "1/4T",
+        "1/8D",
+        "1/4",
+        "1/2T",
+        "1/4D",
+        "1/2",
+        "1/2D",
+        "1/1",
+        "2/1"
+      ]
+    },
+    {
+      "index": 1,
+      "id": null,
+      "name": "Depth",
+      "label": "%",
+      "display": "70",
+      "default": 0.7,
+      "automatable": true,
+      "kind": "int",
+      "choices": []
+    },
+    {
+      "index": 2,
+      "id": null,
+      "name": "Curve",
+      "label": "",
+      "display": "Classic",
+      "default": 0.0,
+      "automatable": true,
+      "kind": "choice",
+      "choices": [
+        "Classic",
+        "Pluck",
+        "Smooth",
+        "Stab"
+      ]
+    },
+    {
+      "index": 3,
+      "id": null,
+      "name": "Attack",
+      "label": "ms",
+      "display": "10.0",
+      "default": 0.0452261,
+      "automatable": true,
+      "kind": "float",
+      "choices": []
+    },
+    {
+      "index": 4,
+      "id": null,
+      "name": "Release",
+      "label": "ms",
+      "display": "220",
+      "default": 0.204082,
+      "automatable": true,
+      "kind": "int",
+      "choices": []
+    },
+    {
+      "index": 5,
+      "id": null,
+      "name": "Mode",
+      "label": "",
+      "display": "Synced",
+      "default": 0.0,
+      "automatable": true,
+      "kind": "choice",
+      "choices": [
+        "Synced",
+        "Follow"
+      ]
+    }
+  ]
+}

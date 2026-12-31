@@ -1,0 +1,32 @@
+{
+  "lanes": [
+    "KICK",
+    "SNARE",
+    "CLAP",
+    "HAT_CLOSED",
+    "HAT_OPEN",
+    "BASS"
+  ],
+  "name": "Chill",
+  "bpm": 75,
+  "steps": {
+    "KICK": [
+      0,
+      9
+    ],
+    "SNARE": [
+      4,
+      12
+    ],
+    "HAT_CLOSED": [
+      0,
+      4,
+      8,
+      12
+    ],
+    "BASS": [
+      0
+    ]
+  },
+  "tip": "Lo-fi wants empty space. Fewer hats, a soft snare, and layer the TEXTURE one-shot underneath the loop for that dusty bed."
+}

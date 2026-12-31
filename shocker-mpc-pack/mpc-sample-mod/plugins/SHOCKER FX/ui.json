@@ -1,0 +1,29 @@
+{
+  "kit": "mpc-red",
+  "pages": [
+    {
+      "name": "MAIN",
+      "controls": [
+        { "param": "Drive", "widget": "knob" },
+        { "param": "Tone", "widget": "knob" },
+        { "param": "Mix", "widget": "fader" },
+        "empty"
+      ]
+    },
+    {
+      "name": "CHARACTER",
+      "controls": [
+        { "param": "Mode", "widget": "knob" },
+        { "param": "Texture", "widget": "knob" },
+        { "param": "Output", "widget": "knob" },
+        "empty"
+      ]
+    }
+  ],
+  "style": {
+    "background": "ff0c0b0a",
+    "accent": "ffc9a25a",
+    "text": "ffeee8db",
+    "muted": "ffa99a7f"
+  }
+}

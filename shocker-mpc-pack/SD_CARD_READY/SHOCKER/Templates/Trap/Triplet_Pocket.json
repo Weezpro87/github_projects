@@ -1,0 +1,42 @@
+{
+  "lanes": [
+    "KICK",
+    "SNARE",
+    "CLAP",
+    "HAT_CLOSED",
+    "HAT_OPEN",
+    "BASS"
+  ],
+  "name": "Triplet Pocket",
+  "bpm": 145,
+  "steps": {
+    "KICK": [
+      0,
+      7,
+      10
+    ],
+    "CLAP": [
+      4,
+      12
+    ],
+    "HAT_CLOSED": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14
+    ],
+    "HAT_OPEN": [
+      3,
+      11
+    ],
+    "BASS": [
+      0,
+      7
+    ]
+  },
+  "tip": "Sparser hats leave room for a HAT_ROLL one-shot from the pad grid \u2014 drop it right before the clap for a classic trap fill."
+}
