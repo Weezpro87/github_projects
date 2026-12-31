@@ -19,7 +19,7 @@ Features, the book, product screens, fake UI, stock footage, purple, rainbow gra
 | 8-17 s | Real 2001 newsgroup post, "what is a sampler?", cursor lands on it, other real posts strobe, counter runs | "People have always asked how to make music." / "Today, everybody has a studio." |
 | 17-30 s | Galaxy of real old posts, one snaps to a white outline with a "loop" chip, archival hands | "Most of them start. Then they stop." / "We call that a loop." / "Take by take. Tape by tape. Night by night." |
 | 30 s | Button rises from black, rim light first, colourless. Flat grey line | "Weez Pop finishes the loop." / "This is how you make beats alone." |
-| Drop | Button turns red on the exact frame. Curve, waveform with comet head, platform strikes, galaxy, hyperspace | "And this... is with Weez Pop." / "Every loop, finished." |
+| Drop | Button turns red on the exact frame. Curve, waveform with comet head, platform strikes, loop breaking open, hyperspace through the posts | "And this... is with Weez Pop." / "Every loop, finished." |
 | End | One cream frame on the kick, then logo and weezpop.com in silence | "Stop making loops. Start finishing beats." / "Press play." / "Weez Pop is live." |
 
 ## Music and timing
@@ -50,7 +50,20 @@ Face traced from the clean turnaround sheet as a height map, displaced into a th
 - The brand stays hidden until the button rises at 30 s.
 - No Akai or MPC branding on screen.
 
-## Open
-- Weez picks the narrator take by ear.
-- Sourced numbers for the counters.
-- Archival shots for "Take by take. Tape by tape. Night by night."
+## Numbers on screen
+| Counter | Source |
+|---|---|
+| 106,000 new songs a day | Luminate 2025 year-end report, average new ISRCs delivered to streaming daily |
+| 253,000,000 songs out in the world | ISRCs tracked by Luminate in 2025, via CD Baby's DIY Musician |
+| YouTube, 20,000,000 videos uploaded a day | YouTube press page |
+| Instagram, 3,000,000,000 people a month | Meta, September 2025 |
+| TikTok, 1,000,000,000 people a month | TikTok, 2021, its last official figure |
+| Spotify, 788,000,000 people a month | Spotify Q3 2026 results |
+
+X, Reddit and LinkedIn from the first brief gave way to places where music lives. None of these numbers are claims about Weez Pop.
+
+## Footage
+"The Things People Want" (1948) and "The Sound and the Story" (1956), both marked public domain by the Internet Archive. The 1956 film's own title card says "All Rights Reserved", so confirm its status before paid advertising.
+
+## Build
+`relief.py` makes the face, `film.html` is the whole picture as `seek(t)`, `film.js` renders frames, `finish.py` and `assemble.py` add the film look and encode. `mix.py` builds the sound.

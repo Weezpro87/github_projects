@@ -8,87 +8,389 @@
   {
    "text": "People have always asked how to make music.",
    "start": 10.49,
-   "end": 13.42
+   "end": 13.42,
+   "words": [
+    {
+     "w": "People",
+     "t": 10.49
+    },
+    {
+     "w": "have",
+     "t": 10.79
+    },
+    {
+     "w": "always",
+     "t": 11.07
+    },
+    {
+     "w": "asked",
+     "t": 11.49
+    },
+    {
+     "w": "how",
+     "t": 11.93
+    },
+    {
+     "w": "to",
+     "t": 12.25
+    },
+    {
+     "w": "make",
+     "t": 12.39
+    },
+    {
+     "w": "music.",
+     "t": 12.57
+    }
+   ]
   },
   {
    "text": "Today, everybody has a studio.",
    "start": 13.92,
-   "end": 15.95
+   "end": 15.95,
+   "words": [
+    {
+     "w": "Today,",
+     "t": 13.92
+    },
+    {
+     "w": "everybody",
+     "t": 14.436
+    },
+    {
+     "w": "has",
+     "t": 14.736
+    },
+    {
+     "w": "a",
+     "t": 15.076
+    },
+    {
+     "w": "studio.",
+     "t": 15.236
+    }
+   ]
   },
   {
    "text": "Most of them start.",
    "start": 16.96,
-   "end": 18.0
+   "end": 18.0,
+   "words": [
+    {
+     "w": "Most",
+     "t": 16.96
+    },
+    {
+     "w": "of",
+     "t": 17.149
+    },
+    {
+     "w": "them",
+     "t": 17.349
+    },
+    {
+     "w": "start.",
+     "t": 17.469
+    }
+   ]
   },
   {
    "text": "Then they stop.",
    "start": 18.5,
-   "end": 19.32
+   "end": 19.32,
+   "words": [
+    {
+     "w": "Then",
+     "t": 18.5
+    },
+    {
+     "w": "they",
+     "t": 18.638
+    },
+    {
+     "w": "stop.",
+     "t": 18.818
+    }
+   ]
   },
   {
    "text": "We call that a loop.",
    "start": 20.19,
-   "end": 21.41
+   "end": 21.41,
+   "words": [
+    {
+     "w": "We",
+     "t": 20.19
+    },
+    {
+     "w": "call",
+     "t": 20.356
+    },
+    {
+     "w": "that",
+     "t": 20.576
+    },
+    {
+     "w": "a",
+     "t": 20.776
+    },
+    {
+     "w": "loop.",
+     "t": 20.936
+    }
+   ]
   },
   {
    "text": "Take by take.",
    "start": 22.57,
-   "end": 23.39
+   "end": 23.39,
+   "words": [
+    {
+     "w": "Take",
+     "t": 22.57
+    },
+    {
+     "w": "by",
+     "t": 22.73
+    },
+    {
+     "w": "take.",
+     "t": 22.95
+    }
+   ]
   },
   {
    "text": "Tape by tape.",
    "start": 23.83,
-   "end": 24.6
+   "end": 24.6,
+   "words": [
+    {
+     "w": "Tape",
+     "t": 23.83
+    },
+    {
+     "w": "by",
+     "t": 23.985
+    },
+    {
+     "w": "tape.",
+     "t": 24.165
+    }
+   ]
   },
   {
    "text": "Night by night.",
    "start": 25.03,
-   "end": 25.84
+   "end": 25.84,
+   "words": [
+    {
+     "w": "Night",
+     "t": 25.03
+    },
+    {
+     "w": "by",
+     "t": 25.216
+    },
+    {
+     "w": "night.",
+     "t": 25.396
+    }
+   ]
   },
   {
    "text": "Weez Pop finishes the loop.",
    "start": 27.0,
-   "end": 28.62
+   "end": 28.62,
+   "words": [
+    {
+     "w": "Weez",
+     "t": 27.0
+    },
+    {
+     "w": "Pop",
+     "t": 27.296
+    },
+    {
+     "w": "finishes",
+     "t": 27.456
+    },
+    {
+     "w": "the",
+     "t": 27.936
+    },
+    {
+     "w": "loop.",
+     "t": 28.196
+    }
+   ]
   },
   {
    "text": "This is how you make beats alone.",
    "start": 29.49,
-   "end": 31.58
+   "end": 31.58,
+   "words": [
+    {
+     "w": "This",
+     "t": 29.49
+    },
+    {
+     "w": "is",
+     "t": 29.788
+    },
+    {
+     "w": "how",
+     "t": 30.068
+    },
+    {
+     "w": "you",
+     "t": 30.228
+    },
+    {
+     "w": "make",
+     "t": 30.388
+    },
+    {
+     "w": "beats",
+     "t": 30.588
+    },
+    {
+     "w": "alone.",
+     "t": 30.888
+    }
+   ]
   },
   {
    "text": "And this,",
    "start": 32.45,
-   "end": 33.24
+   "end": 33.24,
+   "words": [
+    {
+     "w": "And",
+     "t": 32.45
+    },
+    {
+     "w": "this,",
+     "t": 32.981
+    }
+   ]
   },
   {
    "text": "is with Weez Pop.",
    "start": 34.28,
-   "end": 36.62
+   "end": 36.62,
+   "words": [
+    {
+     "w": "is",
+     "t": 34.28
+    },
+    {
+     "w": "with",
+     "t": 35.017
+    },
+    {
+     "w": "Weez",
+     "t": 35.417
+    },
+    {
+     "w": "Pop.",
+     "t": 36.097
+    }
+   ]
   },
   {
    "text": "Every loop, finished.",
    "start": 39.47,
-   "end": 41.14
+   "end": 41.14,
+   "words": [
+    {
+     "w": "Every",
+     "t": 39.47
+    },
+    {
+     "w": "loop,",
+     "t": 39.812
+    },
+    {
+     "w": "finished.",
+     "t": 40.092
+    }
+   ]
   },
   {
    "text": "Stop making loops.",
    "start": 43.91,
-   "end": 45.09
+   "end": 45.09,
+   "words": [
+    {
+     "w": "Stop",
+     "t": 43.91
+    },
+    {
+     "w": "making",
+     "t": 44.262
+    },
+    {
+     "w": "loops.",
+     "t": 44.682
+    }
+   ]
   },
   {
    "text": "Start finishing beats.",
    "start": 46.14,
-   "end": 47.73
+   "end": 47.73,
+   "words": [
+    {
+     "w": "Start",
+     "t": 46.14
+    },
+    {
+     "w": "finishing",
+     "t": 46.891
+    },
+    {
+     "w": "beats.",
+     "t": 47.371
+    }
+   ]
   },
   {
    "text": "Press play.",
    "start": 49.1,
-   "end": 50.26
+   "end": 50.26,
+   "words": [
+    {
+     "w": "Press",
+     "t": 49.1
+    },
+    {
+     "w": "play.",
+     "t": 49.657
+    }
+   ]
   },
   {
    "text": "Weez Pop is live.",
    "start": 51.32,
-   "end": 52.93
+   "end": 52.93,
+   "words": [
+    {
+     "w": "Weez",
+     "t": 51.32
+    },
+    {
+     "w": "Pop",
+     "t": 51.712
+    },
+    {
+     "w": "is",
+     "t": 51.952
+    },
+    {
+     "w": "live.",
+     "t": 52.212
+    }
+   ]
   }
  ]
 }

@@ -26,9 +26,18 @@ m = rd(song); i0 = int((SONG_DROP-(DROP-9.7417))*SR); bed = np.zeros((n,2)); put
 bed[int(KICK*SR)+int(.09*SR):] = 0                # one kick on the cream frame, then silence
 g = 10**(-18*np.clip(gaussian_filter1d(talk, .05*SR), 0, 1)/20); g[int(DROP*SR):int((DROP+.6)*SR)] = 1
 bed *= (.20/rms(bed))*g[:,None]
+# small hits on the exact action frame, made from noise and sine: (time, kind, level)
+rng = np.random.default_rng(5)
+def hit(kind):
+    x = np.arange(int(.18*SR))/SR; nz = rng.normal(size=len(x)); hp = np.diff(nz, prepend=0)
+    if kind == 'click': return hp*np.exp(-x*900)*.5+np.sin(6.283*2100*x)*np.exp(-x*420)*.35
+    if kind == 'glitch': return hp*(np.sign(np.sin(6.283*61*x)) > 0)*np.exp(-x*38)*.35
+    return np.sin(6.283*(70*x+18*(1-np.exp(-x*60))/60*10))*np.exp(-x*26)*.9+hp*np.exp(-x*500)*.25   # thock
+for at_, kind, lv in ((.04,'thock',.16),(9.75,'glitch',.07),(12.59,'click',.16),(12.68,'click',.09),(20.875,'click',.18),(22.417,'glitch',.07),(29.375,'glitch',.06),(49.667,'thock',.34),(49.96,'click',.10)):
+    h = hit(kind)*lv; put(np.dstack([h,h])[0], at_)
 mix = bus+bed
 def enc(gain):                                    # fixed gain and a limiter, so the drop keeps its punch
-    p = subprocess.Popen(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af',f'volume={gain:.2f}dB,alimiter=limit=0.84:level=false:attack=2:release=60','-b:a','192k',out],stdin=subprocess.PIPE)
+    p = subprocess.Popen(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af',f'volume={gain:.2f}dB,alimiter=limit=0.84:level=false:attack=2:release=60','-b:a','320k',out],stdin=subprocess.PIPE)
     p.communicate(mix.astype(np.float32).tobytes())
     r = subprocess.run(['ffmpeg','-hide_banner','-i',out,'-af','ebur128=framelog=quiet','-f','null','-'],capture_output=True,text=True).stderr
     return float(r.split('I:')[-1].split()[0])
@@ -39,6 +48,6 @@ for _ in range(3):
     gain += -14-lufs
 print(f'loudness {lufs:.1f} LUFS')
 res = [dict(text=c['text'], start=round(a,2), end=round(a+d,2)) for c,a,d in zip(cues,at,dur)]
-json.dump(dict(fps=FPS,bpm=BPM,drop_frame=DROP_FRAME,kick_frame=round(KICK*FPS),end=round(END,2),lines=res), open(here+'/timing.json','w'), indent=1)
+if '--timing' in sys.argv: json.dump(dict(fps=FPS,bpm=BPM,drop_frame=DROP_FRAME,kick_frame=round(KICK*FPS),end=round(END,2),lines=res), open(here+'/timing.json','w'), indent=1)
 print('drop %.3fs frame %d | kick %.2fs | end %.2fs | pauses %.1fs'%(DROP,DROP_FRAME,KICK,END,free))
 for r in res: print('%6.2f - %5.2f  %s'%(r['start'],r['end'],r['text']))
