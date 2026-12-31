@@ -27,6 +27,12 @@ python3 .claude/skills/beat-cut/scripts/rough_cut.py cut.json rough.mp4 # clips 
 
 **Sample:** [`examples/ai-film-workflow`](examples/ai-film-workflow) recreates the workshop's arena orbit: [`arena-shot.json`](examples/ai-film-workflow/arena-shot.json), its [map](examples/ai-film-workflow/arena-map.png) and [`previz/previz.mp4`](examples/ai-film-workflow/previz/previz.mp4), 2 seconds of context shot followed by an 8-second orbit.
 
+## Finished Blender scenes in eight layers: `/blender-breakdown`
+
+[`.claude/skills/blender-breakdown`](.claude/skills/blender-breakdown/SKILL.md) builds a realistic Blender scene from Python one layer at a time (blockout, modeling, base color, textures, materials, lighting, fx, storm, post), then cuts the layers into a vertical "from this, to this" reel with one step per bar of your beat. You write only the finished scene; the earlier looks are derived from it. It downloads free CC0 models and textures from [Poly Haven](https://polyhaven.com).
+
+**Sample:** [`examples/blender-breakdown`](examples/blender-breakdown) is a 90s graffiti alley: [`alley.py`](examples/blender-breakdown/alley.py), its captions in [`plan.json`](examples/blender-breakdown/plan.json), and the [finished reel](examples/blender-breakdown/alley.mp4). Change the word on the wall with `TAG=YOURNAME`.
+
 ## Shot prompts for AI video: `/shot-prompt`
 
 `.claude/skills/shot-prompt` takes four things from you (model and length, who and where, what happens, the line and how it's said) and turns them into a timestamped prompt for reference-based video models such as Seedance, Kling, Veo, Runway and Luma. Every prompt has seven sections in the same order: **References** (what each @tag stands for), **Start** (the first frame), **Action** (timed beats), **Line** (delivery, then the exact words), **Camera** (shot size, angle, lens, movement), **Light** and **End state** (the last frame, so the next shot can start there). It also writes shot lists that carry over from one shot to the next, and changes only the section that went wrong when you revise.
