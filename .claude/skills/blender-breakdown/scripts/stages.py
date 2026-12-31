@@ -32,6 +32,7 @@ import bpy
 from mathutils import Vector
 
 FPS = 24
+sys.dont_write_bytecode = True      # importing the scene file should not litter its folder
 warnings.filterwarnings("ignore", category=DeprecationWarning)
 
 
