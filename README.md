@@ -27,6 +27,12 @@ python3 .claude/skills/beat-cut/scripts/rough_cut.py cut.json rough.mp4 # clips 
 
 **Sample:** [`examples/ai-film-workflow`](examples/ai-film-workflow) recreates the workshop's arena orbit: [`arena-shot.json`](examples/ai-film-workflow/arena-shot.json), its [map](examples/ai-film-workflow/arena-map.png) and [`previz/previz.mp4`](examples/ai-film-workflow/previz/previz.mp4), 2 seconds of context shot followed by an 8-second orbit.
 
+## Realistic 3D for films and games: `/realtime-realism`
+
+Eleven techniques that take a three.js scene from boxes on a grey road to something that looks real: procedural modeling, clearcoat flake paint, dynamic reflections, parallax mapping, leaf translucency, cascaded shadows, ripple simulation, volumetric smoke, heat haze, god rays and per-object motion blur. It's one library, [`realism.js`](.claude/skills/realtime-realism/scripts/realism.js), written for this repo, with a demo street and a check that renders each technique on and off.
+
+Try: `/realtime-realism a red car sliding through a wet street at sunset, tyre smoke, Weez Pop billboard`
+
 ## Shot prompts for AI video: `/shot-prompt`
 
 `.claude/skills/shot-prompt` takes four things from you (model and length, who and where, what happens, the line and how it's said) and turns them into a timestamped prompt for reference-based video models such as Seedance, Kling, Veo, Runway and Luma. Every prompt has seven sections in the same order: **References** (what each @tag stands for), **Start** (the first frame), **Action** (timed beats), **Line** (delivery, then the exact words), **Camera** (shot size, angle, lens, movement), **Light** and **End state** (the last frame, so the next shot can start there). It also writes shot lists that carry over from one shot to the next, and changes only the section that went wrong when you revise.

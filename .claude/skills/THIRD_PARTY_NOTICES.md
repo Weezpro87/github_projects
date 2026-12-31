@@ -17,6 +17,6 @@ f1c6312d0b647f94426a70f409bcb6e103ece2a9, `skills/`. Apache License 2.0, see
 
 ## Written for this repo
 
-`threejs`, `react-three-fiber`, `gltf-transform` and `motionclone` were written for this
+`realtime-realism`, `threejs`, `react-three-fiber`, `gltf-transform` and `motionclone` were written for this
 repository. The MotionClone skill does not include any MotionClone code; it clones the
 upstream project at setup time.

@@ -7,6 +7,8 @@ description: Current three.js r186 (npm three@0.186.x) API for plain JavaScript/
 
 Target: `three@0.186.x` (r186). Every import, class and method below was checked against the published package. If the project pins another version, read its `node_modules/three/package.json` first and treat anything marked "rNNN" accordingly.
 
+Making it look real (reflections, wet roads, smoke, god rays, motion blur)? Use the `realtime-realism` skill with this one.
+
 ## Imports
 
 ```js
